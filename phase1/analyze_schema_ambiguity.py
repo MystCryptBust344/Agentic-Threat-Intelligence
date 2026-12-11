@@ -21,7 +21,31 @@ from sklearn.metrics import accuracy_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import Normalizer
 
-DATA_PATH = "../TIRE/dnrti_aug_stix2_je.json"
+from features import TIRE_JSON as DATA_PATH
+
+
+# ── Split: the CURRENT saved training split (variant-grouped) ────────────────
+# Updated in the cleanup: the old code rebuilt an exact-text split here, which
+# put augmented variants of a sentence in train and val. It now reads
+# models/split_membership.json, the split the production model was trained on.
+from features import load_split_membership as _load_split_membership, text_key as _text_key
+import json as _json
+_SPLIT = _load_split_membership()
+_KEY_SPLIT = {k: name for name, keys in _SPLIT.items() for k in keys}
+
+
+def _split_of(text):
+    return _KEY_SPLIT.get(_text_key(text))
+
+
+def _expected_counts():
+    """(train, val) instance counts recorded by the training run."""
+    import os as _os
+    p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "models", "training_metrics.json")
+    with open(p, encoding="utf-8") as f:
+        n = _json.load(f)["n_instances"]
+    return n["train"], n["val"]
+
 RANDOM_STATE = 42
 
 
@@ -34,7 +58,7 @@ def load_raw_triplets():
         text = d.get("text", "")
         ents = d.get("entities", [])
         for rel in d.get("relations", []):
-            rt, i1, i2 = rel[0], rel[1], rel[2]
+            rt, i1, i2 = rel[0], rel[2], rel[1]  # TIRE stores [label, tail, head]: i1 = head (subject)
             if i1 >= len(ents) or i2 >= len(ents):
                 continue
             e1 = ents[i1]
@@ -104,6 +128,11 @@ def evaluate_on_subset(name, train_triplets, val_triplets):
     print(f"  Evaluating Model Variants on: {name}")
     print(f"  Train N: {len(train_triplets):,} | Val N: {len(val_triplets):,}")
     print("=" * 75)
+    if not train_triplets or not val_triplets:
+        # Empty-subset fix: e.g. no ambiguous type pairs exist in the data.
+        print(f"\n  SKIPPED: {name} is empty (train={len(train_triplets)}, val={len(val_triplets)}); "
+              f"nothing to evaluate.")
+        return None, None
 
     def build_baseline(t):
         e1, e1_t = t["subj"], t["subj_type"]
@@ -193,30 +222,16 @@ def text_dedup_split(triplets, seed=RANDOM_STATE):
     for t in triplets:
         text_to_triplets[t["text"]].append(t)
 
-    unique_texts = list(text_to_triplets.keys())   # insertion order — must match canonical
-    rng = np.random.default_rng(seed)              # was RandomState — different shuffle algorithm
-    shuffled = rng.permutation(unique_texts).tolist()
+    # Saved training split (variant-grouped), in insertion order
+    buckets = {"train": [], "val": [], "test": []}
+    for text, rows in text_to_triplets.items():
+        buckets[_split_of(text)].extend(rows)
+    train, val, test = buckets["train"], buckets["val"], buckets["test"]
 
-    n = len(shuffled)
-    n_val   = int(n * 0.15)
-    n_test  = int(n * 0.15)
-    n_train = n - n_val - n_test   # remainder -> train (was silently -> test)
-
-    train_texts = set(shuffled[:n_train])
-    val_texts   = set(shuffled[n_train:n_train + n_val])
-    test_texts  = set(shuffled[n_train + n_val:])
-
-    train = [t for text in train_texts for t in text_to_triplets[text]]
-    val   = [t for text in val_texts for t in text_to_triplets[text]]
-    test  = [t for text in test_texts for t in text_to_triplets[text]]
-
-    # Regression guard — should match the canonical split's instance counts
-    # exactly (43,996 / 8,519) since this dataset includes noRelation
-    # instances, same as check_entity_leakage.py's un-filtered scope.
-    if len(train) != 43_996 or len(val) != 8_519:
-        print(f"  [WARNING] Split sizes (train={len(train):,}, val={len(val):,}) "
-              f"do not match the canonical split (43,996 / 8,519). "
-              f"If this fires, compare against check_entity_leakage.py's split logic.")
+    exp_train, exp_val = _expected_counts()
+    if len(train) != exp_train or len(val) != exp_val:
+        raise AssertionError(f"Split sizes (train={len(train):,}, val={len(val):,}) do not match "
+                             f"the training run ({exp_train:,} / {exp_val:,})")
 
     return train, val, test
 
@@ -245,9 +260,11 @@ def main():
     print("=" * 75)
     print(f"{'Feature Variant':<45} {'Full Dataset':>14} {'Ambiguous Subset':>18}")
     print("-" * 75)
-    print(f"{'Majority Baseline':<45} {maj_full:>14.1f}% {maj_amb:>18.1f}%")
+    def _fmt(v, w):
+        return f"{'n/a (empty)':>{w}}" if v is None else f"{100*v:>{w-1}.1f}%"
+    print(f"{'Majority Baseline':<45} {_fmt(maj_full, 14)} {_fmt(maj_amb, 18)}")
     for k in res_full:
-        print(f"{k:<45} {100*res_full[k]:>13.1f}% {100*res_amb[k]:>17.1f}%")
+        print(f"{k:<45} {_fmt(res_full[k], 14)} {_fmt(res_amb[k] if res_amb else None, 18)}")
     print("=" * 75)
 
 

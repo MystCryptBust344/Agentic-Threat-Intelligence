@@ -1,0 +1,46 @@
+[data] snapshot 8599 nodes, 40357 edges, 18 relations, sha256 0e862f1f9fc4
+[data] threshold_weight {'accepted_full_w1': 38516, 'accepted_partial_wc': 1587, 'flagged_w0_3': 254}
+[no_relations seed 0] train edges 34304, val 6053 (select 1000, report 5053)
+[no_relations s0] epoch   1 loss 25.2387 lr 3.50e-04 sel MRR 0.0042 H@1 0.0015 H@10 0.0060 (71.8s) *
+[no_relations s0] epoch   2 loss 7.8089 lr 6.90e-04 sel MRR 0.0155 H@1 0.0055 H@10 0.0305 (72.5s) *
+[no_relations s0] epoch   3 loss 6.8171 lr 1.00e-03 sel MRR 0.0173 H@1 0.0065 H@10 0.0300 (77.3s) *
+[no_relations s0] epoch   4 loss 6.6014 lr 9.95e-04 sel MRR 0.0156 H@1 0.0040 H@10 0.0325 (84.6s)
+[no_relations s0] epoch   5 loss 6.4192 lr 9.81e-04 sel MRR 0.0181 H@1 0.0055 H@10 0.0360 (81.9s) *
+[no_relations s0] epoch   6 loss 6.2528 lr 9.58e-04 sel MRR 0.0196 H@1 0.0055 H@10 0.0425 (78.9s) *
+[no_relations s0] epoch   7 loss 6.0978 lr 9.28e-04 sel MRR 0.0223 H@1 0.0075 H@10 0.0445 (71.3s) *
+[no_relations s0] epoch   8 loss 5.9561 lr 8.89e-04 sel MRR 0.0207 H@1 0.0060 H@10 0.0390 (76.6s)
+[no_relations s0] epoch   9 loss 5.8237 lr 8.44e-04 sel MRR 0.0218 H@1 0.0060 H@10 0.0470 (84.0s)
+[no_relations s0] epoch  10 loss 5.7169 lr 7.92e-04 sel MRR 0.0186 H@1 0.0040 H@10 0.0440 (63.6s)
+[no_relations s0] epoch  11 loss 5.6091 lr 7.36e-04 sel MRR 0.0212 H@1 0.0055 H@10 0.0455 (61.4s)
+[no_relations s0] epoch  12 loss 5.5215 lr 6.75e-04 sel MRR 0.0208 H@1 0.0060 H@10 0.0450 (74.1s)
+[no_relations s0] epoch  13 loss 5.4538 lr 6.12e-04 sel MRR 0.0188 H@1 0.0025 H@10 0.0460 (79.2s)
+[no_relations s0] early stop at epoch 13 (no select-MRR gain for 6 epochs)
+[no_relations seed 0] report MRR 0.0181 H@1 0.0044 H@5 0.0225 H@10 0.0399 | random H@10 0.0012 | popularity H@10 0.0922
+[no_relations seed 1] train edges 34304, val 6053 (select 1000, report 5053)
+[no_relations s1] epoch   1 loss 22.3100 lr 3.50e-04 sel MRR 0.0038 H@1 0.0010 H@10 0.0070 (69.0s) *
+[no_relations s1] epoch   2 loss 7.6662 lr 6.90e-04 sel MRR 0.0172 H@1 0.0065 H@10 0.0320 (74.3s) *
+[no_relations s1] epoch   3 loss 6.8053 lr 1.00e-03 sel MRR 0.0179 H@1 0.0060 H@10 0.0380 (74.7s) *
+[no_relations s1] epoch   4 loss 6.5970 lr 9.95e-04 sel MRR 0.0213 H@1 0.0085 H@10 0.0400 (74.5s) *
+[no_relations s1] epoch   5 loss 6.3968 lr 9.81e-04 sel MRR 0.0196 H@1 0.0065 H@10 0.0405 (77.8s)
+[no_relations s1] epoch   6 loss 6.2175 lr 9.58e-04 sel MRR 0.0188 H@1 0.0065 H@10 0.0435 (67.4s)
+[no_relations s1] epoch   7 loss 6.0546 lr 9.28e-04 sel MRR 0.0151 H@1 0.0035 H@10 0.0355 (63.9s)
+[no_relations s1] epoch   8 loss 5.9227 lr 8.89e-04 sel MRR 0.0175 H@1 0.0050 H@10 0.0400 (70.7s)
+[no_relations s1] epoch   9 loss 5.8036 lr 8.44e-04 sel MRR 0.0153 H@1 0.0030 H@10 0.0335 (77.7s)
+[no_relations s1] epoch  10 loss 5.6952 lr 7.92e-04 sel MRR 0.0150 H@1 0.0025 H@10 0.0310 (83.2s)
+[no_relations s1] early stop at epoch 10 (no select-MRR gain for 6 epochs)
+[no_relations seed 1] report MRR 0.0173 H@1 0.0045 H@5 0.0198 H@10 0.0362 | random H@10 0.0012 | popularity H@10 0.0906
+[no_relations seed 2] train edges 34304, val 6053 (select 1000, report 5053)
+[no_relations s2] epoch   1 loss 25.9871 lr 3.50e-04 sel MRR 0.0033 H@1 0.0000 H@10 0.0050 (69.0s) *
+[no_relations s2] epoch   2 loss 7.9817 lr 6.90e-04 sel MRR 0.0144 H@1 0.0030 H@10 0.0335 (79.1s) *
+[no_relations s2] epoch   3 loss 6.8464 lr 1.00e-03 sel MRR 0.0174 H@1 0.0065 H@10 0.0330 (87.6s) *
+[no_relations s2] epoch   4 loss 6.6279 lr 9.95e-04 sel MRR 0.0178 H@1 0.0055 H@10 0.0355 (83.5s) *
+[no_relations s2] epoch   5 loss 6.4227 lr 9.81e-04 sel MRR 0.0187 H@1 0.0070 H@10 0.0390 (95.0s) *
+[no_relations s2] epoch   6 loss 6.2514 lr 9.58e-04 sel MRR 0.0147 H@1 0.0025 H@10 0.0340 (77.1s)
+[no_relations s2] epoch   7 loss 6.0924 lr 9.28e-04 sel MRR 0.0159 H@1 0.0030 H@10 0.0360 (74.9s)
+[no_relations s2] epoch   8 loss 5.9691 lr 8.89e-04 sel MRR 0.0176 H@1 0.0045 H@10 0.0365 (76.0s)
+[no_relations s2] epoch   9 loss 5.8328 lr 8.44e-04 sel MRR 0.0176 H@1 0.0050 H@10 0.0385 (67.0s)
+[no_relations s2] epoch  10 loss 5.7238 lr 7.92e-04 sel MRR 0.0163 H@1 0.0040 H@10 0.0380 (59.5s)
+[no_relations s2] epoch  11 loss 5.6265 lr 7.36e-04 sel MRR 0.0159 H@1 0.0030 H@10 0.0380 (59.4s)
+[no_relations s2] early stop at epoch 11 (no select-MRR gain for 6 epochs)
+[no_relations seed 2] report MRR 0.0184 H@1 0.0052 H@5 0.0222 H@10 0.0411 | random H@10 0.0012 | popularity H@10 0.0906
+[no_relations] 3 seeds: report MRR 0.0180±0.0006 H@10 0.0391±0.0025

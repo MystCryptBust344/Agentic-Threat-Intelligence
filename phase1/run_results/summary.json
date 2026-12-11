@@ -1,0 +1,146 @@
+[
+  {
+    "run": "01_train_relation_extractor",
+    "command": "python -X utf8 train_relation_extractor.py",
+    "exit": 0,
+    "seconds": 1253.2
+  },
+  {
+    "run": "02_test_phase1",
+    "command": "python -X utf8 test_phase1.py --seed-mitre",
+    "exit": 0,
+    "seconds": 258.7
+  },
+  {
+    "run": "03_ingestion_pipeline",
+    "command": "python -X utf8 ingestion_pipeline.py --samples 100000 --seed-mitre --export-pyg",
+    "exit": 0,
+    "seconds": 24.9
+  },
+  {
+    "run": "04_ingestion_pipeline_raw_text",
+    "command": "python -X utf8 ingestion_pipeline.py --seed-mitre --raw-text examples/sample_reports.txt --output-dir run_results/raw_text_output",
+    "exit": 0,
+    "seconds": 9.7
+  },
+  {
+    "run": "05_diagnostics",
+    "command": "python -X utf8 diagnostics.py",
+    "exit": 0,
+    "seconds": 4.4
+  },
+  {
+    "run": "06_evaluate_ner",
+    "command": "python -X utf8 evaluate_ner.py",
+    "exit": 0,
+    "seconds": 6.8
+  },
+  {
+    "run": "07_check_near_duplicates",
+    "command": "python -X utf8 check_near_duplicates.py",
+    "exit": 0,
+    "seconds": 29.1
+  },
+  {
+    "run": "08_analyze_schema_ambiguity",
+    "command": "python -X utf8 analyze_schema_ambiguity.py",
+    "exit": 1,
+    "seconds": 103.1
+  },
+  {
+    "run": "09_check_entity_leakage",
+    "command": "python -X utf8 check_entity_leakage.py",
+    "exit": 0,
+    "seconds": 105.2
+  },
+  {
+    "run": "10_check_leakage",
+    "command": "python -X utf8 check_leakage.py",
+    "exit": 0,
+    "seconds": 6.4
+  },
+  {
+    "run": "11_check_production_tkg_determinism",
+    "command": "python -X utf8 check_production_tkg_determinism.py",
+    "exit": 0,
+    "seconds": 8.7
+  },
+  {
+    "run": "12_demo_decay",
+    "command": "python -X utf8 demo_decay.py",
+    "exit": 0,
+    "seconds": 4.7
+  },
+  {
+    "run": "13_diagnose_split_divergence",
+    "command": "python -X utf8 diagnose_split_divergence.py",
+    "exit": 0,
+    "seconds": 1.4
+  },
+  {
+    "run": "14_final_diagnostics",
+    "command": "python -X utf8 final_diagnostics.py",
+    "exit": 0,
+    "seconds": 6.5
+  },
+  {
+    "run": "15_inspect_pyg_features",
+    "command": "python -X utf8 inspect_pyg_features.py",
+    "exit": 0,
+    "seconds": 16.1
+  },
+  {
+    "run": "16_sweep_pdfs_for_stale_numbers",
+    "command": "python -X utf8 sweep_pdfs_for_stale_numbers.py",
+    "exit": 0,
+    "seconds": 1.1
+  },
+  {
+    "run": "17_verify_binary_gatekeeper",
+    "command": "python -X utf8 verify_binary_gatekeeper.py",
+    "exit": 0,
+    "seconds": 27.8
+  },
+  {
+    "run": "18_verify_label_map",
+    "command": "python -X utf8 verify_label_map.py",
+    "exit": 0,
+    "seconds": 3.1
+  },
+  {
+    "run": "19_verify_relation_merge",
+    "command": "python -X utf8 verify_relation_merge.py",
+    "exit": 0,
+    "seconds": 0.5
+  },
+  {
+    "run": "20_verify_val_majority_baseline",
+    "command": "python -X utf8 verify_val_majority_baseline.py",
+    "exit": 0,
+    "seconds": 0.7
+  },
+  {
+    "run": "21_features",
+    "command": "python -X utf8 features.py",
+    "exit": 0,
+    "seconds": 1.0
+  },
+  {
+    "run": "22_entity_linking",
+    "command": "python -X utf8 entity_linking.py",
+    "exit": 0,
+    "seconds": 0.1
+  },
+  {
+    "run": "23_tkg_store",
+    "command": "python -X utf8 tkg_store.py",
+    "exit": 0,
+    "seconds": 4.8
+  },
+  {
+    "run": "24_triplet_extractor",
+    "command": "python -X utf8 triplet_extractor.py",
+    "exit": 0,
+    "seconds": 1.0
+  }
+]

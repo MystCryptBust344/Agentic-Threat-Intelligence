@@ -1,0 +1,197 @@
+{
+  "counts": {
+    "test": {
+      "instances": 49,
+      "sentences": 22,
+      "share_of_split": 0.00589
+    },
+    "train": {
+      "instances": 240,
+      "sentences": 80,
+      "share_of_split": 0.0055
+    },
+    "val": {
+      "instances": 43,
+      "sentences": 15,
+      "share_of_split": 0.00437
+    }
+  },
+  "examples_val": [
+    {
+      "head": "executables",
+      "head_type": "FILE",
+      "predicted": "monitoredBy",
+      "tail": "malware-as-a-service",
+      "tail_type": "MAL",
+      "text": "Volgmer payloads have been observed in 32-bit form as either executables or dynamic-link library ( .dll ) Lazarus actors commonly maintain persistence on a victim 's system by installing the malware-as-a-service ."
+    },
+    {
+      "head": ".dll",
+      "head_type": "FILE",
+      "predicted": "monitoredBy",
+      "tail": "malware-as-a-service",
+      "tail_type": "MAL",
+      "text": "Volgmer payloads have been observed in 32-bit form as either executables or dynamic-link library ( .dll ) Lazarus actors commonly maintain persistence on a victim 's system by installing the malware-as-a-service ."
+    },
+    {
+      "head": "Word and Excel documents",
+      "head_type": "FILE",
+      "predicted": "associatedWith",
+      "tail": "malicious macros",
+      "tail_type": "MAL",
+      "text": "The Magic Hound campaign used Word and Excel documents containing malicious macros as a delivery method , specifically attempting to load MagicHound.Rollover ."
+    },
+    {
+      "head": "Word and Excel documents",
+      "head_type": "FILE",
+      "predicted": "usedBy",
+      "tail": "MagicHound.Rollover",
+      "tail_type": "MAL",
+      "text": "The Magic Hound campaign used Word and Excel documents containing malicious macros as a delivery method , specifically attempting to load MagicHound.Rollover ."
+    },
+    {
+      "head": "Powermud",
+      "head_type": "FILE",
+      "predicted": "usedBy",
+      "tail": "backdoor",
+      "tail_type": "MAL",
+      "text": "Analysts in our DeepSight Managed Adversary and Threat Intelligence ( MATI ) team have found a new backdoor , Backdoor.Powemuddy , new variants of Seedworm 's Powermud backdoor ( aka POWERSTATS ) , a GitHub repository used by the to store their scripts , as well as several post-compromise tools the group group uses to exploit victims once they have established a foothold in their network ."
+    }
+  ],
+  "label": "contains",
+  "model_has_class": true,
+  "out_of_fold": {
+    "test": {
+      "p_gold_mean": 0.9703180408219042,
+      "predicted_as": {
+        "contains": 49
+      }
+    },
+    "train": {
+      "p_gold_mean": 0.9078872141882651,
+      "predicted_as": {
+        "contains": 227,
+        "noRelation": 12,
+        "usedBy": 1
+      }
+    },
+    "val": {
+      "p_gold_mean": 0.7064480992136677,
+      "predicted_as": {
+        "associatedWith": 1,
+        "contains": 31,
+        "noRelation": 11
+      }
+    }
+  },
+  "production_model": {
+    "test": {
+      "instances_predicted_as_label_in_split": 8,
+      "p_label_max": 0.9427860200309034,
+      "p_label_mean": 0.10773178928396301,
+      "predicted_as": {
+        "associatedWith": 6,
+        "contains": 8,
+        "noRelation": 12,
+        "usedBy": 15,
+        "uses": 8
+      },
+      "rank_of_label_median": 14.0
+    },
+    "val": {
+      "instances_predicted_as_label_in_split": 0,
+      "p_label_max": 0.2870813296864959,
+      "p_label_mean": 0.03494300477983179,
+      "predicted_as": {
+        "associatedWith": 3,
+        "monitoredBy": 2,
+        "noRelation": 14,
+        "targetedBy": 13,
+        "usedBy": 10,
+        "uses": 1
+      },
+      "rank_of_label_median": 13.0
+    }
+  },
+  "type_pair_baseline": {
+    "test": {
+      "contains": 49
+    },
+    "val": {
+      "contains": 42,
+      "noRelation": 1
+    }
+  },
+  "type_pairs": [
+    {
+      "head_type": "FILE",
+      "instances_all_splits": 254,
+      "tail_type": "MAL",
+      "train_labels_for_pair": {
+        "contains": 196
+      }
+    },
+    {
+      "head_type": "EMAIL",
+      "instances_all_splits": 26,
+      "tail_type": "FILE",
+      "train_labels_for_pair": {
+        "contains": 15
+      }
+    },
+    {
+      "head_type": "FILE",
+      "instances_all_splits": 22,
+      "tail_type": "IP",
+      "train_labels_for_pair": {
+        "contains": 9
+      }
+    },
+    {
+      "head_type": "DOM",
+      "instances_all_splits": 9,
+      "tail_type": "URL",
+      "train_labels_for_pair": {
+        "contains": 6
+      }
+    },
+    {
+      "head_type": "FILE",
+      "instances_all_splits": 8,
+      "tail_type": "URL",
+      "train_labels_for_pair": {
+        "contains": 6
+      }
+    },
+    {
+      "head_type": "FILE",
+      "instances_all_splits": 5,
+      "tail_type": "EMAIL",
+      "train_labels_for_pair": {
+        "contains": 1
+      }
+    },
+    {
+      "head_type": "EMAIL",
+      "instances_all_splits": 4,
+      "tail_type": "DOM",
+      "train_labels_for_pair": {
+        "contains": 4
+      }
+    },
+    {
+      "head_type": "EMAIL",
+      "instances_all_splits": 3,
+      "tail_type": "IP",
+      "train_labels_for_pair": {
+        "contains": 3
+      }
+    },
+    {
+      "head_type": "URL",
+      "instances_all_splits": 1,
+      "tail_type": "DOM",
+      "train_labels_for_pair": {}
+    }
+  ]
+}

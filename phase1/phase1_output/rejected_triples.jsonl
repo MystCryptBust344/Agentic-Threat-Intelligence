@@ -1,0 +1,622 @@
+{"c_nlp": 0.4422261065074074, "rel": "uses", "src": "FILE::lure documents", "tgt": "PROT::DDE", "ts": 1778709300.0}
+{"c_nlp": 0.17759873037737442, "rel": "uses", "src": "TOOL::sample", "tgt": "SECTEAM::FireEye", "ts": 1778742300.0}
+{"c_nlp": 0.48962562557857614, "rel": "uses", "src": "TOOL::loaders", "tgt": "SECTEAM::Novetta", "ts": 1778763300.0}
+{"c_nlp": 0.3760921408782856, "rel": "uses", "src": "ACT::SMB packet", "tgt": "IP::192.168.56.20", "ts": 1778789700.0}
+{"c_nlp": 0.3550002810780751, "rel": "uses", "src": "ACT::SMB packet", "tgt": "IP::172.16.99.5", "ts": 1778789700.0}
+{"c_nlp": 0.14026460191255624, "rel": "hasVulnerability", "src": "PROT::Server Message Block", "tgt": "VULNAME::MS17-010", "ts": 1778790000.0}
+{"c_nlp": 0.05564158512869793, "rel": "hasVulnerability", "src": "PROT::SMB", "tgt": "VULNAME::MS17-010", "ts": 1778790000.0}
+{"c_nlp": 0.3298729929723848, "rel": "uses", "src": "ACT::campaign", "tgt": "IP::103.236.150.14", "ts": 1778818800.0}
+{"c_nlp": 0.24687944018403643, "rel": "hasVulnerability", "src": "IP::103.236.150.14", "tgt": "VULID::CVE-2017-11882", "ts": 1778818800.0}
+{"c_nlp": 0.10369041096013988, "rel": "usedBy", "src": "HASH::cca268c13885ad5751eb70371bbc9ce8c8795654fedb90d9e3886cbcfe323671", "tgt": "ACT::dropped two executables", "ts": 1778833500.0}
+{"c_nlp": 0.43685265101316073, "rel": "uses", "src": "Attack-Pattern::attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7", "tgt": "DOM::www.poisonivy-rat.com", "ts": 1778862900.0}
+{"c_nlp": 0.13919383674479288, "rel": "monitoredBy", "src": "FILE::malicious files", "tgt": "SECTEAM::MalwareBytes", "ts": 1778890500.0}
+{"c_nlp": 0.20419627459947928, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::access to the victim 's email", "ts": 1778894100.0}
+{"c_nlp": 0.17127789396051715, "rel": "usedBy", "src": "EMAIL::email", "tgt": "Attack-Pattern::attack-pattern--bbe5b322-e2af-4a5e-9625-a4e62bf84ed3", "ts": 1778894100.0}
+{"c_nlp": 0.18419282894614353, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::chat accounts", "ts": 1778894100.0}
+{"c_nlp": 0.3498763511006262, "rel": "uses", "src": "IDTY::oil and gas", "tgt": "DOM::greensky27.vicp.net", "ts": 1778908500.0}
+{"c_nlp": 0.34344436775635745, "rel": "associatedWith", "src": "DOM::greensky27.vicp.net", "tgt": "LOC::South China Sea", "ts": 1778908500.0}
+{"c_nlp": 0.43529288000432, "rel": "associatedWith", "src": "DOM::greensky27.vicp.net", "tgt": "LOC::Southeast Asia", "ts": 1778908500.0}
+{"c_nlp": 0.027874808022296794, "rel": "associatedWith", "src": "LOC::Tehran", "tgt": "DOM::checkgoogle.org", "ts": 1778931300.0}
+{"c_nlp": 0.03222990318756357, "rel": "associatedWith", "src": "LOC::Tehran", "tgt": "DOM::mydomain1607.com", "ts": 1778931300.0}
+{"c_nlp": 0.022418387061465646, "rel": "associatedWith", "src": "LOC::Tehran", "tgt": "DOM::chmail.ir", "ts": 1778931300.0}
+{"c_nlp": 0.021649026399810287, "rel": "associatedWith", "src": "LOC::IR", "tgt": "DOM::checkgoogle.org", "ts": 1778931300.0}
+{"c_nlp": 0.025239543448632072, "rel": "associatedWith", "src": "LOC::IR", "tgt": "DOM::mydomain1607.com", "ts": 1778931300.0}
+{"c_nlp": 0.017687032328600052, "rel": "associatedWith", "src": "LOC::IR", "tgt": "DOM::chmail.ir", "ts": 1778931300.0}
+{"c_nlp": 0.1965425584697735, "rel": "targetedBy", "src": "DOM::mydomain1110.com", "tgt": "ACT::WHOIS data artifacts", "ts": 1778931600.0}
+{"c_nlp": 0.32495730984053484, "rel": "usedBy", "src": "IP::185.162.235.0/24", "tgt": "Threat-Actor::intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d", "ts": 1778947500.0}
+{"c_nlp": 0.45254533450776546, "rel": "uses", "src": "TOOL::PowerShell-based", "tgt": "SECTEAM::FireEye", "ts": 1778960400.0}
+{"c_nlp": 0.09555517117680459, "rel": "associatedWith", "src": "LOC::Taiwanese", "tgt": "IP::IP", "ts": 1778983800.0}
+{"c_nlp": 0.21117111626677676, "rel": "associatedWith", "src": "LOC::Xicheng District of Beijing", "tgt": "IP::221.216.0.0/13", "ts": 1779079500.0}
+{"c_nlp": 0.4606427221273146, "rel": "usedBy", "src": "DOM::domains", "tgt": "MAL::malware", "ts": 1779098400.0}
+{"c_nlp": 0.3205587042239181, "rel": "targetedBy", "src": "DOM::voguextra.com", "tgt": "Threat-Actor::intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1", "ts": 1779106200.0}
+{"c_nlp": 0.28003895766182796, "rel": "associatedWith", "src": "DOM::voguextra.com", "tgt": "FILE::Devoted To Humanity", "ts": 1779106200.0}
+{"c_nlp": 0.26277208545129754, "rel": "uses", "src": "TOOL::InPage", "tgt": "SECTEAM::Kaspersky", "ts": 1779154200.0}
+{"c_nlp": 0.4601794713456383, "rel": "uses", "src": "TOOL::InPage software", "tgt": "SECTEAM::Kaspersky", "ts": 1779154800.0}
+{"c_nlp": 0.308021284689295, "rel": "uses", "src": "SECTEAM::Talos", "tgt": "EMAIL::email", "ts": 1779178800.0}
+{"c_nlp": 0.3330048233517874, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::login credentials", "ts": 1779178800.0}
+{"c_nlp": 0.2154813609734684, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::government", "ts": 1779178800.0}
+{"c_nlp": 0.2029460083784329, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::hijacking", "ts": 1779178800.0}
+{"c_nlp": 0.1133396003086649, "rel": "uses", "src": "EMAIL::email", "tgt": "PROT::DNS", "ts": 1779178800.0}
+{"c_nlp": 0.0766812932865556, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::email", "ts": 1779178800.0}
+{"c_nlp": 0.15334634483101495, "rel": "targetedBy", "src": "DOM::e.g.webmail.finance.gov.lb", "tgt": "ACT::intercepted email", "ts": 1779179100.0}
+{"c_nlp": 0.13337134931652928, "rel": "targetedBy", "src": "DOM::e.g.webmail.finance.gov.lb", "tgt": "Attack-Pattern::attack-pattern--bc76d0a4-db11-4551-9ac4-01a469cfb161", "ts": 1779179100.0}
+{"c_nlp": 0.08682755510449348, "rel": "uses", "src": "ACT::dupe users", "tgt": "URL::URL", "ts": 1779191100.0}
+{"c_nlp": 0.024013056318096446, "rel": "uses", "src": "IDTY::bank", "tgt": "URL::URL", "ts": 1779191100.0}
+{"c_nlp": 0.4623324530609657, "rel": "monitoredBy", "src": "PROT::DNS", "tgt": "SECTEAM::Kessem", "ts": 1779194100.0}
+{"c_nlp": 0.1429398822161433, "rel": "uses", "src": "TOOL::C&C", "tgt": "SECTEAM::Symantec", "ts": 1779196200.0}
+{"c_nlp": 0.19796723550585527, "rel": "uses", "src": "SECTEAM::Palo Alto Networks WildFire", "tgt": "EMAIL::e-mails", "ts": 1779202200.0}
+{"c_nlp": 0.47976194934960875, "rel": "contains", "src": "EMAIL::e-mails", "tgt": "FILE::malicious documents", "ts": 1779202200.0}
+{"c_nlp": 0.2627661884148201, "rel": "usedBy", "src": "EMAIL::e-mails", "tgt": "IDTY::Israeli Gmail account", "ts": 1779202200.0}
+{"c_nlp": 0.2503784099849177, "rel": "usedBy", "src": "EMAIL::e-mails", "tgt": "IDTY::industrial organization", "ts": 1779202200.0}
+{"c_nlp": 0.30725428413039285, "rel": "uses", "src": "SECTEAM::WildFire", "tgt": "EMAIL::e-mail", "ts": 1779202800.0}
+{"c_nlp": 0.35769183409438604, "rel": "contains", "src": "EMAIL::e-mail", "tgt": "FILE::Word document", "ts": 1779202800.0}
+{"c_nlp": 0.33188662849414813, "rel": "contains", "src": "EMAIL::e-mail", "tgt": "FILE::hello.docx", "ts": 1779202800.0}
+{"c_nlp": 0.3180804867306668, "rel": "contains", "src": "EMAIL::e-mail", "tgt": "FILE::Word document", "ts": 1779202800.0}
+{"c_nlp": 0.05940794808725418, "rel": "contains", "src": "FILE::cryptic filenames", "tgt": "EMAIL::email", "ts": 1779209100.0}
+{"c_nlp": 0.06330600178235248, "rel": "contains", "src": "FILE::audio", "tgt": "EMAIL::e-mail", "ts": 1779227700.0}
+{"c_nlp": 0.058683897400462474, "rel": "contains", "src": "FILE::documents", "tgt": "EMAIL::e-mail", "ts": 1779227700.0}
+{"c_nlp": 0.02970977579275664, "rel": "usedBy", "src": "EMAIL::e-mail", "tgt": "IDTY::critical infrastructure engineering firms", "ts": 1779227700.0}
+{"c_nlp": 0.02420318791523302, "rel": "usedBy", "src": "EMAIL::e-mail", "tgt": "IDTY::government agencies", "ts": 1779227700.0}
+{"c_nlp": 0.024066589923327775, "rel": "usedBy", "src": "EMAIL::e-mail", "tgt": "IDTY::financial houses", "ts": 1779227700.0}
+{"c_nlp": 0.020521879036761802, "rel": "usedBy", "src": "EMAIL::e-mail", "tgt": "IDTY::academia", "ts": 1779227700.0}
+{"c_nlp": 0.1850580495475205, "rel": "uses", "src": "TOOL::Black", "tgt": "SECTEAM::FireEye", "ts": 1779232200.0}
+{"c_nlp": 0.311326251938312, "rel": "uses", "src": "ACT::PDF command", "tgt": "URL::URL", "ts": 1779245700.0}
+{"c_nlp": 0.20909562895223974, "rel": "usedBy", "src": "URL::URL", "tgt": "Threat-Actor::intrusion-set--4283ae19-69c7-4347-a35e-b56f08eb660b", "ts": 1779245700.0}
+{"c_nlp": 0.2021621534841258, "rel": "targetedBy", "src": "DOM::changeip.com", "tgt": "ACT::establish free subdomains", "ts": 1779252000.0}
+{"c_nlp": 0.05350433371825193, "rel": "monitoredBy", "src": "PROT::DNS", "tgt": "SECTEAM::TRAC", "ts": 1779252900.0}
+{"c_nlp": 0.010552892974144074, "rel": "associatedWith", "src": "LOC::Myanmar", "tgt": "DOM::www.flymna.com", "ts": 1779263400.0}
+{"c_nlp": 0.02871993666093215, "rel": "uses", "src": "SECTEAM::Kaspersky Lab", "tgt": "EMAIL::emails", "ts": 1779291300.0}
+{"c_nlp": 0.3492360260504013, "rel": "contains", "src": "EMAIL::emails", "tgt": "FILE::attachments", "ts": 1779291300.0}
+{"c_nlp": 0.022848630838828703, "rel": "associatedWith", "src": "LOC::German", "tgt": "IP::148.251.55.114", "ts": 1779327300.0}
+{"c_nlp": 0.4888882648476192, "rel": "uses", "src": "IDTY::provider", "tgt": "IP::148.251.55.114", "ts": 1779327300.0}
+{"c_nlp": 0.22265097888039834, "rel": "uses", "src": "ACT::2013 attacks", "tgt": "DOM::www.iphonedevsdk.com", "ts": 1779333000.0}
+{"c_nlp": 0.28350547772585305, "rel": "monitors", "src": "SECTEAM::Booz Allen Hamilton", "tgt": "PROT::HTTP", "ts": 1779337500.0}
+{"c_nlp": 0.13971564372734172, "rel": "monitors", "src": "SECTEAM::Booz Allen Hamilton", "tgt": "PROT::TCP", "ts": 1779337500.0}
+{"c_nlp": 0.16888613002432198, "rel": "monitors", "src": "SECTEAM::AhnLab", "tgt": "PROT::HTTP", "ts": 1779337500.0}
+{"c_nlp": 0.07666114737671736, "rel": "monitors", "src": "SECTEAM::AhnLab", "tgt": "PROT::TCP", "ts": 1779337500.0}
+{"c_nlp": 0.04227151302808043, "rel": "monitoredBy", "src": "FILE::sample", "tgt": "SECTEAM::US-CERT advisory", "ts": 1779432300.0}
+{"c_nlp": 0.2747369447267965, "rel": "monitors", "src": "SECTEAM::Kaspersky", "tgt": "DOM::outlook.live.com", "ts": 1779456600.0}
+{"c_nlp": 0.23303182449628743, "rel": "uses", "src": "SECTEAM::Kaspersky", "tgt": "EMAIL::intelreports@kaspersky.com", "ts": 1779484800.0}
+{"c_nlp": 0.33271131700070794, "rel": "targetedBy", "src": "DOM::feeds.rapidfeeds.com", "tgt": "Threat-Actor::intrusion-set--247cb30b-955f-42eb-97a5-a89fef69341e", "ts": 1779498600.0}
+{"c_nlp": 0.05770497679641995, "rel": "associatedWith", "src": "PROT::DNS", "tgt": "IP::1.1.1.1", "ts": 1779524400.0}
+{"c_nlp": 0.4981155140268649, "rel": "associatedWith", "src": "VULID::CVE-20188440", "tgt": "VULNAME::elevation of privilege vulnerability", "ts": 1779540900.0}
+{"c_nlp": 0.14196690896898953, "rel": "monitoredBy", "src": "FILE::data", "tgt": "SECTEAM::we", "ts": 1779561000.0}
+{"c_nlp": 0.22618399466834516, "rel": "monitors", "src": "SECTEAM::Group-IB", "tgt": "IP::185.20.187.89", "ts": 1779589500.0}
+{"c_nlp": 0.23876714732403034, "rel": "associatedWith", "src": "VULID::CVE-2017-11882", "tgt": "FILE::documents", "ts": 1779629100.0}
+{"c_nlp": 0.18120231440048437, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::infection vector", "ts": 1779633900.0}
+{"c_nlp": 0.13715852858457586, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::campaigns", "ts": 1779633900.0}
+{"c_nlp": 0.009657477996915522, "rel": "monitoredBy", "src": "FILE::executables", "tgt": "SECTEAM::Trend Micro", "ts": 1779709200.0}
+{"c_nlp": 0.010568127142503794, "rel": "monitoredBy", "src": "FILE::executables", "tgt": "SECTEAM::Trend Micro Smart Protection Suites", "ts": 1779709200.0}
+{"c_nlp": 0.011799543813323895, "rel": "monitoredBy", "src": "FILE::executables", "tgt": "SECTEAM::Worry-Free Business Security", "ts": 1779709200.0}
+{"c_nlp": 0.011294632354332647, "rel": "monitoredBy", "src": "FILE::.dll", "tgt": "SECTEAM::Trend Micro", "ts": 1779709200.0}
+{"c_nlp": 0.014219295362255984, "rel": "monitoredBy", "src": "FILE::.dll", "tgt": "SECTEAM::Trend Micro Smart Protection Suites", "ts": 1779709200.0}
+{"c_nlp": 0.015690954416351443, "rel": "monitoredBy", "src": "FILE::.dll", "tgt": "SECTEAM::Worry-Free Business Security", "ts": 1779709200.0}
+{"c_nlp": 0.10369041096013988, "rel": "usedBy", "src": "HASH::cca268c13885ad5751eb70371bbc9ce8c8795654fedb90d9e3886cbcfe323671", "tgt": "ACT::dropped two executables", "ts": 1779711600.0}
+{"c_nlp": 0.13919383674479288, "rel": "monitoredBy", "src": "FILE::malicious files", "tgt": "SECTEAM::MalwareBytes", "ts": 1779714300.0}
+{"c_nlp": 0.3205587042239181, "rel": "targetedBy", "src": "DOM::voguextra.com", "tgt": "Threat-Actor::intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1", "ts": 1779726900.0}
+{"c_nlp": 0.28003895766182796, "rel": "associatedWith", "src": "DOM::voguextra.com", "tgt": "FILE::Devoted To Humanity", "ts": 1779726900.0}
+{"c_nlp": 0.30725428413039285, "rel": "uses", "src": "SECTEAM::WildFire", "tgt": "EMAIL::e-mail", "ts": 1779737400.0}
+{"c_nlp": 0.35769183409438604, "rel": "contains", "src": "EMAIL::e-mail", "tgt": "FILE::Word document", "ts": 1779737400.0}
+{"c_nlp": 0.33188662849414813, "rel": "contains", "src": "EMAIL::e-mail", "tgt": "FILE::hello.docx", "ts": 1779737400.0}
+{"c_nlp": 0.3180804867306668, "rel": "contains", "src": "EMAIL::e-mail", "tgt": "FILE::Word document", "ts": 1779737400.0}
+{"c_nlp": 0.2747369447267965, "rel": "monitors", "src": "SECTEAM::Kaspersky", "tgt": "DOM::outlook.live.com", "ts": 1779768600.0}
+{"c_nlp": 0.23303182449628743, "rel": "uses", "src": "SECTEAM::Kaspersky", "tgt": "EMAIL::intelreports@kaspersky.com", "ts": 1779778200.0}
+{"c_nlp": 0.01334582734072675, "rel": "associatedWith", "src": "EMAIL::e-mail", "tgt": "VULNAME::Scarlet Mimic exploit", "ts": 1779787800.0}
+{"c_nlp": 0.2341958695680238, "rel": "uses", "src": "TOOL::Magnitude EK", "tgt": "SECTEAM::FireEye", "ts": 1779790800.0}
+{"c_nlp": 0.40425093014199975, "rel": "hasVulnerability", "src": "IDTY::NSA", "tgt": "VULNAME::ETERNALBLUE", "ts": 1779792300.0}
+{"c_nlp": 0.3298729929723848, "rel": "uses", "src": "ACT::campaign", "tgt": "IP::103.236.150.14", "ts": 1779828000.0}
+{"c_nlp": 0.24687944018403643, "rel": "hasVulnerability", "src": "IP::103.236.150.14", "tgt": "VULID::CVE-2017-11882", "ts": 1779828000.0}
+{"c_nlp": 0.47815682852678026, "rel": "hasVulnerability", "src": "IDTY::Microsoft", "tgt": "VULNAME::Microsoft Office vulnerability", "ts": 1779833100.0}
+{"c_nlp": 0.4601794713456383, "rel": "uses", "src": "TOOL::InPage software", "tgt": "SECTEAM::Kaspersky", "ts": 1779843000.0}
+{"c_nlp": 0.4872803185493809, "rel": "associatedWith", "src": "VULID::CVE-20188440", "tgt": "VULNAME::vulnerability", "ts": 1779864000.0}
+{"c_nlp": 0.48996461130317454, "rel": "uses", "src": "FILE::lure documents", "tgt": "PROT::Microsoft Office Dynamic Data Exchange", "ts": 1779900900.0}
+{"c_nlp": 0.4422261065074074, "rel": "uses", "src": "FILE::lure documents", "tgt": "PROT::DDE", "ts": 1779900900.0}
+{"c_nlp": 0.22032976266646032, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::victim 's email", "ts": 1779912000.0}
+{"c_nlp": 0.1266873665647639, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::social media", "ts": 1779912000.0}
+{"c_nlp": 0.10924708378003042, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::chat accounts", "ts": 1779912000.0}
+{"c_nlp": 0.308021284689295, "rel": "uses", "src": "SECTEAM::Talos", "tgt": "EMAIL::email", "ts": 1779928500.0}
+{"c_nlp": 0.3330048233517874, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::login credentials", "ts": 1779928500.0}
+{"c_nlp": 0.2154813609734684, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::government", "ts": 1779928500.0}
+{"c_nlp": 0.2029460083784329, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::hijacking", "ts": 1779928500.0}
+{"c_nlp": 0.1133396003086649, "rel": "uses", "src": "EMAIL::email", "tgt": "PROT::DNS", "ts": 1779928500.0}
+{"c_nlp": 0.0766812932865556, "rel": "usedBy", "src": "EMAIL::email", "tgt": "ACT::email", "ts": 1779928500.0}
+{"c_nlp": 0.4784255206985442, "rel": "associatedWith", "src": "DOM::e.g.webmail.finance.gov.lb", "tgt": "EMAIL::email", "ts": 1779928800.0}
+{"c_nlp": 0.13189266180111386, "rel": "usedBy", "src": "EMAIL::email", "tgt": "IDTY::VPN credentials", "ts": 1779928800.0}
+{"c_nlp": 0.08682755510449348, "rel": "uses", "src": "ACT::dupe users", "tgt": "URL::URL", "ts": 1779929700.0}
+{"c_nlp": 0.024013056318096446, "rel": "uses", "src": "IDTY::bank", "tgt": "URL::URL", "ts": 1779929700.0}
+{"c_nlp": 0.2021621534841258, "rel": "targetedBy", "src": "DOM::changeip.com", "tgt": "ACT::establish free subdomains", "ts": 1779934800.0}
+{"c_nlp": 0.01334582734072675, "rel": "associatedWith", "src": "EMAIL::e-mail", "tgt": "VULNAME::Scarlet Mimic exploit", "ts": 1779947100.0}
+{"c_nlp": 0.2341958695680238, "rel": "uses", "src": "TOOL::Magnitude EK", "tgt": "SECTEAM::FireEye", "ts": 1779950100.0}
+{"c_nlp": 0.40425093014199975, "rel": "hasVulnerability", "src": "IDTY::NSA", "tgt": "VULNAME::ETERNALBLUE", "ts": 1779951600.0}
+{"c_nlp": 0.3298729929723848, "rel": "uses", "src": "ACT::campaign", "tgt": "IP::103.236.150.14", "ts": 1779987300.0}
+{"c_nlp": 0.24687944018403643, "rel": "hasVulnerability", "src": "IP::103.236.150.14", "tgt": "VULID::CVE-2017-11882", "ts": 1779987300.0}
+{"c_nlp": 0.47815682852678026, "rel": "hasVulnerability", "src": "IDTY::Microsoft", "tgt": "VULNAME::Microsoft Office vulnerability", "ts": 1779992400.0}
+{"c_nlp": 0.4601794713456383, "rel": "uses", "src": "TOOL::InPage software", "tgt": "SECTEAM::Kaspersky", "ts": 1780002300.0}
+{"c_nlp": 0.4872803185493809, "rel": "associatedWith", "src": "VULID::CVE-20188440", "tgt": "VULNAME::vulnerability", "ts": 1780023300.0}
+{"c_nlp": 0.020801260911514127, "rel": "contains", "src": "FILE::text messages", "tgt": "EMAIL::emails", "ts": 1780039500.0}
+{"c_nlp": 0.10369041096013988, "rel": "usedBy", "src": "HASH::cca268c13885ad5751eb70371bbc9ce8c8795654fedb90d9e3886cbcfe323671", "tgt": "ACT::dropped two executables", "ts": 1780051500.0}
+{"c_nlp": 0.43685265101316073, "rel": "uses", "src": "Attack-Pattern::attack-pattern--4061e78c-1284-44b4-9116-73e4ac3912f7", "tgt": "DOM::www.poisonivy-rat.com", "ts": 1780053900.0}
+{"c_nlp": 0.045593792102639794, "rel": "monitoredBy", "src": "FILE::sample", "tgt": "SECTEAM::US-CERT advisory TA17-117A", "ts": 1780075200.0}
+{"c_nlp": 0.022627534327735573, "rel": "associatedWith", "src": "PROT::HTTP", "tgt": "FILE::files", "ts": 1780086600.0}
+{"c_nlp": 0.10369041096013988, "rel": "usedBy", "src": "HASH::cca268c13885ad5751eb70371bbc9ce8c8795654fedb90d9e3886cbcfe323671", "tgt": "ACT::dropped two executables", "ts": 1780093200.0}
+{"c_nlp": 0.13293878139892332, "rel": "uses", "src": "SECTEAM::Volexity", "tgt": "EMAIL::e-mails", "ts": 1780155000.0}
+{"c_nlp": 0.37386129456573297, "rel": "uses", "src": "SECTEAM::Volexity", "tgt": "EMAIL::e-mail", "ts": 1780155000.0}
+{"c_nlp": 0.48996461130317454, "rel": "uses", "src": "FILE::lure documents", "tgt": "PROT::Microsoft Office Dynamic Data Exchange", "ts": 1780168200.0}
+{"c_nlp": 0.4422261065074074, "rel": "uses", "src": "FILE::lure documents", "tgt": "PROT::DDE", "ts": 1780168200.0}
+{"c_nlp": 0.13293878139892332, "rel": "uses", "src": "SECTEAM::Volexity", "tgt": "EMAIL::e-mails", "ts": 1780176600.0}
+{"c_nlp": 0.37386129456573297, "rel": "uses", "src": "SECTEAM::Volexity", "tgt": "EMAIL::e-mail", "ts": 1780176600.0}
+{"c_nlp": 0.34908593354511375, "rel": "targetedBy", "src": "DOM::newsnstat.com", "tgt": "ACT::HANGOVER campaigns", "ts": 1780184400.0}
+{"c_nlp": 0.3850724836780223, "rel": "targetedBy", "src": "DOM::newsnstat.com", "tgt": "ACT::MONSOON campaign", "ts": 1780184400.0}
+{"c_nlp": 0.020801260911514127, "rel": "contains", "src": "FILE::text messages", "tgt": "EMAIL::emails", "ts": 1780226700.0}
+{"c_nlp": 0.0554459961008836, "rel": "associatedWith", "src": "LOC::Germany", "tgt": "DOM::1dnscontrol.com", "ts": 1780301700.0}
+{"c_nlp": 0.0535054175579293, "rel": "associatedWith", "src": "LOC::Japan", "tgt": "DOM::1dnscontrol.com", "ts": 1780301700.0}
+{"c_nlp": 0.45268603388644146, "rel": "monitors", "src": "SECTEAM::FireEye", "tgt": "DOM::1dnscontrol.com", "ts": 1780303500.0}
+{"c_nlp": 0.3961752336885352, "rel": "monitors", "src": "SECTEAM::FireEye", "tgt": "DOM::1dnscontrol.com", "ts": 1780303500.0}
+{"c_nlp": 0.046132482359699314, "rel": "usedBy", "src": "DOM::1dnscontrol.com", "tgt": "MAL::dropper", "ts": 1780303500.0}
+{"c_nlp": 0.2837782624462714, "rel": "associatedWith", "src": "VULID::CVE-2017-11882", "tgt": "FILE::documents", "ts": 1780319700.0}
+{"c_nlp": 0.2837782624462714, "rel": "associatedWith", "src": "VULID::CVE-2017-11882", "tgt": "FILE::documents", "ts": 1780340100.0}
+{"c_nlp": 0.3498763511006262, "rel": "uses", "src": "IDTY::oil and gas", "tgt": "DOM::greensky27.vicp.net", "ts": 1780361100.0}
+{"c_nlp": 0.34344436775635745, "rel": "associatedWith", "src": "DOM::greensky27.vicp.net", "tgt": "LOC::South China Sea", "ts": 1780361100.0}
+{"c_nlp": 0.43529288000432, "rel": "associatedWith", "src": "DOM::greensky27.vicp.net", "tgt": "LOC::Southeast Asia", "ts": 1780361100.0}
+{"c_nlp": 0.3760921408782856, "rel": "uses", "src": "ACT::SMB packet", "tgt": "IP::192.168.56.20", "ts": 1780367100.0}
+{"c_nlp": 0.3550002810780751, "rel": "uses", "src": "ACT::SMB packet", "tgt": "IP::172.16.99.5", "ts": 1780367100.0}
+{"c_nlp": 0.16892100640584554, "rel": "uses", "src": "TOOL::4H", "tgt": "SECTEAM::CrowdStrike", "ts": 1780369800.0}
+{"c_nlp": 0.47477086762193793, "rel": "uses", "src": "TOOL::4H", "tgt": "SECTEAM::CrowdStrike Intelligence", "ts": 1780369800.0}
+{"c_nlp": 0.15269530181343483, "rel": "uses", "src": "Malware::malware--7bec698a-7e20-4fd3-bb6a-12787770fb1a", "tgt": "SECTEAM::CrowdStrike", "ts": 1780369800.0}
+{"c_nlp": 0.4435880658998741, "rel": "uses", "src": "Malware::malware--7bec698a-7e20-4fd3-bb6a-12787770fb1a", "tgt": "SECTEAM::CrowdStrike Intelligence", "ts": 1780369800.0}
+{"c_nlp": 0.01334582734072675, "rel": "associatedWith", "src": "EMAIL::e-mail", "tgt": "VULNAME::Scarlet Mimic exploit", "ts": 1780392000.0}
+{"c_nlp": 0.22823082847109855, "rel": "uses", "src": "TOOL::web shell parameters", "tgt": "SECTEAM::FireEye", "ts": 1780406700.0}
+{"c_nlp": 0.2341958695680238, "rel": "uses", "src": "TOOL::Magnitude EK", "tgt": "SECTEAM::FireEye", "ts": 1780436400.0}
+{"c_nlp": 0.40425093014199975, "rel": "hasVulnerability", "src": "IDTY::NSA", "tgt": "VULNAME::ETERNALBLUE", "ts": 1780465500.0}
+{"c_nlp": 0.10659677316733117, "rel": "targetedBy", "src": "DOM::domforworld.com", "tgt": "ACT::WINDSHIFT activity", "ts": 1780498800.0}
+{"c_nlp": 0.06478516552551943, "rel": "associatedWith", "src": "PROT::SOL protocol", "tgt": "FILE::imrsdk.dll", "ts": 1780510500.0}
+{"c_nlp": 0.45268603388644146, "rel": "monitors", "src": "SECTEAM::FireEye", "tgt": "DOM::1dnscontrol.com", "ts": 1780515600.0}
+{"c_nlp": 0.3961752336885352, "rel": "monitors", "src": "SECTEAM::FireEye", "tgt": "DOM::1dnscontrol.com", "ts": 1780515600.0}
+{"c_nlp": 0.046132482359699314, "rel": "usedBy", "src": "DOM::1dnscontrol.com", "tgt": "MAL::dropper", "ts": 1780515600.0}
+{"c_nlp": 0.1580675653759953, "rel": "associatedWith", "src": "URL::http://comonscar.in", "tgt": "IP::82.145.40.46", "ts": 1780568700.0}
+{"c_nlp": 0.05729521160259887, "rel": "associatedWith", "src": "PROT::DNS", "tgt": "FILE::.NET", "ts": 1780576500.0}
+{"c_nlp": 0.47879341872785935, "rel": "uses", "src": "OS::Windows", "tgt": "ENCR::MD5", "ts": 1780586700.0}
+{"c_nlp": 0.4901902957249562, "rel": "uses", "src": "SECTEAM::FireEye", "tgt": "HASH::3d2b3c9f50ed36bef90139e6dd250f140c373664984b97a97a5a70333387d18d", "ts": 1780588500.0}
+{"c_nlp": 0.16628486357116654, "rel": "associatedWith", "src": "IP::89.34.237.118", "tgt": "URL::http://89.34.237.118:808/Rar32.exe", "ts": 1780590900.0}
+{"c_nlp": 0.3039126239090213, "rel": "associatedWith", "src": "IP::192.119.15.36", "tgt": "URL::http://192.119.15.36:880/ftp.exe", "ts": 1780591800.0}
+{"c_nlp": 0.2594244006994627, "rel": "monitors", "src": "SECTEAM::ESET", "tgt": "URL::https://bugcheck.xigncodeservice.com/Common/Lib/Common_bsod.php", "ts": 1780618800.0}
+{"c_nlp": 0.49520239554152284, "rel": "contains", "src": "DOM::infestexe.com", "tgt": "URL::https://www.facebook.com/infest.in.th", "ts": 1780620900.0}
+{"c_nlp": 0.18017568738148526, "rel": "contains", "src": "FILE::Win32/Winnti.AG", "tgt": "URL::https://bugcheck.xigncodeservice.com/Common/Lib/Common_bsod.php", "ts": 1780624500.0}
+{"c_nlp": 0.46861295651692025, "rel": "associatedWith", "src": "IP::149.28.156.61", "tgt": "Malware::malware--94379dec-5c87-49db-b36e-66abc0b81344", "ts": 1780639200.0}
+{"c_nlp": 0.3555134430055812, "rel": "associatedWith", "src": "IP::149.28.156.61", "tgt": "MAL::KHRat", "ts": 1780639200.0}
+{"c_nlp": 0.17611664842503696, "rel": "usedBy", "src": "DOM::bafunpda.xyz", "tgt": "MAL::KHRAT Trojan", "ts": 1780645200.0}
+{"c_nlp": 0.40715469888768535, "rel": "contains", "src": "FILE::templates.vbs", "tgt": "URL::http://geticons.ddns.net/ADMIN-PC_E42CAF54//autoindex.php", "ts": 1780649700.0}
+{"c_nlp": 0.32601820625403016, "rel": "contains", "src": "FILE::templates.vbs", "tgt": "URL::hxp://get-icons.ddns.net", "ts": 1780649700.0}
+{"c_nlp": 0.4613560004750512, "rel": "contains", "src": "FILE::IndexOfce.exe", "tgt": "URL::http://masseffect.space/<PC_Name>_<Hex_Drive_SN>/post.php", "ts": 1780650600.0}
+{"c_nlp": 0.02574941260801088, "rel": "associatedWith", "src": "URL::C&C", "tgt": "LOC::Hong Kong", "ts": 1780672200.0}
+{"c_nlp": 0.4847908072965141, "rel": "uses", "src": "IDTY::OTAs", "tgt": "DOM::Booking.com", "ts": 1780686000.0}
+{"c_nlp": 0.11995779160903283, "rel": "associatedWith", "src": "LOC::Shanghai", "tgt": "IP::58.247.242.254", "ts": 1780689600.0}
+{"c_nlp": 0.20766461869446193, "rel": "usedBy", "src": "EMAIL::lfengg@163.com", "tgt": "IDTY::Kai Optical Information Technology", "ts": 1780693200.0}
+{"c_nlp": 0.21534036999087233, "rel": "contains", "src": "EMAIL::lfengg@163.com", "tgt": "DOM::aunewsonline.com", "ts": 1780693200.0}
+{"c_nlp": 0.19787688189763705, "rel": "contains", "src": "EMAIL::lfengg@163.com", "tgt": "DOM::canadatvsite.com", "ts": 1780693200.0}
+{"c_nlp": 0.2821567020233384, "rel": "contains", "src": "EMAIL::lfengg@163.com", "tgt": "DOM::todayusa.org", "ts": 1780693200.0}
+{"c_nlp": 0.11266014080268859, "rel": "associatedWith", "src": "LOC::Shanghai", "tgt": "DOM::aunewsonline.com", "ts": 1780693200.0}
+{"c_nlp": 0.11035512163111508, "rel": "associatedWith", "src": "LOC::Shanghai", "tgt": "DOM::canadatvsite.com", "ts": 1780693200.0}
+{"c_nlp": 0.08832596992950034, "rel": "associatedWith", "src": "LOC::Shanghai", "tgt": "DOM::todayusa.org", "ts": 1780693200.0}
+{"c_nlp": 0.4236966928893496, "rel": "uses", "src": "IDTY::Kai Optical Information Technology", "tgt": "DOM::aunewsonline.com", "ts": 1780693200.0}
+{"c_nlp": 0.42449047561447556, "rel": "uses", "src": "IDTY::Kai Optical Information Technology", "tgt": "DOM::canadatvsite.com", "ts": 1780693200.0}
+{"c_nlp": 0.461786619612034, "rel": "uses", "src": "IDTY::Kai Optical Information Technology", "tgt": "DOM::todayusa.org", "ts": 1780693200.0}
+{"c_nlp": 0.4491729119196501, "rel": "associatedWith", "src": "DOM::aunewsonline.com", "tgt": "LOC::Canada", "ts": 1780693200.0}
+{"c_nlp": 0.06678198861102233, "rel": "associatedWith", "src": "LOC::Australia", "tgt": "DOM::canadatvsite.com", "ts": 1780693200.0}
+{"c_nlp": 0.043121069862519755, "rel": "associatedWith", "src": "LOC::Australia", "tgt": "DOM::todayusa.org", "ts": 1780693200.0}
+{"c_nlp": 0.021275390983802916, "rel": "associatedWith", "src": "LOC::Canada", "tgt": "DOM::todayusa.org", "ts": 1780693200.0}
+{"c_nlp": 0.02276758373787115, "rel": "associatedWith", "src": "URL::status.acmetoy.com", "tgt": "FILE::myScript.js", "ts": 1780701300.0}
+{"c_nlp": 0.02883662287219959, "rel": "associatedWith", "src": "URL::status.acmetoy.com", "tgt": "FILE::css.css", "ts": 1780701300.0}
+{"c_nlp": 0.28173824812798565, "rel": "contains", "src": "FILE::myScript.js", "tgt": "URL::status.acmetoy.com", "ts": 1780701300.0}
+{"c_nlp": 0.03211084617704538, "rel": "associatedWith", "src": "URL::status.acmetoy.com", "tgt": "FILE::css.css", "ts": 1780701300.0}
+{"c_nlp": 0.09908524762306153, "rel": "associatedWith", "src": "URL::documents.myPicture.info", "tgt": "FILE::info.asp", "ts": 1780701900.0}
+{"c_nlp": 0.12570135118671577, "rel": "associatedWith", "src": "URL::www.documents.myPicture.info", "tgt": "FILE::info.asp", "ts": 1780701900.0}
+{"c_nlp": 0.04987213240052833, "rel": "uses", "src": "PROT::HTTP", "tgt": "ENCR::Base64", "ts": 1780703400.0}
+{"c_nlp": 0.033479533271376746, "rel": "uses", "src": "IDTY::Taiwanese government", "tgt": "URL::http://shwoo.gov.taipei/buyer_flowchart.asp", "ts": 1780704300.0}
+{"c_nlp": 0.48471950513054035, "rel": "usedBy", "src": "EMAIL::admin@338", "tgt": "Malware::malware--2a6f4c7b-e690-4cc7-ab6b-1f821fb6b80b", "ts": 1780706100.0}
+{"c_nlp": 0.46846108905140116, "rel": "uses", "src": "IDTY::DKSec", "tgt": "DOM::https://www.synack.com/company", "ts": 1780710900.0}
+{"c_nlp": 0.08708576308941327, "rel": "uses", "src": "IDTY::DKSec", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.08258630794323754, "rel": "contains", "src": "DOM::www.dksec.com", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.3812884093620786, "rel": "uses", "src": "IDTY::OKIOK", "tgt": "DOM::www.okiok.com/services/tailored-solutions", "ts": 1780710900.0}
+{"c_nlp": 0.4591539756673071, "rel": "uses", "src": "IDTY::OKIOK", "tgt": "DOM::www.datatics.com/cyber-security", "ts": 1780710900.0}
+{"c_nlp": 0.37294678832422146, "rel": "uses", "src": "IDTY::OKIOK", "tgt": "DOM::https://www.synack.com/company", "ts": 1780710900.0}
+{"c_nlp": 0.05931521329566198, "rel": "uses", "src": "IDTY::OKIOK", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.047623206694208685, "rel": "contains", "src": "DOM::www.okiok.com/services/tailored-solutions", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.0953452566170812, "rel": "uses", "src": "IDTY::MainNerve", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.08258630794323754, "rel": "contains", "src": "DOM::www.mainnerve.com", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.3687530079254616, "rel": "uses", "src": "IDTY::Datics", "tgt": "DOM::www.datatics.com/cyber-security", "ts": 1780710900.0}
+{"c_nlp": 0.37294678832422146, "rel": "uses", "src": "IDTY::Datics", "tgt": "DOM::https://www.synack.com/company", "ts": 1780710900.0}
+{"c_nlp": 0.05931521329566198, "rel": "uses", "src": "IDTY::Datics", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.04619653555434608, "rel": "contains", "src": "DOM::www.datatics.com/cyber-security", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.47380733495733174, "rel": "uses", "src": "IDTY::Perspective Risk", "tgt": "DOM::https://www.synack.com/company", "ts": 1780710900.0}
+{"c_nlp": 0.08799210557258261, "rel": "uses", "src": "IDTY::Perspective Risk", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.08258630794323754, "rel": "contains", "src": "DOM::www.perspectiverisk.com", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.266474987896404, "rel": "uses", "src": "IDTY::Synack", "tgt": "DOM::https://www.synack.com/company", "ts": 1780710900.0}
+{"c_nlp": 0.0429938371884688, "rel": "uses", "src": "IDTY::Synack", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.05680396395003081, "rel": "contains", "src": "DOM::https://www.synack.com/company", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.08670791634825784, "rel": "uses", "src": "IDTY::FireEye", "tgt": "URL::https://www.fireeye.com/services/penetration-testing.html", "ts": 1780710900.0}
+{"c_nlp": 0.11320199412987098, "rel": "associatedWith", "src": "PROT::SSL", "tgt": "FILE::rtegre.exe", "ts": 1780715100.0}
+{"c_nlp": 0.09055287489731458, "rel": "associatedWith", "src": "PROT::SSL", "tgt": "FILE::wprgxyeqd79.exe", "ts": 1780715100.0}
+{"c_nlp": 0.013984937588316357, "rel": "associatedWith", "src": "LOC::Bulgarian", "tgt": "IP::217.12.201.159", "ts": 1780716900.0}
+{"c_nlp": 0.017531860779629257, "rel": "contains", "src": "DOM::kentona[.su", "tgt": "URL::https://kentona[.su/xpepriubgpokejifuv7efrhguskdgfjn/ananas.exe https://kentona[.su/xpepriubgpokejifuv7efrhguskdgfjn/pasmmm.exe", "ts": 1780717200.0}
+{"c_nlp": 0.12482813193773942, "rel": "targetedBy", "src": "DOM::kentona[.su", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.12482813193773942, "rel": "targetedBy", "src": "DOM::kentona[.su", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.12482813193773942, "rel": "targetedBy", "src": "DOM::kentona[.su", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.12482813193773942, "rel": "targetedBy", "src": "DOM::kentona[.su", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.12482813193773942, "rel": "targetedBy", "src": "DOM::kentona[.su", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.05798837477015231, "rel": "associatedWith", "src": "IP::47.245.58.124", "tgt": "URL::https://kentona[.su/xpepriubgpokejifuv7efrhguskdgfjn/ananas.exe https://kentona[.su/xpepriubgpokejifuv7efrhguskdgfjn/pasmmm.exe", "ts": 1780717200.0}
+{"c_nlp": 0.47791027138968856, "rel": "usedBy", "src": "IP::47.245.58.124", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.47791027138968856, "rel": "usedBy", "src": "IP::47.245.58.124", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.47791027138968856, "rel": "usedBy", "src": "IP::47.245.58.124", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.47791027138968856, "rel": "usedBy", "src": "IP::47.245.58.124", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.47791027138968856, "rel": "usedBy", "src": "IP::47.245.58.124", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.0020132871430502118, "rel": "contains", "src": "URL::https://kentona[.su/xpepriubgpokejifuv7efrhguskdgfjn/ananas.exe https://kentona[.su/xpepriubgpokejifuv7efrhguskdgfjn/pasmmm.exe", "tgt": "DOM::217[.12.201.159", "ts": 1780717200.0}
+{"c_nlp": 0.07741694946719893, "rel": "targetedBy", "src": "DOM::217[.12.201.159", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.08977128748310147, "rel": "targetedBy", "src": "DOM::217[.12.201.159", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.08977128748310147, "rel": "targetedBy", "src": "DOM::217[.12.201.159", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.08977128748310147, "rel": "targetedBy", "src": "DOM::217[.12.201.159", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.08977128748310147, "rel": "targetedBy", "src": "DOM::217[.12.201.159", "tgt": "Threat-Actor::intrusion-set--7eda3dd8-b09b-4705-8090-c2ad9fb8c14d", "ts": 1780717200.0}
+{"c_nlp": 0.22082785770020347, "rel": "uses", "src": "PROT::TCP", "tgt": "ENCR::XOR", "ts": 1780721100.0}
+{"c_nlp": 0.36388019038593816, "rel": "usedBy", "src": "DOM::news.softfix.co.kr", "tgt": "Malware::malware--b6b3dfc7-9a81-43ff-ac04-698bad48973a", "ts": 1780723800.0}
+{"c_nlp": 0.21505861995244607, "rel": "usedBy", "src": "DOM::www.gokickes.com", "tgt": "MAL::Invader variant", "ts": 1780724400.0}
+{"c_nlp": 0.35926699161432724, "rel": "associatedWith", "src": "VULNAME::Heartbleed vulnerability", "tgt": "PROT::IP", "ts": 1780744200.0}
+{"c_nlp": 0.40866588235469076, "rel": "associatedWith", "src": "VULID::CVE-2014-0160", "tgt": "PROT::IP", "ts": 1780744200.0}
+{"c_nlp": 0.40679952568166616, "rel": "associatedWith", "src": "ACT::campaigns", "tgt": "OS::Android", "ts": 1780759800.0}
+{"c_nlp": 0.05350433371825193, "rel": "monitoredBy", "src": "PROT::DNS", "tgt": "SECTEAM::TRAC", "ts": 1780761900.0}
+{"c_nlp": 0.11172800896521634, "rel": "associatedWith", "src": "PROT::IP", "tgt": "IP::128.127.105.13", "ts": 1780764300.0}
+{"c_nlp": 0.48356836372402523, "rel": "usedBy", "src": "IP::128.127.105.13", "tgt": "APT::APT-C-35", "ts": 1780764300.0}
+{"c_nlp": 0.460116410767066, "rel": "targetedBy", "src": "OS::MacOS", "tgt": "ACT::Linux", "ts": 1780771500.0}
+{"c_nlp": 0.4972577262276838, "rel": "associatedWith", "src": "VULID::CVE-20188440", "tgt": "VULNAME::vulnerability", "ts": 1780777500.0}
+{"c_nlp": 0.052132595139887626, "rel": "associatedWith", "src": "PROT::HTTP", "tgt": "FILE::TONEDEAF", "ts": 1780779600.0}
+{"c_nlp": 0.11898158912721019, "rel": "associatedWith", "src": "PROT::IP", "tgt": "FILE::malicious document", "ts": 1780782300.0}
+{"c_nlp": 0.460116410767066, "rel": "targetedBy", "src": "OS::MacOS", "tgt": "ACT::Linux", "ts": 1780787100.0}
+{"c_nlp": 0.35926699161432724, "rel": "associatedWith", "src": "VULNAME::Heartbleed vulnerability", "tgt": "PROT::IP", "ts": 1780794900.0}
+{"c_nlp": 0.40866588235469076, "rel": "associatedWith", "src": "VULID::CVE-2014-0160", "tgt": "PROT::IP", "ts": 1780794900.0}
+{"c_nlp": 0.17993455586206208, "rel": "usedBy", "src": "URL::http://127.0.0.1:5555/#{random_string}.js?ip=#{my_ip}", "tgt": "MAL::OSX_DOK.C", "ts": 1780801800.0}
+{"c_nlp": 0.3705318388100645, "rel": "uses", "src": "Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b", "tgt": "URL::URLs", "ts": 1780802700.0}
+{"c_nlp": 0.06766501631643408, "rel": "usedBy", "src": "DOM::dw.downloadtesting.com", "tgt": "Tool::tool--da04ac30-27da-4959-a67d-450ce47d9470", "ts": 1780806900.0}
+{"c_nlp": 0.48989437270330777, "rel": "uses", "src": "DOM::dw.downloadtesting.com", "tgt": "ENCR::SHA256", "ts": 1780807200.0}
+{"c_nlp": 0.17976073376917626, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ts.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1480374019627647, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::u2.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11947714690933232, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::index.gif", "ts": 1780816800.0}
+{"c_nlp": 0.1480374019627647, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ego.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1480374019627647, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::jpx.exe", "ts": 1780816800.0}
+{"c_nlp": 0.17926278778798432, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::sxr.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1359886018278737, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14464545627541323, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.13996012311800712, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1475981581296273, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::u2.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09681270243389038, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::index.gif", "ts": 1780816800.0}
+{"c_nlp": 0.12176762275758357, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ego.exe", "ts": 1780816800.0}
+{"c_nlp": 0.12176762275758357, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::jpx.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1483550688238091, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::sxr.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1113243326109058, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11758007537786877, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11351275003021163, "rel": "associatedWith", "src": "DOM::http://ditetec.com", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08767939362350498, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::index.gif", "ts": 1780816800.0}
+{"c_nlp": 0.10757466446108774, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::ego.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10757466446108774, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::jpx.exe", "ts": 1780816800.0}
+{"c_nlp": 0.13219033490243748, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::sxr.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09848675287974656, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10477608068203133, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10506271140895128, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10086711839370206, "rel": "associatedWith", "src": "DOM::http://domass.com.ua", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.17976073376917626, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::ego.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1480374019627647, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::jpx.exe", "ts": 1780816800.0}
+{"c_nlp": 0.17926278778798432, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::sxr.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1359886018278737, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14464545627541323, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.14480849427126385, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.13996012311800712, "rel": "associatedWith", "src": "DOM::http://firop.com", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1475981581296273, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::jpx.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1483550688238091, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::sxr.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1113243326109058, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11758007537786877, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11351275003021163, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1737854956122913, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::sxr.exe", "ts": 1780816800.0}
+{"c_nlp": 0.1113243326109058, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11758007537786877, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11806736694340537, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.11351275003021163, "rel": "associatedWith", "src": "DOM::http://unoset.com", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07762224202257877, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::inc.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.0755030082062903, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07582839226128033, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07186986106287976, "rel": "associatedWith", "src": "DOM::https://doci.download", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::gls.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08130231692577435, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://farhenzel.co", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::trb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08130231692577435, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://farsonka.co", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::mrb.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08130231692577435, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://formsonat.co", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::scu.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08130231692577435, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://fortuma.co", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::6ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08130231692577435, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ven.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08130231692577435, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08346777177880882, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ven.tvv", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://iilliiill.bid", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10360416487919386, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::mov.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10082368893110945, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10082368893110945, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10082368893110945, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10082368893110945, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10082368893110945, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10082368893110945, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09659560968510922, "rel": "associatedWith", "src": "DOM::https://lom.party", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10126107277987305, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::ex3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.0944994483980168, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10126107277987305, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::u3.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.0944994483980168, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10126107277987305, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vmer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.0944994483980168, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.10126107277987305, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::vsync.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.09894207412039822, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.0944994483980168, "rel": "associatedWith", "src": "DOM::https://naiillad.date", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://notepad-plus-plus.org/repository", "tgt": "FILE::7.x/7.4.2/npp.7.4.2.Installer.exe", "ts": 1780816800.0}
+{"c_nlp": 0.081639941258758, "rel": "associatedWith", "src": "DOM::https://notepad-plus-plus.org/repository", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://notepad-plus-plus.org/repository", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.08382832809302793, "rel": "associatedWith", "src": "DOM::https://prof.cricket", "tgt": "FILE::wp.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07784786710376482, "rel": "associatedWith", "src": "DOM::https://prof.cricket", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.07943444428965726, "rel": "associatedWith", "src": "DOM::https://tvavi.win", "tgt": "FILE::pago.exe", "ts": 1780816800.0}
+{"c_nlp": 0.3259941674043996, "rel": "uses", "src": "Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b", "tgt": "DOM::analytics-google.org", "ts": 1780839900.0}
+{"c_nlp": 0.49009761668775204, "rel": "uses", "src": "TOOL::DNS", "tgt": "PROT::Network Time Protocol", "ts": 1780851600.0}
+{"c_nlp": 0.45844477165140873, "rel": "uses", "src": "TOOL::DNS", "tgt": "PROT::NTP", "ts": 1780851600.0}
+{"c_nlp": 0.19457669316280718, "rel": "targetedBy", "src": "DOM::Malwr.com", "tgt": "ACT::Targeted Attacks", "ts": 1780854300.0}
+{"c_nlp": 0.3148738340190251, "rel": "associatedWith", "src": "DOM::Malwr.com", "tgt": "LOC::Middle East", "ts": 1780854300.0}
+{"c_nlp": 0.08982519978334023, "rel": "usedBy", "src": "DOM::Malwr.com", "tgt": "MAL::KASPERAGENT", "ts": 1780854300.0}
+{"c_nlp": 0.10705071320593551, "rel": "usedBy", "src": "DOM::Malwr.com", "tgt": "Malware::malware--8c050cea-86e1-4b63-bf21-7af4fa483349", "ts": 1780854300.0}
+{"c_nlp": 0.24265000687425153, "rel": "targetedBy", "src": "DOM::mailsinfo.net", "tgt": "ACT::Targeted Attacks", "ts": 1780854300.0}
+{"c_nlp": 0.06072925112535304, "rel": "usedBy", "src": "DOM::mailsinfo.net", "tgt": "MAL::KASPERAGENT", "ts": 1780854300.0}
+{"c_nlp": 0.07768931376295213, "rel": "usedBy", "src": "DOM::mailsinfo.net", "tgt": "Malware::malware--8c050cea-86e1-4b63-bf21-7af4fa483349", "ts": 1780854300.0}
+{"c_nlp": 0.40358083992654403, "rel": "associatedWith", "src": "IP::109.248.148.42", "tgt": "Malware::malware--a4f57468-fbd5-49e4-8476-52088220b92d", "ts": 1780857300.0}
+{"c_nlp": 0.19519187484670636, "rel": "associatedWith", "src": "URL::http://109.248.148.42/office/thememl/2012/main/attachedTemplate.dotm", "tgt": "FILE::settings.xml.rels", "ts": 1780857900.0}
+{"c_nlp": 0.266700227448301, "rel": "uses", "src": "IP::109.248.148.42", "tgt": "ENCR::MD5", "ts": 1780858500.0}
+{"c_nlp": 0.266700227448301, "rel": "uses", "src": "IP::109.248.148.42", "tgt": "ENCR::MD5", "ts": 1780858500.0}
+{"c_nlp": 0.19559266877070625, "rel": "uses", "src": "IDTY::NATO", "tgt": "DOM::nato-news.com", "ts": 1780863600.0}
+{"c_nlp": 0.19893623610721722, "rel": "uses", "src": "IDTY::NATO", "tgt": "DOM::bbc-news.org", "ts": 1780863600.0}
+{"c_nlp": 0.32417999708687767, "rel": "uses", "src": "IDTY::Afghan Ministry of Foreign Affairs", "tgt": "DOM::nato-news.com", "ts": 1780863600.0}
+{"c_nlp": 0.3228493785984819, "rel": "uses", "src": "IDTY::Afghan Ministry of Foreign Affairs", "tgt": "DOM::bbc-news.org", "ts": 1780863600.0}
+{"c_nlp": 0.24299647791225878, "rel": "uses", "src": "IDTY::Pakistani Military", "tgt": "DOM::nato-news.com", "ts": 1780863600.0}
+{"c_nlp": 0.2409414940881641, "rel": "uses", "src": "IDTY::Pakistani Military", "tgt": "DOM::bbc-news.org", "ts": 1780863600.0}
+{"c_nlp": 0.04827121976497525, "rel": "hasVulnerability", "src": "DOM::nato-news.com", "tgt": "VULNAME::zero-day", "ts": 1780863600.0}
+{"c_nlp": 0.035157705050800445, "rel": "hasVulnerability", "src": "DOM::bbc-news.org", "tgt": "VULNAME::zero-day", "ts": 1780863600.0}
+{"c_nlp": 0.2634437278666329, "rel": "associatedWith", "src": "LOC::America", "tgt": "DOM::hillaryclinton.com", "ts": 1780865400.0}
+{"c_nlp": 0.1316583906564988, "rel": "associatedWith", "src": "LOC::America", "tgt": "DOM::www.hillaryclinton.com", "ts": 1780865400.0}
+{"c_nlp": 0.4422691865606492, "rel": "uses", "src": "DOM::hillaryclinton.com", "tgt": "PROT::DNS", "ts": 1780865700.0}
+{"c_nlp": 0.43197465525675277, "rel": "associatedWith", "src": "LOC::U.S.", "tgt": "DOM::dnc.org", "ts": 1780866900.0}
+{"c_nlp": 0.13597280394891983, "rel": "uses", "src": "OS::Windows", "tgt": "ENCR::3DES", "ts": 1780874100.0}
+{"c_nlp": 0.46879458093785176, "rel": "associatedWith", "src": "HASH::f6f88caf49a3e32174387cacfa144a89", "tgt": "ENCR::XOR-based", "ts": 1780875000.0}
+{"c_nlp": 0.381512472414985, "rel": "associatedWith", "src": "IP::204.74.215.58", "tgt": "DOM::antivirus-groups.com", "ts": 1780900200.0}
+{"c_nlp": 0.023200575002177946, "rel": "hasVulnerability", "src": "PROT::HTTP", "tgt": "VULID::CVE-2019-0604", "ts": 1780905600.0}
+{"c_nlp": 0.23644913185616256, "rel": "associatedWith", "src": "PROT::HTTP", "tgt": "FILE::/_layouts/15/picker.aspx", "ts": 1780905600.0}
+{"c_nlp": 0.3790518128631442, "rel": "associatedWith", "src": "VULID::CVE-2019-0604", "tgt": "PROT::HTTP", "ts": 1780906800.0}
+{"c_nlp": 0.49943468310550376, "rel": "associatedWith", "src": "PROT::HTTP", "tgt": "FILE::c.aspx", "ts": 1780906800.0}
+{"c_nlp": 0.2144186546417399, "rel": "hasVulnerability", "src": "IP::176.31.112.10", "tgt": "VULNAME::Heartbleed", "ts": 1780912200.0}
+{"c_nlp": 0.22963355681483372, "rel": "associatedWith", "src": "PROT::SSL", "tgt": "IP::213.251.187.145", "ts": 1780913400.0}
+{"c_nlp": 0.45059803835266127, "rel": "uses", "src": "IDTY::CrookServers", "tgt": "IP::213.251.187.145", "ts": 1780913400.0}
+{"c_nlp": 0.44014958380533303, "rel": "uses", "src": "PROT::SSL", "tgt": "ENCR::MD5", "ts": 1780913700.0}
+{"c_nlp": 0.18637442228322754, "rel": "uses", "src": "PROT::SSL", "tgt": "ENCR::SHA1", "ts": 1780913700.0}
+{"c_nlp": 0.15844934812761163, "rel": "uses", "src": "PROT::SSL", "tgt": "ENCR::sha1", "ts": 1780913700.0}
+{"c_nlp": 0.2022284147298121, "rel": "uses", "src": "PROT::SSL", "tgt": "ENCR::RSA", "ts": 1780913700.0}
+{"c_nlp": 0.25271639667492823, "rel": "associatedWith", "src": "IP::213.251.187.145", "tgt": "Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b", "ts": 1780914300.0}
+{"c_nlp": 0.4234199102706097, "rel": "targets", "src": "Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c", "tgt": "DOM::qov.al", "ts": 1780914300.0}
+{"c_nlp": 0.2650078124546622, "rel": "contains", "src": "EMAIL::root@8569985.securefastserver.com", "tgt": "DOM::nethostnet.com", "ts": 1780918200.0}
+{"c_nlp": 0.3582393753161347, "rel": "monitoredBy", "src": "PROT::Dynamic Data Exchange", "tgt": "SECTEAM::McAfee", "ts": 1780919100.0}
+{"c_nlp": 0.2905518533586451, "rel": "monitoredBy", "src": "PROT::DDE", "tgt": "SECTEAM::McAfee", "ts": 1780919100.0}
+{"c_nlp": 0.3000920065100534, "rel": "usedBy", "src": "URL::http://supservermgr.com/sys/upd/pageupd.php", "tgt": "Malware::malware--a4f57468-fbd5-49e4-8476-52088220b92d", "ts": 1780920600.0}
+{"c_nlp": 0.22337218805758519, "rel": "associatedWith", "src": "IP::185.25.50.93", "tgt": "Malware::malware--a4f57468-fbd5-49e4-8476-52088220b92d", "ts": 1780921500.0}
+{"c_nlp": 0.3371141177427483, "rel": "associatedWith", "src": "IP::220.158.216.127", "tgt": "Malware::malware--a4f57468-fbd5-49e4-8476-52088220b92d", "ts": 1780922700.0}
+{"c_nlp": 0.15535431562219496, "rel": "uses", "src": "PROT::DDE", "tgt": "HASH::f27836430742c9e014e1b080d89c47e43db299c2e00d0c0801a2830b41b57bc1", "ts": 1780924500.0}
+{"c_nlp": 0.031464046464104466, "rel": "associatedWith", "src": "PROT::DDE", "tgt": "IP::220.158.216.127", "ts": 1780924500.0}
+{"c_nlp": 0.46760262531916214, "rel": "associatedWith", "src": "VULID::CVE-2015-1701", "tgt": "OS::Windows 8", "ts": 1780934700.0}
+{"c_nlp": 0.4360740675291131, "rel": "uses", "src": "SECTEAM::Upcoming Defense", "tgt": "EMAIL::events@ihsmarkit.com", "ts": 1780935000.0}
+{"c_nlp": 0.3808882935146491, "rel": "uses", "src": "SECTEAM::360", "tgt": "EMAIL::events@ihsmarkit.com", "ts": 1780935000.0}
+{"c_nlp": 0.3863395800291594, "rel": "targetedBy", "src": "DOM::Hotfixmsupload.com", "tgt": "Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c", "ts": 1780936200.0}
+{"c_nlp": 0.4712882681752696, "rel": "targetedBy", "src": "DOM::Hotfixmsupload.com", "tgt": "Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c", "ts": 1780936200.0}
+{"c_nlp": 0.3488752435184755, "rel": "targetedBy", "src": "DOM::Hotfixmsupload.com", "tgt": "Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c", "ts": 1780936200.0}
+{"c_nlp": 0.41777417211595075, "rel": "targetedBy", "src": "DOM::Cdnverify.net", "tgt": "Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c", "ts": 1780936500.0}
+{"c_nlp": 0.36859591466628894, "rel": "usedBy", "src": "ENCR::MD5", "tgt": "DOM::mvband.net", "ts": 1780936800.0}
+{"c_nlp": 0.36426812755885307, "rel": "usedBy", "src": "ENCR::MD5", "tgt": "DOM::mvtband.net", "ts": 1780936800.0}
+{"c_nlp": 0.45747962009360543, "rel": "usedBy", "src": "ENCR::base64", "tgt": "DOM::mvband.net", "ts": 1780936800.0}
+{"c_nlp": 0.4285118893972774, "rel": "usedBy", "src": "ENCR::base64", "tgt": "DOM::mvtband.net", "ts": 1780936800.0}
+{"c_nlp": 0.36997568894746663, "rel": "usedBy", "src": "ENCR::MD5", "tgt": "DOM::mvband.net", "ts": 1780936800.0}
+{"c_nlp": 0.36587621669992065, "rel": "usedBy", "src": "ENCR::MD5", "tgt": "DOM::mvtband.net", "ts": 1780936800.0}
+{"c_nlp": 0.23703641067693926, "rel": "usedBy", "src": "PROT::HTTPS", "tgt": "URL::https://200.122.181.25/catalog/products/books.php", "ts": 1780938900.0}
+{"c_nlp": 0.3564252052991981, "rel": "contains", "src": "FILE::crash list ( Lion Air Boeing 737 ).docx", "tgt": "IP::188.241.58.170", "ts": 1780939200.0}
+{"c_nlp": 0.020199151419355885, "rel": "associatedWith", "src": "PROT::SMTPS", "tgt": "FILE::Bishtr.cam47", "ts": 1780939800.0}
+{"c_nlp": 0.02037575491528331, "rel": "associatedWith", "src": "PROT::SMTPS", "tgt": "FILE::Lobrek.chizh", "ts": 1780939800.0}
+{"c_nlp": 0.02037575491528331, "rel": "associatedWith", "src": "PROT::SMTPS", "tgt": "FILE::Cervot.woprov", "ts": 1780939800.0}
+{"c_nlp": 0.3171293031698249, "rel": "uses", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "PROT::SMTPS", "ts": 1780940100.0}
+{"c_nlp": 0.2510193550674571, "rel": "usedBy", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "MAL::Trojan", "ts": 1780940400.0}
+{"c_nlp": 0.10466343081537408, "rel": "uses", "src": "EMAIL::trala.cosh2@post.cz", "tgt": "PROT::POP3S", "ts": 1780941000.0}
+{"c_nlp": 0.2905866435129877, "rel": "uses", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "PROT::SMTPS", "ts": 1780941300.0}
+{"c_nlp": 0.09779774063201872, "rel": "usedBy", "src": "EMAIL::trala.cosh2@post.cz", "tgt": "MAL::Cannon Trojan", "ts": 1780941600.0}
+{"c_nlp": 0.25246243830735254, "rel": "uses", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "PROT::SMTPS", "ts": 1780942200.0}
+{"c_nlp": 0.10466343081537408, "rel": "uses", "src": "EMAIL::trala.cosh2@post.cz", "tgt": "PROT::POP3S", "ts": 1780942500.0}
+{"c_nlp": 0.27296665526720193, "rel": "uses", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "PROT::SMTPS", "ts": 1780942800.0}
+{"c_nlp": 0.3207144920917429, "rel": "uses", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "PROT::SMTPS", "ts": 1780943100.0}
+{"c_nlp": 0.3056339656621928, "rel": "uses", "src": "EMAIL::sahro.bella7@post.cz", "tgt": "PROT::SMTPS", "ts": 1780943400.0}
+{"c_nlp": 0.07096708974083056, "rel": "monitoredBy", "src": "PROT::SMTPS", "tgt": "SECTEAM::Palo Alto Networks", "ts": 1780944000.0}
+{"c_nlp": 0.08659246278868647, "rel": "monitoredBy", "src": "PROT::SMTPS", "tgt": "SECTEAM::AutoFocus", "ts": 1780944000.0}
+{"c_nlp": 0.08081665485868482, "rel": "monitoredBy", "src": "PROT::SMTPS", "tgt": "SECTEAM::WildFire", "ts": 1780944000.0}
+{"c_nlp": 0.0753143170077841, "rel": "monitoredBy", "src": "PROT::POP3S", "tgt": "SECTEAM::Palo Alto Networks", "ts": 1780944000.0}
+{"c_nlp": 0.09135664954836614, "rel": "monitoredBy", "src": "PROT::POP3S", "tgt": "SECTEAM::AutoFocus", "ts": 1780944000.0}
+{"c_nlp": 0.08499709705223658, "rel": "monitoredBy", "src": "PROT::POP3S", "tgt": "SECTEAM::WildFire", "ts": 1780944000.0}
+{"c_nlp": 0.1684698095588233, "rel": "monitoredBy", "src": "FILE::mcut.exe", "tgt": "SECTEAM::Norman Safeground AS", "ts": 1780961700.0}
+{"c_nlp": 0.054368602457360714, "rel": "usedBy", "src": "DOM::www.kz-info.net", "tgt": "Malware::malware--64fa0de0-6240-41f4-8638-f4ca7ed528fd", "ts": 1780963500.0}
+{"c_nlp": 0.012702704297083518, "rel": "hasVulnerability", "src": "DOM::www.kz-info.net", "tgt": "VULNAME::PCRat Gh0st", "ts": 1780963500.0}
+{"c_nlp": 0.045263894150677386, "rel": "usedBy", "src": "DOM::www.kz-info.net", "tgt": "MAL::Trojan", "ts": 1780963500.0}
+{"c_nlp": 0.47810438258363774, "rel": "associatedWith", "src": "VULNAME::PCRat Gh0st", "tgt": "DOM::www.ruvim.net", "ts": 1780963500.0}
+{"c_nlp": 0.042444755558009827, "rel": "associatedWith", "src": "PROT::IP", "tgt": "IP::127.0.0.1", "ts": 1780977000.0}
+{"c_nlp": 0.06281179082768062, "rel": "associatedWith", "src": "PROT::IP", "tgt": "IP::8.8.8.8", "ts": 1780977300.0}

@@ -1,0 +1,1887 @@
+{
+  "encoder": "markusbayer/CySecBERT@c9e04e35",
+  "setup": "AZERG/published",
+  "lr": 2e-05,
+  "batch": 16,
+  "max_epochs": 4,
+  "runs": {
+    "types+text": {
+      "seeds": [
+        {
+          "seed": 0,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.7035175879396985,
+            "acc_positive_only": 0.7134502923976608,
+            "macro_f1": 0.4321464166503675,
+            "macro_f1_positive_labels": 0.4145871894664695,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5445859872611465,
+            "acc_positive_only": 0.5369369369369369,
+            "macro_f1": 0.24703722196828665,
+            "macro_f1_positive_labels": 0.23898654944030176,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.6133909287257019,
+            "acc_positive_only": 0.6134259259259259,
+            "macro_f1": 0.2717819586455895,
+            "macro_f1_positive_labels": 0.2676785336664066,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 34,
+            "a_wrong_b_right": 137,
+            "p_value": 7.407009786794131e-16
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.5294117647058824,
+              "recall": 0.9,
+              "f1": 0.6666666666666666,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1": 0.4,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.36666666666666664,
+              "recall": 0.4782608695652174,
+              "f1": 0.41509433962264153,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "indicates": {
+              "precision": 0.6857142857142857,
+              "recall": 0.7547169811320755,
+              "f1": 0.718562874251497,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.4166666666666667,
+              "recall": 0.3125,
+              "f1": 0.35714285714285715,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.29931972789115646,
+              "recall": 0.6027397260273972,
+              "f1": 0.4,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14,
+              "train_count": 10
+            },
+            "targets": {
+              "precision": 0.5466666666666666,
+              "recall": 0.640625,
+              "f1": 0.5899280575539568,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.6277372262773723,
+              "recall": 0.5972222222222222,
+              "f1": 0.6120996441281139,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.8064516129032258,
+              "recall": 0.7575757575757576,
+              "f1": 0.78125,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.7085427135678392,
+            "acc_positive_only": 0.7251461988304093,
+            "macro_f1": 0.41162054981547946,
+            "macro_f1_positive_labels": 0.3970716875874591,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5095541401273885,
+            "acc_positive_only": 0.4936936936936937,
+            "macro_f1": 0.22793771630194004,
+            "macro_f1_positive_labels": 0.21915287055953028,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.572354211663067,
+            "acc_positive_only": 0.5717592592592593,
+            "macro_f1": 0.2686947279815475,
+            "macro_f1_positive_labels": 0.266607709846984,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 39,
+            "a_wrong_b_right": 164,
+            "p_value": 1.9692452678690192e-19
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.3103448275862069,
+              "recall": 0.9,
+              "f1": 0.46153846153846156,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.0625,
+              "recall": 1.0,
+              "f1": 0.11764705882352941,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.36666666666666664,
+              "recall": 0.4782608695652174,
+              "f1": 0.41509433962264153,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.5,
+              "recall": 0.05555555555555555,
+              "f1": 0.1,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "impersonates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 8
+            },
+            "indicates": {
+              "precision": 0.75,
+              "recall": 0.660377358490566,
+              "f1": 0.7023411371237458,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.6666666666666666,
+              "recall": 0.375,
+              "f1": 0.48,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.2875,
+              "recall": 0.6301369863013698,
+              "f1": 0.3948497854077253,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.5375,
+              "recall": 0.671875,
+              "f1": 0.5972222222222222,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.6491228070175439,
+              "recall": 0.5138888888888888,
+              "f1": 0.5736434108527132,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.7058823529411765,
+              "recall": 0.7272727272727273,
+              "f1": 0.7164179104477612,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.6884422110552764,
+            "acc_positive_only": 0.7076023391812866,
+            "macro_f1": 0.3806428266744551,
+            "macro_f1_positive_labels": 0.36108101094860845,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5063694267515924,
+            "acc_positive_only": 0.5081081081081081,
+            "macro_f1": 0.22574763934191866,
+            "macro_f1_positive_labels": 0.21768449570617476,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.5853131749460043,
+            "acc_positive_only": 0.5925925925925926,
+            "macro_f1": 0.2658497610623949,
+            "macro_f1_positive_labels": 0.26206770212246844,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 41,
+            "a_wrong_b_right": 168,
+            "p_value": 1.9081928249368937e-19
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1": 0.4,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.125,
+              "recall": 1.0,
+              "f1": 0.2222222222222222,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.5185185185185185,
+              "recall": 0.6086956521739131,
+              "f1": 0.56,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "indicates": {
+              "precision": 0.7588652482269503,
+              "recall": 0.6729559748427673,
+              "f1": 0.7133333333333334,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 1.0,
+              "recall": 0.25,
+              "f1": 0.4,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.3076923076923077,
+              "recall": 0.4931506849315068,
+              "f1": 0.37894736842105264,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14,
+              "train_count": 10
+            },
+            "targets": {
+              "precision": 0.6,
+              "recall": 0.65625,
+              "f1": 0.6268656716417911,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.4378698224852071,
+              "recall": 0.5138888888888888,
+              "f1": 0.4728434504792332,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.625,
+              "recall": 0.9090909090909091,
+              "f1": 0.7407407407407407,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.7336683417085427,
+            "acc_positive_only": 0.7660818713450293,
+            "macro_f1": 0.4665720496448228,
+            "macro_f1_positive_labels": 0.4544326456186261,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5684713375796179,
+            "acc_positive_only": 0.5711711711711712,
+            "macro_f1": 0.2552884858961743,
+            "macro_f1_positive_labels": 0.24984343806866585,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.6587473002159827,
+            "acc_positive_only": 0.6689814814814815,
+            "macro_f1": 0.3011113698646116,
+            "macro_f1_positive_labels": 0.29985212785558574,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 41,
+            "a_wrong_b_right": 129,
+            "p_value": 8.458541493685934e-12
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.25,
+              "recall": 0.9,
+              "f1": 0.391304347826087,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1": 0.4,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.3333333333333333,
+              "recall": 0.43478260869565216,
+              "f1": 0.37735849056603776,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.05555555555555555,
+              "recall": 0.2,
+              "f1": 0.08695652173913043,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.25,
+              "recall": 0.05555555555555555,
+              "f1": 0.09090909090909091,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "indicates": {
+              "precision": 0.8726114649681529,
+              "recall": 0.8616352201257862,
+              "f1": 0.8670886075949367,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.6666666666666666,
+              "recall": 0.25,
+              "f1": 0.36363636363636365,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.26666666666666666,
+              "recall": 0.547945205479452,
+              "f1": 0.35874439461883406,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 1.0,
+              "recall": 0.07142857142857142,
+              "f1": 0.13333333333333333,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.5753424657534246,
+              "recall": 0.65625,
+              "f1": 0.6131386861313869,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.7394957983193278,
+              "recall": 0.6111111111111112,
+              "f1": 0.6692015209125475,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.8214285714285714,
+              "recall": 0.696969696969697,
+              "f1": 0.7540983606557377,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.6984924623115578,
+            "acc_positive_only": 0.7134502923976608,
+            "macro_f1": 0.3753896374695019,
+            "macro_f1_positive_labels": 0.35420297145615787,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5477707006369427,
+            "acc_positive_only": 0.5423423423423424,
+            "macro_f1": 0.2457119917508009,
+            "macro_f1_positive_labels": 0.2390497611958761,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.6263498920086393,
+            "acc_positive_only": 0.6273148148148148,
+            "macro_f1": 0.2790215482362575,
+            "macro_f1_positive_labels": 0.2759705631329197,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 36,
+            "a_wrong_b_right": 137,
+            "p_value": 4.456960449704681e-15
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.3333333333333333,
+              "recall": 0.9,
+              "f1": 0.4864864864864865,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.25,
+              "recall": 1.0,
+              "f1": 0.4,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.5,
+              "recall": 0.6086956521739131,
+              "f1": 0.5490196078431373,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "impersonates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 8
+            },
+            "indicates": {
+              "precision": 0.8571428571428571,
+              "recall": 0.7547169811320755,
+              "f1": 0.802675585284281,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.5714285714285714,
+              "recall": 0.25,
+              "f1": 0.34782608695652173,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.2721518987341772,
+              "recall": 0.589041095890411,
+              "f1": 0.3722943722943723,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.5316455696202531,
+              "recall": 0.65625,
+              "f1": 0.5874125874125874,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.6058394160583942,
+              "recall": 0.5763888888888888,
+              "f1": 0.5907473309608541,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.717948717948718,
+              "recall": 0.8484848484848485,
+              "f1": 0.7777777777777778,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "val_acc_mean": 0.7065326633165829,
+        "val_acc_std": 0.01689219730047396,
+        "val_acc_positive_only_mean": 0.7251461988304093,
+        "val_acc_positive_only_std": 0.023754498259169487,
+        "val_macro_f1_mean": 0.4132742960509253,
+        "val_macro_f1_std": 0.037747855899989496,
+        "val_macro_f1_positive_labels_mean": 0.3962751010154642,
+        "val_macro_f1_positive_labels_std": 0.04100900873333171,
+        "test_acc_mean": 0.5353503184713376,
+        "test_acc_std": 0.02665473822761266,
+        "test_acc_positive_only_mean": 0.5304504504504504,
+        "test_acc_positive_only_std": 0.03038053704405404,
+        "test_macro_f1_mean": 0.2403446110518241,
+        "test_macro_f1_std": 0.012883340330102534,
+        "test_macro_f1_positive_labels_mean": 0.23294342299410978,
+        "test_macro_f1_positive_labels_std": 0.013985988090126243
+      }
+    },
+    "text": {
+      "seeds": [
+        {
+          "seed": 0,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.6884422110552764,
+            "acc_positive_only": 0.7134502923976608,
+            "macro_f1": 0.40574357468682803,
+            "macro_f1_positive_labels": 0.392385727923309,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.4984076433121019,
+            "acc_positive_only": 0.4900900900900901,
+            "macro_f1": 0.1981467523754903,
+            "macro_f1_positive_labels": 0.19197633853290477,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.5615550755939525,
+            "acc_positive_only": 0.5648148148148148,
+            "macro_f1": 0.22622801924012967,
+            "macro_f1_positive_labels": 0.22502489991211796,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 44,
+            "a_wrong_b_right": 176,
+            "p_value": 6.837024792174633e-20
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.4444444444444444,
+              "recall": 0.4,
+              "f1": 0.42105263157894735,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.07692307692307693,
+              "recall": 1.0,
+              "f1": 0.14285714285714285,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.42857142857142855,
+              "recall": 0.13043478260869565,
+              "f1": 0.2,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "impersonates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 8
+            },
+            "indicates": {
+              "precision": 0.7564102564102564,
+              "recall": 0.7421383647798742,
+              "f1": 0.7492063492063492,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.5,
+              "recall": 0.1875,
+              "f1": 0.2727272727272727,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.2192513368983957,
+              "recall": 0.5616438356164384,
+              "f1": 0.3153846153846154,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 1.0,
+              "recall": 0.07142857142857142,
+              "f1": 0.13333333333333333,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.6388888888888888,
+              "recall": 0.71875,
+              "f1": 0.6764705882352942,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.5793103448275863,
+              "recall": 0.5833333333333334,
+              "f1": 0.5813148788927336,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.6666666666666666,
+              "recall": 0.36363636363636365,
+              "f1": 0.47058823529411764,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 1,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.5778894472361809,
+            "acc_positive_only": 0.5847953216374269,
+            "macro_f1": 0.2842328397178855,
+            "macro_f1_positive_labels": 0.2616226133980797,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.4410828025477707,
+            "acc_positive_only": 0.44144144144144143,
+            "macro_f1": 0.15882255012079402,
+            "macro_f1_positive_labels": 0.1530286020731932,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.49676025917926564,
+            "acc_positive_only": 0.5023148148148148,
+            "macro_f1": 0.18254218742713363,
+            "macro_f1_positive_labels": 0.18177634320585798,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 44,
+            "a_wrong_b_right": 212,
+            "p_value": 1.4813296178028424e-27
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.21052631578947367,
+              "recall": 0.4,
+              "f1": 0.27586206896551724,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.36363636363636365,
+              "recall": 0.17391304347826086,
+              "f1": 0.23529411764705882,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "impersonates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 8
+            },
+            "indicates": {
+              "precision": 0.7310344827586207,
+              "recall": 0.6666666666666666,
+              "f1": 0.6973684210526315,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.75,
+              "recall": 0.1875,
+              "f1": 0.3,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.19393939393939394,
+              "recall": 0.4383561643835616,
+              "f1": 0.2689075630252101,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.589041095890411,
+              "recall": 0.671875,
+              "f1": 0.6277372262773723,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.4463276836158192,
+              "recall": 0.5486111111111112,
+              "f1": 0.49221183800623053,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.6,
+              "recall": 0.18181818181818182,
+              "f1": 0.27906976744186046,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 2,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.5979899497487438,
+            "acc_positive_only": 0.6257309941520468,
+            "macro_f1": 0.37745103898950055,
+            "macro_f1_positive_labels": 0.3634507467840802,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5095541401273885,
+            "acc_positive_only": 0.518918918918919,
+            "macro_f1": 0.21890915862791846,
+            "macro_f1_positive_labels": 0.21358858802938785,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.5745140388768899,
+            "acc_positive_only": 0.5833333333333334,
+            "macro_f1": 0.24777086712478905,
+            "macro_f1_positive_labels": 0.2448444804886639,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 52,
+            "a_wrong_b_right": 177,
+            "p_value": 3.894253008212464e-17
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.3333333333333333,
+              "recall": 0.8,
+              "f1": 0.47058823529411764,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.16666666666666666,
+              "recall": 1.0,
+              "f1": 0.2857142857142857,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.5185185185185185,
+              "recall": 0.6086956521739131,
+              "f1": 0.56,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "indicates": {
+              "precision": 0.7552447552447552,
+              "recall": 0.6792452830188679,
+              "f1": 0.7152317880794702,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 1.0,
+              "recall": 0.0625,
+              "f1": 0.11764705882352941,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.25196850393700787,
+              "recall": 0.4383561643835616,
+              "f1": 0.32,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.5,
+              "recall": 0.07142857142857142,
+              "f1": 0.125,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.5822784810126582,
+              "recall": 0.71875,
+              "f1": 0.6433566433566433,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.5027624309392266,
+              "recall": 0.6319444444444444,
+              "f1": 0.56,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.6206896551724138,
+              "recall": 0.5454545454545454,
+              "f1": 0.5806451612903226,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 3,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.6482412060301508,
+            "acc_positive_only": 0.6842105263157895,
+            "macro_f1": 0.3962670114793467,
+            "macro_f1_positive_labels": 0.38673607094659723,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5031847133757962,
+            "acc_positive_only": 0.5099099099099099,
+            "macro_f1": 0.22082584043853962,
+            "macro_f1_positive_labels": 0.21621608388513272,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.5809935205183585,
+            "acc_positive_only": 0.5902777777777778,
+            "macro_f1": 0.2623058024449777,
+            "macro_f1_positive_labels": 0.2618441379925916,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 48,
+            "a_wrong_b_right": 177,
+            "p_value": 1.465762217814827e-18
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.18604651162790697,
+              "recall": 0.8,
+              "f1": 0.3018867924528302,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.3333333333333333,
+              "recall": 1.0,
+              "f1": 0.5,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.29411764705882354,
+              "recall": 0.21739130434782608,
+              "f1": 0.25,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.047619047619047616,
+              "recall": 0.2,
+              "f1": 0.07692307692307693,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "indicates": {
+              "precision": 0.8051948051948052,
+              "recall": 0.779874213836478,
+              "f1": 0.792332268370607,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.5,
+              "recall": 0.1875,
+              "f1": 0.2727272727272727,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.23404255319148937,
+              "recall": 0.4520547945205479,
+              "f1": 0.308411214953271,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 1.0,
+              "recall": 0.07142857142857142,
+              "f1": 0.13333333333333333,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.5945945945945946,
+              "recall": 0.6875,
+              "f1": 0.6376811594202898,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.5673758865248227,
+              "recall": 0.5555555555555556,
+              "f1": 0.5614035087719298,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.7272727272727273,
+              "recall": 0.48484848484848486,
+              "f1": 0.5818181818181818,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        },
+        {
+          "seed": 4,
+          "best_epoch": 4,
+          "val": {
+            "acc": 0.6432160804020101,
+            "acc_positive_only": 0.672514619883041,
+            "macro_f1": 0.3816824827870017,
+            "macro_f1_positive_labels": 0.3692716692777552,
+            "n": 199,
+            "n_positive": 171
+          },
+          "test": {
+            "acc": 0.5,
+            "acc_positive_only": 0.5063063063063064,
+            "macro_f1": 0.18349918934531978,
+            "macro_f1_positive_labels": 0.1778544678014727,
+            "n": 628,
+            "n_positive": 555
+          },
+          "hard_test": {
+            "acc": 0.5529157667386609,
+            "acc_positive_only": 0.5601851851851852,
+            "macro_f1": 0.2060516705041909,
+            "macro_f1_positive_labels": 0.20553908467011914,
+            "n": 463,
+            "n_positive": 432
+          },
+          "mcnemar_vs_type_pair_test": {
+            "a_right_b_wrong": 36,
+            "a_wrong_b_right": 167,
+            "p_value": 2.2955224080170727e-21
+          },
+          "per_class_test": {
+            "attributed-to": {
+              "precision": 0.22857142857142856,
+              "recall": 0.8,
+              "f1": 0.35555555555555557,
+              "support": 10,
+              "train_count": 22
+            },
+            "authored-by": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 21
+            },
+            "beacons-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 0
+            },
+            "communicates-with": {
+              "precision": 0.375,
+              "recall": 0.2608695652173913,
+              "f1": 0.3076923076923077,
+              "support": 23,
+              "train_count": 17
+            },
+            "compromises": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "consists-of": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "downloads": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 3,
+              "train_count": 11
+            },
+            "drops": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 5,
+              "train_count": 16
+            },
+            "exfiltrates-to": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 18,
+              "train_count": 5
+            },
+            "exploits": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "has": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 28,
+              "train_count": 1
+            },
+            "hosts": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 1,
+              "train_count": 0
+            },
+            "indicates": {
+              "precision": 0.8380281690140845,
+              "recall": 0.7484276729559748,
+              "f1": 0.7906976744186046,
+              "support": 159,
+              "train_count": 127
+            },
+            "located-at": {
+              "precision": 0.4,
+              "recall": 0.125,
+              "f1": 0.19047619047619047,
+              "support": 16,
+              "train_count": 10
+            },
+            "mitigates": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 2,
+              "train_count": 0
+            },
+            "noRelation": {
+              "precision": 0.21428571428571427,
+              "recall": 0.4520547945205479,
+              "f1": 0.2907488986784141,
+              "support": 73,
+              "train_count": 176
+            },
+            "originates-from": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 14,
+              "train_count": 10
+            },
+            "owns": {
+              "precision": 0.0,
+              "recall": 0.0,
+              "f1": 0.0,
+              "support": 0,
+              "train_count": 6
+            },
+            "targets": {
+              "precision": 0.676923076923077,
+              "recall": 0.6875,
+              "f1": 0.6821705426356589,
+              "support": 64,
+              "train_count": 366
+            },
+            "uses": {
+              "precision": 0.564935064935065,
+              "recall": 0.6041666666666666,
+              "f1": 0.5838926174496645,
+              "support": 144,
+              "train_count": 615
+            },
+            "variant-of": {
+              "precision": 0.4838709677419355,
+              "recall": 0.45454545454545453,
+              "f1": 0.46875,
+              "support": 33,
+              "train_count": 28
+            }
+          }
+        }
+      ],
+      "aggregate": {
+        "val_acc_mean": 0.6311557788944724,
+        "val_acc_std": 0.04375034946669129,
+        "val_acc_positive_only_mean": 0.656140350877193,
+        "val_acc_positive_only_std": 0.05088055376410809,
+        "val_macro_f1_mean": 0.3690753895321125,
+        "val_macro_f1_std": 0.048762917954660784,
+        "val_macro_f1_positive_labels_mean": 0.3546933656659642,
+        "val_macro_f1_positive_labels_std": 0.053382658050615664,
+        "test_acc_mean": 0.49044585987261147,
+        "test_acc_std": 0.02792305400756398,
+        "test_acc_positive_only_mean": 0.49333333333333335,
+        "test_acc_positive_only_std": 0.03082608546089076,
+        "test_macro_f1_mean": 0.19604069818161243,
+        "test_macro_f1_std": 0.025904561437687667,
+        "test_macro_f1_positive_labels_mean": 0.19053281606441824,
+        "test_macro_f1_positive_labels_std": 0.026270654758420026
+      }
+    }
+  }
+}

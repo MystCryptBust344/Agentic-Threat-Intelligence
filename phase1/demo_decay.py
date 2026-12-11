@@ -46,8 +46,8 @@ def run_decay_demo():
     )
     
     # Compute metrics (simulating what DualLayerTKG does upon flush)
-    edge_new.compute_metrics()
-    edge_old.compute_metrics()
+    edge_new.compute_metrics(t_now)
+    edge_old.compute_metrics(t_now)
     
     print(f"Base NLP Confidence (c_NLP) for both edges: 0.92")
     print(f"Decay rate (lambda): 0.01 per hour\n")
