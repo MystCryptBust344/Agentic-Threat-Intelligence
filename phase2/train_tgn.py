@@ -1,673 +1,429 @@
 """
-train_tgn.py — Phase 2A: Training Loop for ConfidenceWeightedTGN
-=================================================================
+train_tgn.py - Phase 2A: train the confidence-weighted relational TGN.
 
-Training protocol (per Implementation Plan 2A):
-  - Loads Phase 1 PyG snapshot (tkg_pyg_snapshot.pt)
-  - Injects threshold_weight from Phase 1 JSONL mutation log
-  - Trains link prediction via negative sampling
-  - Gradient clipping (max_norm=1.0) for attention stability
-  - Linear LR warm-up (warmup_steps=200) to avoid early instability
-  - Saves checkpoint to models/tgn_phase2.pt
+Protocol (fixes for audit findings 1-10, 17):
+  * data from the snapshot only, with fail-fast alignment checks (phase2_data.py)
+  * chronological 85/15 split on edge_time (ties never split)
+  * true relation ids; real edge ages (hours) relative to the training cut-off
+  * the supervised batch's edges (and their reverses) are removed from the
+    message-passing graph at every step
+  * filtered negatives: half uniform, half same-type ("hard"); head and tail corruption
+  * AdamW, linear warm-up + cosine decay, gradient clipping (1.0)
+  * checkpoint selected on validation MRR over a fixed random subset of the
+    validation edges ("select" subset); results are also reported on the
+    remaining validation edges, which never influenced selection
+  * every random stream has its own torch.Generator derived from one seed
 
 Usage:
-    python -X utf8 train_tgn.py --epochs 20 --lr 1e-3
-    python -X utf8 train_tgn.py --quick-check         # 3 epochs, small batch
+    python train_tgn.py --seeds 0 1 2 --epochs 30 --run-name main
+    python train_tgn.py --quick-check            # tiny smoke run
 """
+
+from __future__ import annotations
 
 import argparse
 import json
 import math
 import os
+import platform
+import subprocess
 import time
-from pathlib import Path
-from typing import Dict, Optional, Tuple
+from dataclasses import asdict, dataclass, field
+from typing import Dict, List, Optional
 
 import torch
-import torch.nn as nn
 import torch.nn.functional as F
-from torch import Tensor
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import LambdaLR
 
-# ── Phase 2 imports ────────────────────────────────────────────────────────────
-from tgn_model import ConfidenceWeightedTGN, build_tgn_from_pyg_snapshot
+from phase2_data import (TKG, NodeFeaturizer, TripleIndex, build_enc_graph, chronological_split,
+                         enc_graph_from_tkg, load_tkg)
+from ranking import (TypedNodeSampler, model_score_all_fn, popularity_score_all_fn, rank_queries,
+                     sample_negatives, summarize)
+from tgn_model import ConfidenceWeightedTGN
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RUNS_DIR = os.path.join(HERE, "runs")
 
 
-# ───────────────────────────────────────────────────────────────────────────────
-# Phase 1 Pre-flight Guard
-# ───────────────────────────────────────────────────────────────────────────────
-
-# ── Paths ──────────────────────────────────────────────────────
-_LOCAL_P1       = "../phase1/phase1_output"
-SNAPSHOT_PATH   = f"{_LOCAL_P1}/tkg_pyg_snapshot.pt"
-MUTATIONS_PATH  = f"{_LOCAL_P1}/tkg_mutations.jsonl"
-LABEL_MAP_PATH  = "../phase1/models/label_map.json"
-CHECKPOINT_DIR  = "models"
-CHECKPOINT_PATH = "models/tgn_phase2.pt"
-
-
-# ───────────────────────────────────────────────────────────────────────────────
-# Phase 1 Pre-flight Guard
-# ───────────────────────────────────────────────────────────────────────────────
-
-PHASE1_REQUIRED_FILES = [
-    (SNAPSHOT_PATH,  "PyG snapshot",     "--export-pyg"),
-    (LABEL_MAP_PATH, "label map",         "(produced by train_relation_extractor.py)"),
-]
-
-
-def check_phase1_outputs() -> None:
-    """
-    Verify that all Phase 1 output artefacts required by Phase 2 exist.
-    Raises a descriptive RuntimeError listing every missing file and
-    the Phase 1 command needed to regenerate it.
-    """
-    missing = []
-    for fpath, description, hint in PHASE1_REQUIRED_FILES:
-        if not os.path.exists(fpath):
-            missing.append((fpath, description, hint))
-
-    if missing:
-        lines = [
-            "\n" + "=" * 70,
-            "  Phase 2 CANNOT start — required Phase 1 outputs are missing:",
-            "=" * 70,
-        ]
-        for fpath, desc, hint in missing:
-            lines.append(f"  MISSING  [{desc}]  {fpath}")
-            lines.append(f"           Hint: {hint}")
-        lines += [
-            "",
-            "  Run Phase 1 first from the phase1/ directory:",
-            "    python -X utf8 ingestion_pipeline.py --samples 7947 "\
-                "--seed-mitre --export-pyg",
-            "  Then re-run this script.",
-            "=" * 70 + "\n",
-        ]
-        raise RuntimeError("\n".join(lines))
+@dataclass
+class TrainConfig:
+    epochs: int = 25
+    lr: float = 1e-3
+    weight_decay: float = 1e-4
+    batch_size: int = 1024
+    num_negatives: int = 32
+    hard_frac: float = 0.5
+    hidden_dim: int = 128
+    edge_emb_dim: int = 64
+    num_heads: int = 4
+    num_layers: int = 2
+    dropout: float = 0.1
+    warmup_steps: int = 100
+    min_lr_ratio: float = 0.05
+    max_grad_norm: float = 1.0
+    lambda_init: float = 1e-3
+    val_frac: float = 0.15
+    select_size: int = 1000
+    eval_batch: int = 32
+    use_relations: bool = True
+    use_temporal: bool = True
+    mask_supervised: bool = True
+    mask_by_report: bool = True     # mask every edge of the same TIRE report as the batch
+    feat_dropout: float = 0.2
+    loss: str = "full"              # "full": filtered 1-vs-all softmax; "sampled": k negatives
+    patience: int = 6
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Data Loading
+# Reproducibility helpers
 # ─────────────────────────────────────────────────────────────────────────────
 
-def load_pyg_snapshot(snapshot_path: str):
-    """
-    Load the real Phase 1 PyG snapshot from datasets_1.
-    Path: /FYP-B9/datasets_1/Final_project/phase1/phase1_output/tkg_pyg_snapshot.pt
-
-    Returns:
-        PyG Data object with:
-          edge_index     [2, E]
-          edge_attr      [E, 3]  (c_nlp, source_rep, norm_corrob)
-          edge_time      [E]     unix timestamps (float32)  — temporal fix
-          edge_rel_type  [E]     relation-type integer IDs  — relation fix
-          num_nodes      int
-    """
-    if not os.path.exists(snapshot_path):
-        raise FileNotFoundError(
-            f"PyG snapshot not found: {snapshot_path}\n"
-            f"Ensure datasets_1/Final_project/phase1/phase1_output/tkg_pyg_snapshot.pt exists."
-        )
-    data = torch.load(snapshot_path, map_location="cpu", weights_only=False)
-
-    E = data.edge_index.shape[1]
-
-    # ── Temporal fix: load real edge timestamps ─────────────────────────────
-    if hasattr(data, "edge_time") and data.edge_time is not None:
-        edge_time = data.edge_time.float()
-        print(f"[Data] edge_time loaded: min={edge_time.min():.0f}  "
-              f"max={edge_time.max():.0f}  (unix seconds)")
-    else:
-        # Old snapshot without timestamps: assign synthetic monotone times
-        # (uniform over 30 days) so the chronological split is still defined.
-        print("[Data] WARNING: snapshot has no edge_time — "
-              "assigning synthetic monotone timestamps (re-export Phase 1 snapshot to fix).")
-        edge_time = torch.linspace(0.0, 30.0 * 24 * 3600, E)
-    data.edge_time = edge_time
-
-    # ── Relation fix: load real relation-type IDs ───────────────────────────
-    if hasattr(data, "edge_rel_type") and data.edge_rel_type is not None:
-        n_rels = int(data.edge_rel_type.max().item()) + 1
-        print(f"[Data] edge_rel_type loaded: {n_rels} distinct relation types")
-    else:
-        print("[Data] WARNING: snapshot has no edge_rel_type — "
-              "relation IDs will be read from label_map.json (re-export Phase 1 to fix).")
-        data.edge_rel_type = None
-
-    print(f"[Data] Loaded snapshot: {data.num_nodes} nodes, "
-          f"{E} edges, "
-          f"edge_attr={data.edge_attr.shape}")
-    return data
+def make_generators(seed: int) -> Dict[str, torch.Generator]:
+    """Independent RNG streams derived from one base seed."""
+    names = ["batches", "negatives", "select", "eval"]
+    return {n: torch.Generator().manual_seed(seed * 1000 + i) for i, n in enumerate(names)}
 
 
-def load_threshold_weights(mutations_path: str, num_edges: int) -> Tensor:
-    """
-    Extract threshold_weight for each edge from the Phase 1 JSONL mutation log.
-
-    The JSONL log contains every edge write with its threshold_weight field
-    (1.0=ACCEPTED-full, c=ACCEPTED-partial, 0.3=FLAGGED).
-    We build a tensor aligned with the PyG edge_index ordering.
-
-    If the log is unavailable, falls back to 1.0 for all edges (safe default).
-
-    Returns:
-        threshold_weights: [E] float tensor
-    """
-    if not os.path.exists(mutations_path):
-        print(f"[Data] Mutation log not found at {mutations_path}. "
-              "Using default threshold_weight=1.0 for all edges.")
-        return torch.ones(num_edges)
-
-    weights = []
-    with open(mutations_path, "r", encoding="utf-8") as f:
-        for line in f:
-            rec = json.loads(line)
-            if rec.get("type") == "EDGE":
-                weights.append(float(rec.get("threshold_weight", 1.0)))
-
-    if len(weights) == 0:
-        print("[Data] No EDGE records in mutation log. Using default 1.0.")
-        return torch.ones(num_edges)
-
-    # Align length to num_edges: truncate or pad with 1.0
-    if len(weights) < num_edges:
-        weights = weights + [1.0] * (num_edges - len(weights))
-    weights = weights[:num_edges]
-
-    w_tensor = torch.tensor(weights, dtype=torch.float)
-    flagged  = (w_tensor == 0.3).sum().item()
-    partial  = ((w_tensor > 0.3) & (w_tensor < 1.0)).sum().item()
-    full     = (w_tensor == 1.0).sum().item()
-    print(f"[Data] threshold_weights loaded: ACCEPTED-full={full}, "
-          f"ACCEPTED-partial={partial}, FLAGGED={flagged}")
-    return w_tensor
+def git_commit() -> Optional[str]:
+    try:
+        return subprocess.check_output(["git", "-C", HERE, "rev-parse", "HEAD"],
+                                       stderr=subprocess.DEVNULL).decode().strip()
+    except Exception:
+        return None
 
 
-def load_label_map(label_map_path: str) -> Dict[str, int]:
-    """Load label_map.json from Phase 1 model artifacts."""
-    with open(label_map_path, "r", encoding="utf-8") as f:
-        return json.load(f)
+def env_info(device: torch.device) -> Dict:
+    return {"device": str(device), "torch": torch.__version__, "python": platform.python_version(),
+            "platform": platform.platform(), "processor": platform.processor(),
+            "num_threads": torch.get_num_threads(), "git_commit": git_commit()}
 
 
-def build_train_val_split(edge_index: Tensor,
-                          edge_attr:  Tensor,
-                          edge_time:  Tensor,
-                          edge_rel_type: Tensor,
-                          threshold_weight: Tensor,
-                          val_frac: float = 0.15,
-                          ) -> Tuple[Dict, Dict]:
-    """
-    Chronological edge split using ACTUAL per-edge timestamps (edge_time).
-
-    Steps:
-      1. Sort all edges by edge_time ascending (oldest → newest).
-      2. First (1-val_frac) in time order = train; last val_frac = val.
-      3. Compute delta_t_hours for each edge relative to the TRAINING set max
-         timestamp, so validation edges are always positive (future events).
-
-    This implements a genuine temporal hold-out: no future information leaks
-    into training, and val edges are strictly after all training edges.
-
-    Returns:
-        train_data: {edge_index, edge_attr, edge_rel_type, threshold_weight,
-                     delta_t_hours}
-        val_data:   same keys
-    """
-    E = edge_index.shape[1]
-    n_val   = max(1, int(E * val_frac))
-    n_train = E - n_val
-
-    # Sort edges by timestamp
-    sort_idx = torch.argsort(edge_time)            # ascending order
-
-    edge_index_s       = edge_index[:, sort_idx]
-    edge_attr_s        = edge_attr[sort_idx]
-    edge_rel_type_s    = edge_rel_type[sort_idx]
-    threshold_weight_s = threshold_weight[sort_idx]
-    edge_time_s        = edge_time[sort_idx]
-
-    train_mask = torch.zeros(E, dtype=torch.bool)
-    train_mask[:n_train] = True
-    val_mask   = ~train_mask
-
-    # delta_t_hours: hours since each edge's timestamp relative to NOW (training max)
-    t_max_train = edge_time_s[:n_train].max().item()  # latest training event
-    delta_t_hours_s = (t_max_train - edge_time_s).clamp(min=0.0) / 3600.0
-
-    def _split(mask):
-        return {
-            "edge_index":       edge_index_s[:, mask],
-            "edge_attr":        edge_attr_s[mask],
-            "edge_rel_type":    edge_rel_type_s[mask],
-            "threshold_weight": threshold_weight_s[mask],
-            "delta_t_hours":    delta_t_hours_s[mask],
-        }
-
-    train_data = _split(train_mask)
-    val_data   = _split(val_mask)
-
-    t_train_span = (edge_time_s[:n_train].max() - edge_time_s[:n_train].min()).item() / 3600
-    t_val_lag    = (edge_time_s[n_train:].min() - edge_time_s[:n_train].max()).item() / 3600
-    print(f"[Split] Train edges: {n_train:,}  Val edges: {n_val:,}  "
-          f"(val_frac={val_frac:.0%})")
-    print(f"[Split] Train time-span: {t_train_span:.1f} h  "
-          f"Val lag after train: {t_val_lag:+.1f} h  "
-          f"(positive = no temporal leakage)")
-    return train_data, val_data
-
+def lr_lambda_factory(warmup: int, total: int, min_ratio: float):
+    def f(step: int) -> float:
+        if step < warmup:
+            return (step + 1) / max(1, warmup)
+        p = min(1.0, (step - warmup) / max(1, total - warmup))
+        return min_ratio + (1 - min_ratio) * 0.5 * (1 + math.cos(math.pi * p))
+    return f
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Negative Sampling
+# Training / evaluation core (reused by zero_day_test.py)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def sample_negatives(edge_index: Tensor, num_nodes: int,
-                     batch_size: int) -> Tuple[Tensor, Tensor]:
-    """
-    Sample negative (src, dst) pairs not present in edge_index.
-    Simple random sampling: sufficiently accurate for large sparse graphs
-    (probability of false negative = E/N^2 ≈ 41646/9417^2 ≈ 0.05%).
-
-    Returns:
-        neg_src: [batch_size]
-        neg_dst: [batch_size]
-    """
-    neg_src = torch.randint(0, num_nodes, (batch_size,))
-    neg_dst = torch.randint(0, num_nodes, (batch_size,))
-    return neg_src, neg_dst
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# LR Schedule — Linear Warm-up (per Implementation Plan 2A)
-# ─────────────────────────────────────────────────────────────────────────────
-
-def get_warmup_scheduler(optimizer, warmup_steps: int,
-                          total_steps: int) -> LambdaLR:
-    """
-    Linear warm-up followed by cosine decay.
-    Applied to mitigate instability from the modified attention aggregator.
-    """
-    def lr_lambda(step: int) -> float:
-        if step < warmup_steps:
-            return float(step) / max(1, warmup_steps)
-        progress = float(step - warmup_steps) / max(1, total_steps - warmup_steps)
-        return max(0.0, 0.5 * (1.0 + math.cos(math.pi * progress)))
-
-    return LambdaLR(optimizer, lr_lambda)
+def full_softmax_loss(model, h, heads, rels, tails, known: TripleIndex, device):
+    """Filtered 1-vs-all cross-entropy for tail and head prediction. Every node is a
+    negative (so all hard negatives are included); other known true answers are masked."""
+    N = h.shape[0]
+    B = heads.numel()
+    cand = torch.arange(N).view(1, N)
+    losses, valid = [], []
+    for d in ("tail", "head"):
+        q, tgt = (heads, tails) if d == "tail" else (tails, heads)
+        logits = model.decoder.score_all(h[q.to(device)], rels.to(device), h, d)
+        if d == "tail":
+            keys = (heads.view(B, 1) * known.R + rels.view(B, 1)) * N + cand
+        else:
+            keys = (cand * known.R + rels.view(B, 1)) * N + tails.view(B, 1)
+        other = torch.isin(keys, known.keys)
+        other[torch.arange(B), tgt] = False
+        logits = logits.masked_fill(other.to(device), float("-inf"))
+        losses.append(F.cross_entropy(logits, tgt.to(device)))
+        valid.append(1.0 - other.float().mean().item())
+    return sum(losses) / 2, sum(valid) / 2
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Training Step
-# ─────────────────────────────────────────────────────────────────────────────
-
-def train_step(model: ConfidenceWeightedTGN,
-               optimizer,
-               scheduler,
-               edge_index:       Tensor,
-               edge_attr:        Tensor,
-               edge_rel_type:    Tensor,
-               threshold_weight: Tensor,
-               delta_t_hours:    Tensor,
-               num_nodes:        int,
-               batch_size:       int,
-               device:           torch.device,
-               max_grad_norm:    float = 1.0) -> Dict[str, float]:
-    """
-    Single training step with:
-      - Random batch of positive (src, dst) edges from training graph
-      - Equal-size random negative (src, dst) pairs
-      - BCEWithLogitsLoss
-      - Gradient clipping (max_norm=1.0) for attention stability
-      - Real relation IDs from edge_rel_type (not random integers)
-      - Real delta_t_hours per edge for temporal decay
-    """
-    model.train()
-
-    E = edge_index.shape[1]
-    if E == 0:
-        return {"loss": 0.0, "acc": 0.0}
-
-    # Sample a random batch of positive edges
-    pos_idx = torch.randint(0, E, (batch_size,), device=device)
-    pos_src = edge_index[0, pos_idx]
-    pos_dst = edge_index[1, pos_idx]
-
-    # Use ACTUAL relation IDs from the TKG snapshot (not random)
-    pos_rel     = edge_rel_type[pos_idx].to(device)
-    pos_delta_t = delta_t_hours[pos_idx].to(device)
-
-    # Negative samples — relation IDs sampled from the same distribution as positives
-    neg_src, neg_dst = sample_negatives(edge_index, num_nodes, batch_size)
-    neg_src = neg_src.to(device)
-    neg_dst = neg_dst.to(device)
-    # For negatives, sample relation IDs uniformly from the observed relation set
-    neg_rel = edge_rel_type[
-        torch.randint(0, E, (batch_size,))
-    ].to(device)
-    neg_delta_t = torch.zeros(batch_size, device=device)  # negatives: assume fresh
-
-    # Concatenate positive + negative
-    all_src     = torch.cat([pos_src, neg_src])
-    all_dst     = torch.cat([pos_dst, neg_dst])
-    all_rel     = torch.cat([pos_rel, neg_rel])
-    all_delta_t = torch.cat([pos_delta_t, neg_delta_t])
-    labels      = torch.cat([
-        torch.ones(batch_size,  device=device),
-        torch.zeros(batch_size, device=device),
-    ])
-
-    # Forward pass — pass real delta_t per batch edge
-    scores = model(
-        edge_index=edge_index.to(device),
-        edge_attr=edge_attr.to(device),
-        threshold_weight=threshold_weight.to(device),
-        src_nodes=all_src,
-        dst_nodes=all_dst,
-        relation_ids=all_rel,
-        delta_t_hours=delta_t_hours.to(device),   # full-graph delta_t for encode()
-    )
-
-    loss = F.binary_cross_entropy_with_logits(scores, labels)
-
-    optimizer.zero_grad()
-    loss.backward()
-    # Gradient clipping — prevents attention weight explosion in early training
-    nn.utils.clip_grad_norm_(model.parameters(), max_norm=max_grad_norm)
-    optimizer.step()
-    scheduler.step()
-
-    with torch.no_grad():
-        preds = (scores > 0.0).float()
-        acc   = (preds == labels).float().mean().item()
-
-    return {"loss": loss.item(), "acc": acc}
+def make_batches(groups: torch.Tensor, batch_size: int, gen: torch.Generator, by_group: bool):
+    """Yield index batches over positions 0..len(groups)-1. With by_group, whole groups
+    (TIRE reports) go into the same batch, so masking the batch hides the whole report."""
+    n = groups.numel()
+    if not by_group:
+        perm = torch.randperm(n, generator=gen)
+        for s in range(0, n, batch_size):
+            yield perm[s:s + batch_size]
+        return
+    uniq, inv = torch.unique(groups, return_inverse=True)
+    order = torch.argsort(inv, stable=True)
+    counts = torch.bincount(inv, minlength=uniq.numel())
+    starts = torch.cumsum(counts, 0) - counts
+    gperm = torch.randperm(uniq.numel(), generator=gen)
+    cur, size = [], 0
+    for g in gperm.tolist():
+        st, c = int(starts[g]), int(counts[g])
+        cur.append(order[st:st + c]); size += c
+        if size >= batch_size:
+            yield torch.cat(cur); cur, size = [], 0
+    if cur:
+        yield torch.cat(cur)
 
 
+def node_type_ids(tkg: TKG, featurizer: NodeFeaturizer) -> torch.Tensor:
+    return torch.tensor([featurizer.label_to_id.get(l, len(featurizer.labels_vocab))
+                         for l in tkg.node_labels], dtype=torch.long)
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Validation
-# ─────────────────────────────────────────────────────────────────────────────
 
 @torch.no_grad()
-def validate(model: ConfidenceWeightedTGN,
-             train_edge_index:   Tensor,
-             train_edge_attr:    Tensor,
-             train_edge_rel:     Tensor,
-             train_threshold_w:  Tensor,
-             train_delta_t:      Tensor,
-             val_edge_index:     Tensor,
-             val_edge_attr:      Tensor,
-             val_edge_rel:       Tensor,
-             val_threshold_w:    Tensor,
-             num_nodes:          int,
-             device:             torch.device,
-             n_val_batches:      int = 20) -> Dict[str, float]:
-    """
-    Validation: encode on full training graph with real delta_t, score validation edges.
-    Uses Hits@10 as primary metric (target: >= 70% per Implementation Plan 2B).
-
-    Uses ACTUAL relation IDs from edge_rel_type (not random integers).
-    Uses ACTUAL delta_t_hours computed from edge timestamps (not zero).
-
-    NOTE on val_loss divergence:
-      Val BCE rises as training progresses because the model learns a sharper
-      decision boundary (logits grow in magnitude).  High Hits@10 is the
-      authoritative metric; val_loss is logged for trend analysis only.
-    """
+def evaluate(model: ConfidenceWeightedTGN, X: torch.Tensor, tkg: TKG, enc_idx: torch.Tensor,
+             t_query: float, query_idx: torch.Tensor, known: TripleIndex, device: torch.device,
+             batch: int = 32, directions=("tail", "head")) -> Dict:
     model.eval()
-
-    E_val = val_edge_index.shape[1]
-    if E_val == 0:
-        return {"val_loss": 0.0, "val_acc": 0.0, "hits_at_10": 0.0}
-
-    # Encode full graph with real temporal decay weights
-    h = model.encode(
-        edge_index=train_edge_index.to(device),
-        edge_attr=train_edge_attr.to(device),
-        threshold_weight=train_threshold_w.to(device),
-        delta_t_hours=train_delta_t.to(device),
-    )                                                               # [N, hidden_dim]
-
-    total_loss = 0.0
-    total_acc  = 0.0
-    hits_at_10 = 0.0
-    n_total    = 0
-
-    E_train    = train_edge_index.shape[1]
-    batch_size = min(256, E_val)
-    for _ in range(n_val_batches):
-        pos_idx = torch.randint(0, E_val, (batch_size,))
-        pos_src = val_edge_index[0, pos_idx].to(device)
-        pos_dst = val_edge_index[1, pos_idx].to(device)
-        # Use ACTUAL relation IDs from val edges
-        pos_rel = val_edge_rel[pos_idx].to(device)
-
-        neg_src = torch.randint(0, num_nodes, (batch_size,), device=device)
-        neg_dst = torch.randint(0, num_nodes, (batch_size,), device=device)
-        # Negatives: sample relation IDs from observed training set distribution
-        neg_rel = train_edge_rel[
-            torch.randint(0, E_train, (batch_size,))
-        ].to(device)
-
-        all_src = torch.cat([pos_src, neg_src])
-        all_dst = torch.cat([pos_dst, neg_dst])
-        all_rel = torch.cat([pos_rel, neg_rel])
-        labels  = torch.cat([torch.ones(batch_size, device=device),
-                              torch.zeros(batch_size, device=device)])
-
-        h_src  = h[all_src]
-        h_dst  = h[all_dst]
-        r_emb  = model.relation_emb(all_rel)
-        scores = model.link_predictor(h_src, h_dst, r_emb)
-
-        loss  = F.binary_cross_entropy_with_logits(scores, labels)
-        preds = (scores > 0.0).float()
-        acc   = (preds == labels).float().mean().item()
-
-        # Hits@10: for each positive, check if it ranks in top-10 out of 10 negs+1 pos
-        pos_scores = scores[:batch_size]
-        neg_scores = scores[batch_size:]
-        hits = 0
-        for i in range(min(batch_size, 10)):
-            cand = torch.cat([pos_scores[i:i+1], neg_scores[i:i+1]])
-            rank = (cand >= pos_scores[i]).sum().item()
-            if rank <= 10:
-                hits += 1
-        hits_at_10 += hits / max(1, min(batch_size, 10))
-
-        total_loss += loss.item()
-        total_acc  += acc
-        n_total    += 1
-
-    return {
-        "val_loss":   total_loss / max(1, n_total),
-        "val_acc":    total_acc  / max(1, n_total),
-        "hits_at_10": hits_at_10 / max(1, n_total),
-    }
+    g = enc_graph_from_tkg(tkg, enc_idx, t_query).to(device)
+    h = model.encode(X.to(device), g)
+    ei, et = tkg.edge_index[:, query_idx], tkg.edge_type[query_idx]
+    ranked = rank_queries(model_score_all_fn(model, h), ei[0], et, ei[1], known, tkg.num_nodes,
+                          directions, batch)
+    return summarize(ranked)
 
 
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Main training loop
-# ─────────────────────────────────────────────────────────────────────────────
-
-def train(args):
-    # ── Phase 1 pre-flight check (must come FIRST) ─────────────────────────────
-    check_phase1_outputs()
-
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    torch.manual_seed(42)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(42)
-    print(f"[Train] Device: {device}")
-
-    # ── Load data ──────────────────────────────────────────────────────────────
-    data             = load_pyg_snapshot(SNAPSHOT_PATH)
-    label_map        = load_label_map(LABEL_MAP_PATH)
-    num_nodes        = data.num_nodes
-    edge_index       = data.edge_index
-    edge_attr        = data.edge_attr
-    edge_time        = data.edge_time                          # [E] unix seconds — temporal fix
-    threshold_weight = load_threshold_weights(MUTATIONS_PATH, edge_index.shape[1])
-
-    # ── Relation IDs: prefer snapshot's edge_rel_type, fall back to label_map ──
-    if data.edge_rel_type is not None:
-        edge_rel_type = data.edge_rel_type                    # [E] int64 — relation fix
-        num_relations = int(edge_rel_type.max().item()) + 1
-        print(f"[Train] Using snapshot relation IDs: {num_relations} distinct types")
-    else:
-        # Legacy fallback: assign relation IDs from label_map order
-        num_relations = len(label_map)
-        edge_rel_type = torch.zeros(edge_index.shape[1], dtype=torch.long)
-        print(f"[Train] Fallback: label_map has {num_relations} relation types "
-              "(re-export Phase 1 snapshot to get per-edge relation IDs)")
-
-    # ── Train/val split — genuinely chronological by timestamp ─────────────────
-    train_data, val_data = build_train_val_split(
-        edge_index, edge_attr, edge_time, edge_rel_type, threshold_weight,
-        val_frac=0.15,
-    )
-
-    # ── Build model ────────────────────────────────────────────────────────────
+def train_model(tkg: TKG, X: torch.Tensor, featurizer: NodeFeaturizer, cfg: TrainConfig,
+                train_idx: torch.Tensor, select_idx: torch.Tensor, t_split: float,
+                known_all: TripleIndex, seed: int, device: torch.device,
+                log_prefix: str = "") -> Dict:
+    """Train on train_idx edges; select the epoch with the best filtered MRR on select_idx."""
+    torch.manual_seed(seed)                      # parameter init + dropout
+    gens = make_generators(seed)
     model = ConfidenceWeightedTGN(
-        num_nodes=num_nodes,
-        hidden_dim=args.hidden_dim,
-        edge_emb_dim=args.edge_emb_dim,
-        num_heads=args.num_heads,
-        num_layers=args.num_layers,
-        dropout=args.dropout,
-        num_relations=num_relations,
-    ).to(device)
+        node_feat_dim=X.shape[1], num_relations=tkg.num_relations, hidden_dim=cfg.hidden_dim,
+        edge_emb_dim=cfg.edge_emb_dim, num_heads=cfg.num_heads, num_layers=cfg.num_layers,
+        dropout=cfg.dropout, lambda_init=cfg.lambda_init, use_relations=cfg.use_relations,
+        use_temporal=cfg.use_temporal).to(device)
+    opt = AdamW(model.parameters(), lr=cfg.lr, weight_decay=cfg.weight_decay)
+    n_tr = train_idx.numel()
+    steps_per_epoch = math.ceil(n_tr / cfg.batch_size) + 1
+    total = cfg.epochs * steps_per_epoch
+    sched = LambdaLR(opt, lr_lambda_factory(min(cfg.warmup_steps, total // 4), total, cfg.min_lr_ratio))
 
-    total_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    print(f"[Train] Model: {total_params:,} trainable parameters")
+    known_train = TripleIndex.from_tkg(tkg, train_idx)       # negatives filtered against train truth
+    sampler = TypedNodeSampler(node_type_ids(tkg, featurizer))
+    tr_ei = tkg.edge_index[:, train_idx]
+    tr_et = tkg.edge_type[train_idx]
+    tr_group = tkg.edge_group[train_idx]
+    full_train_graph = enc_graph_from_tkg(tkg, train_idx, t_split)   # forward then reverse
+    Xd = X.to(device)
 
-    # ── Optimizer + LR schedule ────────────────────────────────────────────────
-    optimizer    = AdamW(model.parameters(), lr=args.lr, weight_decay=1e-4)
-    steps_per_epoch = max(1, train_data["edge_index"].shape[1] // args.batch_size)
-    total_steps     = args.epochs * steps_per_epoch
-    warmup_steps    = min(args.warmup_steps, total_steps // 4)
-    scheduler = get_warmup_scheduler(optimizer, warmup_steps, total_steps)
-
-    print(f"[Train] Epochs={args.epochs}  Steps/epoch={steps_per_epoch}  "
-          f"Warmup={warmup_steps}  Total={total_steps}")
-
-    # ── Training ───────────────────────────────────────────────────────────────
-    best_val_loss = float("inf")
-    Path(CHECKPOINT_DIR).mkdir(parents=True, exist_ok=True)
-
-    history = {
-        "epochs": [], "train_loss": [], "train_acc": [], "lr": [],
-        "val_epochs": [], "val_loss": [], "val_hits_at_10": []
-    }
-
-    for epoch in range(1, args.epochs + 1):
+    hist = {"epoch": [], "train_loss": [], "lr": [], "grad_norm": [], "lambda_per_hour": [],
+            "offset_hours": [], "neg_valid_frac": [], "select_mrr": [], "select_hits_at_10": [],
+            "select_hits_at_1": [], "epoch_seconds": []}
+    best = {"mrr": -1.0, "epoch": 0, "state": None, "metrics": None}
+    bad = 0
+    for epoch in range(1, cfg.epochs + 1):
+        model.train()
         t0 = time.time()
-        epoch_loss, epoch_acc = 0.0, 0.0
-
-        for step in range(steps_per_epoch):
-            metrics = train_step(
-                model, optimizer, scheduler,
-                train_data["edge_index"],
-                train_data["edge_attr"],
-                train_data["edge_rel_type"],
-                train_data["threshold_weight"],
-                train_data["delta_t_hours"],
-                num_nodes, args.batch_size,
-                device, max_grad_norm=1.0,
-            )
-            epoch_loss += metrics["loss"]
-            epoch_acc  += metrics["acc"]
-
-        epoch_loss /= steps_per_epoch
-        epoch_acc  /= steps_per_epoch
-        elapsed = time.time() - t0
-        current_lr = scheduler.get_last_lr()[0]
-
-        history["epochs"].append(epoch)
-        history["train_loss"].append(epoch_loss)
-        history["train_acc"].append(epoch_acc)
-        history["lr"].append(current_lr)
-
-        # Validate every 2 epochs (or every epoch if quick-check)
-        if epoch % (1 if args.quick_check else 2) == 0 or epoch == args.epochs:
-            val_metrics = validate(
-                model,
-                train_data["edge_index"], train_data["edge_attr"],
-                train_data["edge_rel_type"], train_data["threshold_weight"],
-                train_data["delta_t_hours"],
-                val_data["edge_index"],   val_data["edge_attr"],
-                val_data["edge_rel_type"], val_data["threshold_weight"],
-                num_nodes, device,
-            )
-            
-            history["val_epochs"].append(epoch)
-            history["val_loss"].append(val_metrics["val_loss"])
-            history["val_hits_at_10"].append(val_metrics["hits_at_10"])
-
-            val_str = (f"  val_loss={val_metrics['val_loss']:.4f}  "
-                       f"val_acc={val_metrics['val_acc']:.4f}  "
-                       f"Hits@10={val_metrics['hits_at_10']:.4f}")
-
-            # Save best checkpoint
-            if val_metrics["val_loss"] < best_val_loss:
-                best_val_loss = val_metrics["val_loss"]
-                torch.save({
-                    "epoch": epoch,
-                    "model_state": model.state_dict(),
-                    "optimizer_state": optimizer.state_dict(),
-                    "val_metrics": val_metrics,
-                    "args": vars(args),
-                    "num_nodes": num_nodes,
-                    "num_relations": num_relations,
-                    "relation_vocab": getattr(data, "relation_vocab", None),
-                }, CHECKPOINT_PATH)
-                val_str += "  [SAVED]"
+        tot_loss, tot_gn, tot_valid, nb = 0.0, 0.0, 0.0, 0
+        for b in make_batches(tr_group, cfg.batch_size, gens["batches"], cfg.mask_by_report):
+            rels = tr_et[b]
+            heads, tails = tr_ei[0, b], tr_ei[1, b]
+            if cfg.mask_supervised:
+                keep = torch.ones(n_tr, dtype=torch.bool)
+                keep[b] = False
+                keep2 = torch.cat([keep, keep])                 # forward + reverse copies
+                g = type(full_train_graph)(full_train_graph.edge_index[:, keep2],
+                                           full_train_graph.edge_attr[keep2],
+                                           full_train_graph.threshold_weight[keep2],
+                                           full_train_graph.rel_dir[keep2],
+                                           full_train_graph.dt_hours[keep2])
+            else:
+                g = full_train_graph
+            Xin = F.dropout(Xd, cfg.feat_dropout, training=True) if cfg.feat_dropout > 0 else Xd
+            h = model.encode(Xin, g.to(device))
+            if cfg.loss == "full":
+                loss, vfrac = full_softmax_loss(model, h, heads, rels, tails, known_train, device)
+            else:
+                neg = sample_negatives(heads, rels, tails, cfg.num_negatives, sampler, known_train,
+                                       gens["negatives"], cfg.hard_frac)
+                pos = model.score(h, heads.to(device), rels.to(device), tails.to(device))
+                B, K = neg["heads"].shape
+                ns = model.score(h, neg["heads"].reshape(-1).to(device),
+                                 rels.view(B, 1).expand(B, K).reshape(-1).to(device),
+                                 neg["tails"].reshape(-1).to(device)).view(B, K)
+                ns = ns.masked_fill(~neg["valid"].to(device), float("-inf"))
+                logits = torch.cat([pos.view(B, 1), ns], dim=1)
+                loss = F.cross_entropy(logits, torch.zeros(B, dtype=torch.long, device=device))
+                vfrac = float(neg["valid"].float().mean())
+            opt.zero_grad()
+            loss.backward()
+            gn = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.max_grad_norm)
+            opt.step()
+            sched.step()
+            tot_loss += loss.item(); tot_gn += float(gn); tot_valid += vfrac; nb += 1
+        sel = evaluate(model, X, tkg, train_idx, t_split, select_idx, known_all, device, cfg.eval_batch)
+        sb = sel["both"]
+        tw = model.weight.temporal
+        hist["epoch"].append(epoch); hist["train_loss"].append(tot_loss / nb)
+        hist["lr"].append(sched.get_last_lr()[0]); hist["grad_norm"].append(tot_gn / nb)
+        hist["lambda_per_hour"].append(float(tw.lam)); hist["offset_hours"].append(float(tw.offset))
+        hist["neg_valid_frac"].append(tot_valid / nb)
+        hist["select_mrr"].append(sb["mrr"]); hist["select_hits_at_10"].append(sb["hits_at_10"])
+        hist["select_hits_at_1"].append(sb["hits_at_1"]); hist["epoch_seconds"].append(time.time() - t0)
+        flag = ""
+        if sb["mrr"] > best["mrr"]:
+            best = {"mrr": sb["mrr"], "epoch": epoch, "metrics": sel,
+                    "state": {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}}
+            flag, bad = " *", 0
         else:
-            val_str = ""
-
-        print(f"Epoch {epoch:3d}/{args.epochs}  "
-              f"loss={epoch_loss:.4f}  acc={epoch_acc:.4f}  "
-              f"lr={current_lr:.2e}  "
-              f"elapsed={elapsed:.1f}s"
-              f"{val_str}")
-
-    print(f"\n[Train] Complete. Best checkpoint: {CHECKPOINT_PATH}")
-    print(f"[Train] Best val_loss: {best_val_loss:.4f}")
-
-    with open("models/training_metrics.json", "w") as f:
-        json.dump(history, f, indent=2)
-    print("[Train] Saved training_metrics.json")
+            bad += 1
+        print(f"{log_prefix}epoch {epoch:3d} loss {tot_loss / nb:.4f} lr {hist['lr'][-1]:.2e} "
+              f"sel MRR {sb['mrr']:.4f} H@1 {sb['hits_at_1']:.4f} H@10 {sb['hits_at_10']:.4f} "
+              f"({hist['epoch_seconds'][-1]:.1f}s){flag}", flush=True)
+        if bad >= cfg.patience:
+            print(f"{log_prefix}early stop at epoch {epoch} (no select-MRR gain for {cfg.patience} epochs)")
+            break
+    model.load_state_dict(best["state"])
+    return {"model": model, "history": hist, "best_epoch": best["epoch"], "best_select": best["metrics"]}
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Entry point
-# ─────────────────────────────────────────────────────────────────────────────
+def save_checkpoint(path: str, model: ConfidenceWeightedTGN, featurizer: NodeFeaturizer,
+                    tkg: TKG, cfg: TrainConfig, extra: Dict) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    torch.save({"model_state": model.state_dict(), "model_config": model.config,
+                "featurizer": featurizer.to_dict(), "train_config": asdict(cfg),
+                "snapshot_sha256": tkg.snapshot_sha256, "num_nodes": tkg.num_nodes,
+                "relation_map": tkg.relation_map, **extra}, path)
 
-def parse_args():
-    p = argparse.ArgumentParser(
-        description="Phase 2A: Train ConfidenceWeightedTGN on Phase 1 PyG snapshot"
-    )
-    p.add_argument("--epochs",       type=int,   default=20)
-    p.add_argument("--lr",           type=float, default=1e-3)
-    p.add_argument("--batch-size",   type=int,   default=512,  dest="batch_size")
-    p.add_argument("--hidden-dim",   type=int,   default=128,  dest="hidden_dim")
-    p.add_argument("--edge-emb-dim", type=int,   default=64,   dest="edge_emb_dim")
-    p.add_argument("--num-heads",    type=int,   default=4,    dest="num_heads")
-    p.add_argument("--num-layers",   type=int,   default=2,    dest="num_layers")
-    p.add_argument("--dropout",      type=float, default=0.1)
-    p.add_argument("--warmup-steps", type=int,   default=200,  dest="warmup_steps")
-    p.add_argument("--quick-check",  action="store_true", dest="quick_check",
-                   help="3 epochs, batch=64 — for rapid smoke-test")
-    return p.parse_args()
+
+def load_checkpoint(path: str, tkg: Optional[TKG] = None):
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    if tkg is not None and ck["snapshot_sha256"] != tkg.snapshot_sha256:
+        raise RuntimeError(f"checkpoint {path} was trained on snapshot {ck['snapshot_sha256'][:12]}, "
+                           f"current snapshot is {tkg.snapshot_sha256[:12]}")
+    model = ConfidenceWeightedTGN(**ck["model_config"])
+    model.load_state_dict(ck["model_state"])
+    return model, NodeFeaturizer.from_dict(ck["featurizer"]), ck
+
+
+def write_json(path: str, obj) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(obj, f, indent=2)
+
+
+def prepare(tkg: TKG, cfg: TrainConfig, seed: int):
+    split = chronological_split(tkg, cfg.val_frac)
+    featurizer = NodeFeaturizer(tkg.node_labels)
+    X = featurizer(tkg.node_names, tkg.node_labels)
+    known_all = TripleIndex.from_tkg(tkg)
+    g_sel = make_generators(seed)["select"]
+    perm = torch.randperm(split.val_idx.numel(), generator=g_sel)
+    sel_n = min(cfg.select_size, split.val_idx.numel() // 2)
+    select_idx = split.val_idx[perm[:sel_n]].sort().values
+    report_idx = split.val_idx[perm[sel_n:]].sort().values
+    return split, featurizer, X, known_all, select_idx, report_idx
+
+
+def run_seed(tkg: TKG, cfg: TrainConfig, seed: int, run_dir: str, device: torch.device,
+             edge_filter: Optional[torch.Tensor] = None, tag: str = "") -> Dict:
+    """Train + evaluate one seed. edge_filter (bool [E]) restricts which train edges are used
+    (e.g. MITRE ablation); validation queries are unchanged."""
+    t_start = time.time()
+    split, featurizer, X, known_all, select_idx, report_idx = prepare(tkg, cfg, seed)
+    train_idx = split.train_idx
+    if edge_filter is not None:
+        train_idx = train_idx[edge_filter[train_idx]]
+    print(f"[{tag} seed {seed}] train edges {train_idx.numel()}, val {split.val_idx.numel()} "
+          f"(select {select_idx.numel()}, report {report_idx.numel()})", flush=True)
+    out = train_model(tkg, X, featurizer, cfg, train_idx, select_idx, split.t_split, known_all,
+                      seed, device, log_prefix=f"[{tag} s{seed}] ")
+    model = out["model"]
+    t_eval = time.time()
+    val_all = evaluate(model, X, tkg, train_idx, split.t_split, split.val_idx, known_all, device, cfg.eval_batch)
+    val_report = evaluate(model, X, tkg, train_idx, split.t_split, report_idx, known_all, device, cfg.eval_batch)
+    # unseen-endpoint subset of the report queries
+    seen = torch.zeros(tkg.num_nodes, dtype=torch.bool)
+    seen[tkg.edge_index[:, train_idx].flatten()] = True
+    rei = tkg.edge_index[:, report_idx]
+    unseen_idx = report_idx[(~seen[rei[0]]) | (~seen[rei[1]])]
+    seen_idx = report_idx[seen[rei[0]] & seen[rei[1]]]
+    val_unseen = evaluate(model, X, tkg, train_idx, split.t_split, unseen_idx, known_all, device, cfg.eval_batch) if unseen_idx.numel() else None
+    val_seen = evaluate(model, X, tkg, train_idx, split.t_split, seen_idx, known_all, device, cfg.eval_batch) if seen_idx.numel() else None
+    # non-learned popularity baseline on the same report queries
+    tr = tkg.edge_index[:, train_idx]
+    pop_fn = popularity_score_all_fn(tr[0], tkg.edge_type[train_idx], tr[1], tkg.num_nodes, tkg.num_relations)
+    pop = summarize(rank_queries(pop_fn, rei[0], tkg.edge_type[report_idx], rei[1], known_all,
+                                 tkg.num_nodes, ("tail", "head"), 256))
+    eval_seconds = time.time() - t_eval
+    ck_path = os.path.join(run_dir, f"seed{seed}", "model.pt")
+    save_checkpoint(ck_path, model, featurizer, tkg, cfg,
+                    {"seed": seed, "best_epoch": out["best_epoch"], "split": split.info,
+                     "train_edges": int(train_idx.numel()), "tag": tag})
+    res = {"seed": seed, "tag": tag, "config": asdict(cfg), "split": split.info,
+           "train_edges_used": int(train_idx.numel()), "best_epoch": out["best_epoch"],
+           "history": out["history"], "select": out["best_select"],
+           "val_all": val_all, "val_report": val_report,
+           "val_report_unseen_endpoint": val_unseen, "val_report_seen_endpoints": val_seen,
+           "n_report_unseen": int(unseen_idx.numel()), "n_report_seen": int(seen_idx.numel()),
+           "popularity_baseline_report": pop,
+           "learned_lambda_per_hour": float(model.weight.temporal.lam),
+           "learned_offset_hours": float(model.weight.temporal.offset),
+           "runtime_seconds": {"total": time.time() - t_start, "eval": eval_seconds},
+           "env": env_info(device), "snapshot_sha256": tkg.snapshot_sha256,
+           "checkpoint": os.path.relpath(ck_path, HERE)}
+    write_json(os.path.join(run_dir, f"seed{seed}", "metrics.json"), res)
+    b = val_report["both"]
+    print(f"[{tag} seed {seed}] report MRR {b['mrr']:.4f} H@1 {b['hits_at_1']:.4f} "
+          f"H@5 {b['hits_at_5']:.4f} H@10 {b['hits_at_10']:.4f} | random H@10 {b['random_hits_at_10']:.4f} "
+          f"| popularity H@10 {pop['both']['hits_at_10']:.4f}", flush=True)
+    return res
+
+
+def aggregate(results: List[Dict], keys=("val_report", "val_all", "val_report_unseen_endpoint",
+                                          "val_report_seen_endpoints", "popularity_baseline_report")) -> Dict:
+    """mean/std over seeds for every scalar metric in the listed sections (direction 'both')."""
+    agg = {"seeds": [r["seed"] for r in results], "n_seeds": len(results)}
+    for key in keys:
+        rows = [r[key]["both"] for r in results if r.get(key)]
+        if not rows:
+            continue
+        agg[key] = {}
+        for m in rows[0]:
+            vals = torch.tensor([row[m] for row in rows], dtype=torch.float64)
+            agg[key][m] = {"mean": float(vals.mean()),
+                           "std": float(vals.std(unbiased=True)) if len(rows) > 1 else 0.0,
+                           "values": vals.tolist()}
+    return agg
+
+
+def main():
+    p = argparse.ArgumentParser(description="Phase 2A: train the confidence-weighted relational TGN")
+    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    p.add_argument("--epochs", type=int, default=25)
+    p.add_argument("--run-name", default="main")
+    p.add_argument("--device", default="cpu")
+    p.add_argument("--quick-check", action="store_true")
+    p.add_argument("--resume", action="store_true", help="reuse seeds that already have metrics.json + model.pt")
+    p.add_argument("--no-relations", action="store_true", help="relation-embedding ablation")
+    p.add_argument("--no-mitre", action="store_true", help="MITRE ablation: train without MITRE edges")
+    p.add_argument("--no-mask", action="store_true", help="do not mask supervised edges (leaky; for comparison)")
+    a = p.parse_args()
+    cfg = TrainConfig(epochs=a.epochs, use_relations=not a.no_relations, mask_supervised=not a.no_mask)
+    if a.quick_check:
+        cfg.epochs, cfg.select_size, a.seeds = 2, 200, a.seeds[:1]
+        a.run_name = a.run_name + "_quick"
+    device = torch.device(a.device)
+    tkg = load_tkg()
+    edge_filter = (~tkg.is_mitre_edge()) if a.no_mitre else None
+    run_dir = os.path.join(RUNS_DIR, a.run_name)
+    results = []
+    for s in a.seeds:
+        done = os.path.join(run_dir, f"seed{s}", "metrics.json")
+        if a.resume and os.path.exists(done) and os.path.exists(os.path.join(run_dir, f"seed{s}", "model.pt")):
+            with open(done, encoding="utf-8") as fh:
+                r = json.load(fh)
+            if r.get("snapshot_sha256") != tkg.snapshot_sha256:
+                raise RuntimeError(f"{done} was made on another snapshot")
+            print(f"[{a.run_name} seed {s}] resume: using finished run {done}")
+            results.append(r)
+        else:
+            results.append(run_seed(tkg, cfg, s, run_dir, device, edge_filter, tag=a.run_name))
+    summary = aggregate(results)
+    summary.update({"run_name": a.run_name, "config": asdict(cfg), "split": results[0]["split"],
+                    "no_mitre": a.no_mitre, "env": results[0]["env"],
+                    "runtime_seconds_per_seed": [r["runtime_seconds"]["total"] for r in results]})
+    write_json(os.path.join(run_dir, "summary.json"), summary)
+    m = summary["val_report"]
+    print(f"[{a.run_name}] {len(results)} seeds: report MRR {m['mrr']['mean']:.4f}±{m['mrr']['std']:.4f} "
+          f"H@10 {m['hits_at_10']['mean']:.4f}±{m['hits_at_10']['std']:.4f}")
 
 
 if __name__ == "__main__":
-    args = parse_args()
-    if args.quick_check:
-        args.epochs     = 3
-        args.batch_size = 64
-        print("[Train] Quick-check mode: 3 epochs, batch=64")
-    train(args)
+    main()
