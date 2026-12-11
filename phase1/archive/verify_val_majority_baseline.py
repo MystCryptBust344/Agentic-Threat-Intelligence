@@ -16,7 +16,7 @@ for d in data:
     text = d.get("text", "")
     ents = d.get("entities", [])
     for rel in d.get("relations", []):
-        rt, i1, i2 = rel[0], rel[1], rel[2]
+        rt, i1, i2 = rel[0], rel[2], rel[1]  # TIRE stores [label, tail, head]: i1 = head (subject)
         if i1 >= len(ents) or i2 >= len(ents):
             continue
         text_to_rows[text].append({

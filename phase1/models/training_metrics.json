@@ -1,0 +1,140 @@
+{
+  "baseline_note": "STIX2 entity-type pairs largely determine the relation in TIRE: compare val_acc with the type-pair-only baseline, not only with the majority baseline.",
+  "baselines": {
+    "test": {
+      "majority": 0.36983173076923076,
+      "type_pair_only": 0.9998798076923077
+    },
+    "val": {
+      "majority": 0.4154986796668698,
+      "type_pair_only": 0.9993906154783668
+    }
+  },
+  "classifier": {
+    "C": 20.0,
+    "class_weight": "balanced",
+    "max_iter": 1000,
+    "solver": "liblinear"
+  },
+  "converged": true,
+  "dataset_sha256": "cff6d03d648309dce1ffe54fb32b4784a86af2fafc2d04148ebd7f84e6c47b69",
+  "detailed_scores": {
+    "test": {
+      "model": {
+        "acc": 0.9881009615384615,
+        "acc_positive_only": 0.9898912836162502,
+        "macro_f1": 0.9832395613923102,
+        "macro_f1_positive_labels": 0.9828509745839507,
+        "n": 8320,
+        "n_positive": 5243
+      },
+      "type_pair_only": {
+        "acc": 0.9998798076923077,
+        "acc_positive_only": 0.9998092695021934,
+        "macro_f1": 0.9997557632569362,
+        "macro_f1_positive_labels": 0.9997503121098626,
+        "n": 8320,
+        "n_positive": 5243
+      }
+    },
+    "val": {
+      "model": {
+        "acc": 0.9845622587852935,
+        "acc_positive_only": 0.9817549956559514,
+        "macro_f1": 0.9766355717497311,
+        "macro_f1_positive_labels": 0.9759564205057162,
+        "n": 9846,
+        "n_positive": 5755
+      },
+      "type_pair_only": {
+        "acc": 0.9993906154783668,
+        "acc_positive_only": 0.9989574283231972,
+        "macro_f1": 0.9991070202924972,
+        "macro_f1_positive_labels": 0.9990963402905021,
+        "n": 9846,
+        "n_positive": 5755
+      }
+    }
+  },
+  "guard": {
+    "max": 0.997377592509876,
+    "mean": 0.9420530356848433,
+    "min": 0.2934958251208375,
+    "std": 0.09080452631702754,
+    "unique": 415
+  },
+  "majority_acc": 0.4154986796668698,
+  "majority_label": "noRelation",
+  "n_folds": 5,
+  "n_instances": {
+    "test": 8320,
+    "train": 43617,
+    "val": 9846
+  },
+  "n_sentences": {
+    "test": 808,
+    "train": 3780,
+    "val": 810
+  },
+  "oof_p_gold_hist": {
+    "0.50-0.70": 494,
+    "0.70-0.90": 3010,
+    "<0.50": 622,
+    ">=0.90": 33472
+  },
+  "oof_p_gold_mean": 0.9417773864663507,
+  "oof_unseen_gold": {},
+  "per_class_val": {
+    "affiliatedWith": {
+      "f1": 1.0
+    },
+    "associatedWith": {
+      "f1": 0.9517133956386293
+    },
+    "contains": {
+      "f1": 0.8378378378378378
+    },
+    "hasAttackLocation": {
+      "f1": 0.9970958373668926
+    },
+    "hasAttackTime": {
+      "f1": 1.0
+    },
+    "hasLocation": {
+      "f1": 1.0
+    },
+    "hasVulnerability": {
+      "f1": 1.0
+    },
+    "identifiedBy": {
+      "f1": 0.9565217391304348
+    },
+    "identifies": {
+      "f1": 0.9885433715220949
+    },
+    "monitoredBy": {
+      "f1": 1.0
+    },
+    "monitors": {
+      "f1": 0.9906542056074766
+    },
+    "noRelation": {
+      "f1": 0.986822840409956
+    },
+    "targetedBy": {
+      "f1": 0.9734717416378316
+    },
+    "targets": {
+      "f1": 0.9989939637826962
+    },
+    "usedBy": {
+      "f1": 0.9591623036649215
+    },
+    "uses": {
+      "f1": 0.9853519113969275
+    }
+  },
+  "seed": 42,
+  "test_acc": 0.9881009615384615,
+  "val_acc": 0.9845622587852935
+}

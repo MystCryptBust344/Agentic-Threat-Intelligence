@@ -1,0 +1,703 @@
+╭───────────────────────────────────────────────────────────────────────╮
+│ Phase 1 — Agentic TI Ingestion Pipeline                               │
+│ Temporal Knowledge Graph Construction with Uncertainty Quantification │
+╰───────────────────────────────────────────────────────────────────────╯
+  Previous output moved to 
+/Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/phase1_output_b
+ackups/phase1_output_20261211T111432Z
+Decay reference time: 2026-06-09T04:10:00+00:00 (dt in hours, lambda=0.01/h)
+[INFO 2026-12-11 12:14:32,581] No Neo4j URI: using JSONLGraphStore (append-only).
+[INFO 2026-12-11 12:14:32,582] JSONLGraphStore ready: /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/phase1_output
+/private/tmp/claude-502/s/881835872532/scratchpad/venv/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfTransformer from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/private/tmp/claude-502/s/881835872532/scratchpad/venv/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator TfidfVectorizer from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/private/tmp/claude-502/s/881835872532/scratchpad/venv/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator LogisticRegression from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/private/tmp/claude-502/s/881835872532/scratchpad/venv/lib/python3.11/site-packages/sklearn/base.py:525: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.6.1 when using version 1.9.1. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+[TripletExtractor] Model loaded: /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/models/fast_extractor.pkl
+  val_acc=0.9846  majority_baseline=0.4155  conf_std=0.0908  unique_confs=415
+TIRE confidence: out-of-fold P(gold), 5 folds grouped by sentence
+
+Store Backend: JSONLGraphStore
+Extractor Mode: Model
+
+Seeding MITRE ATT&CK through TKG (nodes + edges -> both layers)...
+  MITRE parsed: 2,196 nodes + 20,171 edges queued (ATT&CK v19.1)
+[INFO 2026-12-11 12:14:33,544] Flushing 2196 nodes + 20171 edges to persistent store
+  done MITRE seeded in 0.4s  | in-memory: 2196 nodes, 20171 edges
+
+⟳ TIRE dataset stream...
+  Loaded 7,947 CTI report samples for simulation.
+
+Confidence Decay Demo  (lambda=0.01/hour, starting c_NLP=0.92)
+┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Delta-t (hours) ┃ effective_confidence ┃ threat_reliability (rep=0.80) ┃
+┡━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│               0 │               0.9200 │                        0.8600 │
+│               1 │               0.9108 │                        0.8554 │
+│               6 │               0.8664 │                        0.8332 │
+│              12 │               0.8160 │                        0.8080 │
+│              24 │               0.7237 │                        0.7618 │
+│              72 │               0.4478 │                        0.6239 │
+│             168 │               0.1715 │                        0.4857 │
+│             336 │               0.0320 │                        0.4160 │
+│             720 │               0.0007 │                        0.4003 │
+└─────────────────┴──────────────────────┴───────────────────────────────┘
+
+⟳ Starting streaming ingestion...
+  [ACCEPTED] admin@338 (APT) —→ organizations (IDTY) c_NLP=0.985
+  [ACCEPTED] admin@338 (APT) —→ financial , economic and trade policy (IDTY) 
+c_NLP=0.987
+  [ACCEPTED] admin@338 (APT) —→ publicly available RATs (MAL) c_NLP=0.979
+  [ACCEPTED] admin@338 (APT) —→ Poison Ivy (MAL) c_NLP=0.972
+  [ACCEPTED] admin@338 (APT) —→ non-public backdoors (MAL) c_NLP=0.978
+  [ACCEPTED] organizations (IDTY) —→ publicly available RATs (MAL) c_NLP=0.930
+  [ACCEPTED] organizations (IDTY) —→ Poison Ivy (MAL) c_NLP=0.937
+  [ACCEPTED] organizations (IDTY) —→ non-public backdoors (MAL) c_NLP=0.926
+  [ACCEPTED] financial , economic and trade policy (IDTY) —→ publicly available 
+RATs (MAL) c_NLP=0.924
+  [ACCEPTED] financial , economic and trade policy (IDTY) —→ Poison Ivy (MAL) 
+c_NLP=0.930
+  [ACCEPTED] financial , economic and trade policy (IDTY) —→ non-public 
+backdoors (MAL) c_NLP=0.916
+  [ACCEPTED] admin@338 (APT) —→ Hong Kong (LOC) c_NLP=0.987
+  [ACCEPTED] admin@338 (APT) —→ media companies (IDTY) c_NLP=0.992
+  [ACCEPTED] admin@338 (APT) —→ political (IDTY) c_NLP=0.992
+  [ACCEPTED] admin@338 (APT) —→ economic (IDTY) c_NLP=0.992
+  [ACCEPTED] admin@338 (APT) —→ Hong Kong (LOC) c_NLP=0.988
+  [ACCEPTED] admin@338 (APT) —→ China (LOC) c_NLP=0.989
+  [ACCEPTED] media companies (IDTY) —→ Hong Kong (LOC) c_NLP=0.969
+  [ACCEPTED] media companies (IDTY) —→ China (LOC) c_NLP=0.970
+  [ACCEPTED] political (IDTY) —→ Hong Kong (LOC) c_NLP=0.967
+  [ACCEPTED] political (IDTY) —→ China (LOC) c_NLP=0.967
+  [ACCEPTED] economic (IDTY) —→ Hong Kong (LOC) c_NLP=0.973
+  [ACCEPTED] economic (IDTY) —→ China (LOC) c_NLP=0.975
+  [ACCEPTED] China-based (LOC) —→ admin@338 threat groups (APT) c_NLP=0.986
+  [ACCEPTED] admin@338 threat groups (APT) —→ international media organizations 
+(IDTY) c_NLP=0.990
+  [ACCEPTED] admin@338 (APT) —→ international media organizations (IDTY) 
+c_NLP=0.993
+  [ACCEPTED] admin@338 (APT) —→ spear phishing emails (ACT) c_NLP=0.990
+  [ACCEPTED] admin@338 (APT) —→ Hong Kong-based (LOC) c_NLP=0.983
+  [ACCEPTED] admin@338 (APT) —→ media organizations (IDTY) c_NLP=0.988
+  [ACCEPTED] spear phishing emails (ACT) —→ Hong Kong-based (LOC) c_NLP=0.982
+  [ACCEPTED] spear phishing emails (ACT) —→ media organizations (IDTY) 
+c_NLP=0.991
+[WARNING 2026-12-11 12:14:33,933] FLAGGED for review: (Malware::malware--5e7ef1dc-7fb6-4913-ac75-e06113b59e0c -[associatedWith]-> APT::cyberespionage group) c_nlp=0.695 → reliability=0.351
+[WARNING 2026-12-11 12:14:33,934] FLAGGED for review: (Malware::malware--2eb9b131-d333-4a48-9eb4-d8dec46c19ee -[associatedWith]-> APT::cyberespionage group) c_nlp=0.692 → reliability=0.351
+[WARNING 2026-12-11 12:14:33,934] FLAGGED for review: (Malware::malware--b136d088-a829-432c-ac26-5529c26d4c7e -[associatedWith]-> Threat-Actor::intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542) c_nlp=0.688 → reliability=0.351
+[WARNING 2026-12-11 12:14:33,934] FLAGGED for review: (Malware::malware--b136d088-a829-432c-ac26-5529c26d4c7e -[associatedWith]-> APT::cyberespionage group) c_nlp=0.676 → reliability=0.351
+[WARNING 2026-12-11 12:14:33,934] FLAGGED for review: (Malware::malware--e6ef745b-077f-42e1-a37d-29eecff9c754 -[associatedWith]-> Threat-Actor::intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542) c_nlp=0.673 → reliability=0.351
+[WARNING 2026-12-11 12:14:33,934] FLAGGED for review: (Malware::malware--e6ef745b-077f-42e1-a37d-29eecff9c754 -[associatedWith]-> APT::cyberespionage group) c_nlp=0.661 → reliability=0.350
+[WARNING 2026-12-11 12:14:33,941] FLAGGED for review: (VULNAME::zero-day -[targetedBy]-> Threat-Actor::intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542) c_nlp=0.574 → reliability=0.350
+[WARNING 2026-12-11 12:14:33,999] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> ACT::scan-and-exploit techniques) c_nlp=0.694 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,026] FLAGGED for review: (TOOL::Strike beacon -[uses]-> SECTEAM::Talos) c_nlp=0.561 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,026] FLAGGED for review: (TOOL::JavaScript -[uses]-> SECTEAM::Talos) c_nlp=0.680 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,032] FLAGGED for review: (FILE::lure documents -[uses]-> PROT::Dynamic Data Exchange) c_nlp=0.513 → reliability=0.350
+[WARNING 2026-12-11 12:14:34,048] FLAGGED for review: (LOC::Pakistan -[monitoredBy]-> SECTEAM::Unit 42) c_nlp=0.655 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,068] FLAGGED for review: (VULNAME::Java zero-day vulnerability -[associatedWith]-> FILE::Microsoft Word) c_nlp=0.695 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,068] FLAGGED for review: (VULID::CVE-2010-3333 -[associatedWith]-> TOOL::Adobe PDF Reader) c_nlp=0.640 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,074] FLAGGED for review: (LOC::Europe -[monitoredBy]-> SECTEAM::FireEye) c_nlp=0.655 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,075] FLAGGED for review: (MAL::MyWeb -[identifiedBy]-> SECTEAM::FireEye) c_nlp=0.667 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,107] FLAGGED for review: (TOOL::installers -[uses]-> SECTEAM::Novetta) c_nlp=0.607 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,107] FLAGGED for review: (TOOL::uninstallers -[uses]-> SECTEAM::Novetta) c_nlp=0.519 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,150] FLAGGED for review: (VULNAME::EternalBlue -[associatedWith]-> PROT::SMB) c_nlp=0.661 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,157] FLAGGED for review: (VULNAME::SMBv1 exploit -[targetedBy]-> APT::group) c_nlp=0.589 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,170] FLAGGED for review: (VULNAME::EternalBlue exploit -[targetedBy]-> ACT::ransomware campaigns WannaCry) c_nlp=0.667 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,173] FLAGGED for review: (FILE::ZIP archive -[associatedWith]-> Threat-Actor::intrusion-set--32bca8ff-d900-4877-aa65-d70baa041b74) c_nlp=0.593 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,198] FLAGGED for review: (VULID::CVE-2014-6332 -[targetedBy]-> MAL::Emissary Trojan) c_nlp=0.617 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,213] FLAGGED for review: (ENCR::SHA256 -[usedBy]-> ACT::dropped two executables) c_nlp=0.619 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,257] FLAGGED for review: (IDTY::chemical makers -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.584 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,258] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,258] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,312] FLAGGED for review: (DOM::greensky27.vicp.net -[associatedWith]-> LOC::PRC) c_nlp=0.570 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,319] FLAGGED for review: (LOC::Middle Eastern -[monitoredBy]-> SECTEAM::Kaspersky) c_nlp=0.696 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,322] FLAGGED for review: (ACT::attacks -[associatedWith]-> OS::Windows) c_nlp=0.685 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,323] FLAGGED for review: (ACT::exploitation -[associatedWith]-> OS::Windows) c_nlp=0.633 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,324] FLAGGED for review: (Attack-Pattern::attack-pattern--41e4d77a-6275-4976-9e35-785985598519 -[associatedWith]-> OS::Windows) c_nlp=0.678 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,324] FLAGGED for review: (ACT::spearphishing attacks -[associatedWith]-> OS::Windows) c_nlp=0.685 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,324] FLAGGED for review: (ACT::exploitation -[associatedWith]-> OS::Windows) c_nlp=0.584 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,337] FLAGGED for review: (IDTY::email provider -[uses]-> DOM::checkgoogle.org) c_nlp=0.641 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,337] FLAGGED for review: (IDTY::email provider -[uses]-> DOM::mydomain1607.com) c_nlp=0.637 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,337] FLAGGED for review: (IDTY::email provider -[uses]-> DOM::chmail.ir) c_nlp=0.669 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,337] FLAGGED for review: (DOM::mydomain1110.com -[associatedWith]-> LOC::Tehran) c_nlp=0.571 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,339] FLAGGED for review: (IDTY::Microsoft -[hasVulnerability]-> VULID::CVE-2017-11882) c_nlp=0.671 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,339] FLAGGED for review: (IDTY::Microsoft -[hasVulnerability]-> VULNAME::Microsoft Office vulnerability) c_nlp=0.502 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,339] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> VULNAME::Microsoft Office vulnerability) c_nlp=0.620 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,360] FLAGGED for review: (LOC::Middle eastern -[monitoredBy]-> SECTEAM::Unit 42) c_nlp=0.606 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,378] FLAGGED for review: (VULID::CVE-2014-6332 -[associatedWith]-> OS::Microsoft Windows) c_nlp=0.684 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,385] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,385] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,385] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,386] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,388] FLAGGED for review: (ACT::Taidoor campaign -[uses]-> IP::IP) c_nlp=0.671 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,388] FLAGGED for review: (IP::IP -[associatedWith]-> FILE::attachments) c_nlp=0.620 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,433] FLAGGED for review: (VULNAME::zero-day vulnerabilities -[associatedWith]-> VULID::CVE-2010-0738) c_nlp=0.668 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,442] FLAGGED for review: (TOOL::toolkit -[uses]-> SECTEAM::Trend Micro) c_nlp=0.585 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,465] FLAGGED for review: (SECTEAM::Kazuar -[uses]-> ENCR::MD5) c_nlp=0.545 → reliability=0.351
+[WARNING 2026-12-11 12:14:34,489] FLAGGED for review: (Threat-Actor::intrusion-set--afec6dc3-a18e-4b62-b1a4-5510e1a498d1 -[targets]-> DOM::domains) c_nlp=0.621 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,497] FLAGGED for review: (ACT::reconnaissance -[uses]-> EMAIL::e-mail) c_nlp=0.661 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,497] FLAGGED for review: (ACT::reconnaissance -[uses]-> EMAIL::e-mail) c_nlp=0.651 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,497] FLAGGED for review: (Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b -[uses]-> EMAIL::e-mail) c_nlp=0.673 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,497] FLAGGED for review: (Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b -[uses]-> EMAIL::e-mail) c_nlp=0.664 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,516] FLAGGED for review: (Attack-Pattern::attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4 -[uses]-> ENCR::hashing functions) c_nlp=0.695 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,516] FLAGGED for review: (ACT::Leader -[uses]-> ENCR::cryptographic functions) c_nlp=0.685 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,516] FLAGGED for review: (ACT::Leader -[uses]-> ENCR::hashing functions) c_nlp=0.680 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,543] FLAGGED for review: (ACT::information-stealing -[uses]-> ENCR::Blowfish encryption) c_nlp=0.656 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,543] FLAGGED for review: (ACT::information-stealing -[uses]-> ENCR::custom encryption) c_nlp=0.639 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,574] FLAGGED for review: (SECTEAM::Talos -[monitors]-> DOM::e.g.webmail.finance.gov.lb) c_nlp=0.614 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,576] FLAGGED for review: (ACT::hijacks -[uses]-> DOM::e.g.webmail.finance.gov.lb) c_nlp=0.696 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,576] FLAGGED for review: (ACT::obtain SSL encryption certificates -[uses]-> DOM::e.g.webmail.finance.gov.lb) c_nlp=0.649 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,576] FLAGGED for review: (ACT::DNSpionage -[uses]-> PROT::DNS) c_nlp=0.676 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,585] FLAGGED for review: (PROT::SMB -[usedBy]-> IDTY::banks) c_nlp=0.592 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,585] FLAGGED for review: (PROT::SMB -[monitoredBy]-> SECTEAM::IBM 's X-Force) c_nlp=0.613 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,587] FLAGGED for review: (URL::URL -[uses]-> TOOL::SSL certificate) c_nlp=0.573 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,596] FLAGGED for review: (SECTEAM::WildFire -[monitors]-> FILE::Word document) c_nlp=0.676 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,596] FLAGGED for review: (SECTEAM::WildFire -[monitors]-> FILE::Word document) c_nlp=0.657 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,613] FLAGGED for review: (TOOL::Windows 10 Creators Update -[uses]-> SECTEAM::Windows Defender ATP) c_nlp=0.649 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,614] FLAGGED for review: (TOOL::Creators Update -[uses]-> SECTEAM::Windows Defender ATP) c_nlp=0.544 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,646] FLAGGED for review: (ACT::targeted malware attacks -[uses]-> DOM::changeip.com) c_nlp=0.537 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,647] FLAGGED for review: (LOC::Vietnam -[targetedBy]-> Malware::malware--5dd649c0-bca4-488b-bd85-b180474ec62e) c_nlp=0.675 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,647] FLAGGED for review: (LOC::India -[targetedBy]-> Malware::malware--5dd649c0-bca4-488b-bd85-b180474ec62e) c_nlp=0.694 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,658] FLAGGED for review: (DOM::www.flymna.com -[targetedBy]-> ACT::attack) c_nlp=0.502 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,658] FLAGGED for review: (DOM::www.flymna.com -[associatedWith]-> LOC::Myanmar) c_nlp=0.699 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,660] FLAGGED for review: (DOM::www.flymna.com -[targetedBy]-> ACT::attack) c_nlp=0.501 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,679] FLAGGED for review: (VULNAME::Microsoft Office exploits -[associatedWith]-> FILE::Exploit.Win32.CVE-2012-0158) c_nlp=0.666 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,683] FLAGGED for review: (ACT::Operation Ghoul -[uses]-> EMAIL::emails) c_nlp=0.610 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,683] FLAGGED for review: (ACT::attacks -[uses]-> EMAIL::emails) c_nlp=0.508 → reliability=0.352
+[WARNING 2026-12-11 12:14:34,683] FLAGGED for review: (IDTY::industrial -[monitoredBy]-> SECTEAM::Kaspersky Lab) c_nlp=0.679 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,683] FLAGGED for review: (IDTY::manufacturing -[monitoredBy]-> SECTEAM::Kaspersky Lab) c_nlp=0.621 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,696] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,718] FLAGGED for review: (IDTY::technology -[monitoredBy]-> SECTEAM::Symantec) c_nlp=0.571 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,726] FLAGGED for review: (ENCR::XOR cipher -[usedBy]-> TOOL::C2) c_nlp=0.679 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,744] FLAGGED for review: (IP::128.127.105.13 -[usedBy]-> APT::DoNot Team) c_nlp=0.541 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,806] FLAGGED for review: (DOM::tele.zyns.com -[targetedBy]-> APT::chinese APT) c_nlp=0.533 → reliability=0.353
+[WARNING 2026-12-11 12:14:34,829] FLAGGED for review: (TOOL::MitM server -[uses]-> SECTEAM::Talos) c_nlp=0.601 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,867] FLAGGED for review: (TOOL::USB -[uses]-> SECTEAM::CIA) c_nlp=0.658 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,891] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::MacOS) c_nlp=0.621 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,891] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::Linux) c_nlp=0.697 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,891] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::MacOS) c_nlp=0.601 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,891] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::Linux) c_nlp=0.684 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,891] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::MacOS) c_nlp=0.613 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,892] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::Linux) c_nlp=0.691 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,892] FLAGGED for review: (ACT::execution vector -[associatedWith]-> OS::MacOS) c_nlp=0.671 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,892] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::MacOS) c_nlp=0.622 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,892] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::Linux) c_nlp=0.698 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,912] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::NavShExt.dll) c_nlp=0.682 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,912] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::iexplore.exe) c_nlp=0.628 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,927] FLAGGED for review: (ACT::forces -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.628 → reliability=0.355
+[WARNING 2026-12-11 12:14:34,927] FLAGGED for review: (ACT::collect -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.547 → reliability=0.354
+[WARNING 2026-12-11 12:14:34,956] FLAGGED for review: (TOOL::Panda Banker -[uses]-> SECTEAM::Arbor) c_nlp=0.529 → reliability=0.354
+[WARNING 2026-12-11 12:14:35,009] FLAGGED for review: (ACT::blocked victim systems -[uses]-> IP::1.1.1.1) c_nlp=0.680 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,026] FLAGGED for review: (Attack-Pattern::attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c -[targets]-> VULID::CVE-20188440) c_nlp=0.614 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,026] FLAGGED for review: (VULID::CVE-20188440 -[associatedWith]-> VULNAME::proof-of-concept exploit) c_nlp=0.692 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,047] FLAGGED for review: (FILE::Previous versions -[monitoredBy]-> SECTEAM::Kaspersky) c_nlp=0.563 → reliability=0.355
+[WARNING 2026-12-11 12:14:35,076] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Silences) c_nlp=0.526 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,077] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::download backdoors) c_nlp=0.565 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,102] FLAGGED for review: (VULID::CVE-2017-0144 -[targetedBy]-> ACT::EternalBlue) c_nlp=0.618 → reliability=0.357
+[WARNING 2026-12-11 12:14:35,109] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::checker1.exe) c_nlp=0.557 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,110] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db) c_nlp=0.660 → reliability=0.358
+[WARNING 2026-12-11 12:14:35,110] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--26c87906-d750-42c5-946c-d4162c73fc7b) c_nlp=0.664 → reliability=0.358
+[WARNING 2026-12-11 12:14:35,110] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::psexec.exe) c_nlp=0.533 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,123] FLAGGED for review: (Threat-Actor::intrusion-set--3753cc21-2dae-4dfb-8481-d004e74502cc -[targets]-> DOM::digicert-cdn[.]com) c_nlp=0.507 → reliability=0.356
+[WARNING 2026-12-11 12:14:35,186] FLAGGED for review: (LOC::Mexico -[targetedBy]-> MAL::Ploutus) c_nlp=0.549 → reliability=0.358
+[WARNING 2026-12-11 12:14:35,194] FLAGGED for review: (VULNAME::Java zero-day vulnerability -[associatedWith]-> FILE::Microsoft Word) c_nlp=0.695 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,194] FLAGGED for review: (VULID::CVE-2010-3333 -[associatedWith]-> TOOL::Adobe PDF Reader) c_nlp=0.640 → reliability=0.359
+[WARNING 2026-12-11 12:14:35,196] FLAGGED for review: (ENCR::SHA256 -[usedBy]-> ACT::dropped two executables) c_nlp=0.619 → reliability=0.359
+[WARNING 2026-12-11 12:14:35,200] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.359
+[WARNING 2026-12-11 12:14:35,200] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.359
+[WARNING 2026-12-11 12:14:35,200] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,200] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.359
+[WARNING 2026-12-11 12:14:35,202] FLAGGED for review: (SECTEAM::WildFire -[monitors]-> FILE::Word document) c_nlp=0.676 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,202] FLAGGED for review: (SECTEAM::WildFire -[monitors]-> FILE::Word document) c_nlp=0.657 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,204] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,207] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::MacOS) c_nlp=0.621 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,207] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::Linux) c_nlp=0.697 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,207] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::MacOS) c_nlp=0.601 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,208] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::Linux) c_nlp=0.684 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,208] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::MacOS) c_nlp=0.613 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,208] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::Linux) c_nlp=0.691 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,208] FLAGGED for review: (ACT::execution vector -[associatedWith]-> OS::MacOS) c_nlp=0.671 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,208] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::MacOS) c_nlp=0.622 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,208] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::Linux) c_nlp=0.698 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,209] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::NavShExt.dll) c_nlp=0.682 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,209] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::iexplore.exe) c_nlp=0.628 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,210] FLAGGED for review: (ACT::forces -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.628 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,210] FLAGGED for review: (ACT::collect -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.547 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,212] FLAGGED for review: (TOOL::Panda Banker -[uses]-> SECTEAM::Arbor) c_nlp=0.521 → reliability=0.359
+[WARNING 2026-12-11 12:14:35,215] FLAGGED for review: (VULNAME::EternalBlue -[targetedBy]-> Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c) c_nlp=0.619 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,224] FLAGGED for review: (IDTY::chemical makers -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.584 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,224] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,224] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,226] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> Threat-Actor::intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694) c_nlp=0.620 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,230] FLAGGED for review: (VULID::CVE-2017-10271 -[associatedWith]-> TOOL::PowerShell) c_nlp=0.654 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,231] FLAGGED for review: (VULID::CVE-2017-11882 -[targetedBy]-> APT::Zyklon) c_nlp=0.628 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,231] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::checker1.exe) c_nlp=0.557 → reliability=0.361
+[WARNING 2026-12-11 12:14:35,231] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db) c_nlp=0.660 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,231] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--26c87906-d750-42c5-946c-d4162c73fc7b) c_nlp=0.664 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,231] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::psexec.exe) c_nlp=0.533 → reliability=0.360
+[WARNING 2026-12-11 12:14:35,233] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> ACT::scan-and-exploit techniques) c_nlp=0.694 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,236] FLAGGED for review: (VULNAME::Java zero-day vulnerability -[associatedWith]-> FILE::Microsoft Word) c_nlp=0.695 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,236] FLAGGED for review: (VULID::CVE-2010-3333 -[associatedWith]-> TOOL::Adobe PDF Reader) c_nlp=0.640 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,236] FLAGGED for review: (VULNAME::EternalBlue -[associatedWith]-> PROT::SMB) c_nlp=0.661 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,236] FLAGGED for review: (VULNAME::SMBv1 exploit -[targetedBy]-> APT::group) c_nlp=0.589 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,236] FLAGGED for review: (VULNAME::EternalBlue exploit -[targetedBy]-> ACT::ransomware campaigns WannaCry) c_nlp=0.667 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,236] FLAGGED for review: (VULID::CVE-2014-6332 -[targetedBy]-> MAL::Emissary Trojan) c_nlp=0.617 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,237] FLAGGED for review: (IDTY::chemical makers -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.584 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,237] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,237] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,237] FLAGGED for review: (LOC::Middle Eastern -[monitoredBy]-> SECTEAM::Kaspersky) c_nlp=0.696 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,237] FLAGGED for review: (IDTY::Microsoft -[hasVulnerability]-> VULID::CVE-2017-11882) c_nlp=0.650 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,237] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> VULNAME::Microsoft Office vulnerability) c_nlp=0.594 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,238] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,238] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,238] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,238] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,240] FLAGGED for review: (VULNAME::zero-day vulnerabilities -[associatedWith]-> VULID::CVE-2010-0738) c_nlp=0.668 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,242] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,244] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::NavShExt.dll) c_nlp=0.682 → reliability=0.365
+[WARNING 2026-12-11 12:14:35,244] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::iexplore.exe) c_nlp=0.628 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,244] FLAGGED for review: (VULID::CVE-20188440 -[associatedWith]-> VULNAME::proof-of-concept exploit) c_nlp=0.680 → reliability=0.365
+[WARNING 2026-12-11 12:14:35,244] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Silences) c_nlp=0.526 → reliability=0.362
+[WARNING 2026-12-11 12:14:35,244] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::download backdoors) c_nlp=0.565 → reliability=0.363
+[WARNING 2026-12-11 12:14:35,244] FLAGGED for review: (VULID::CVE-2017-0144 -[targetedBy]-> ACT::EternalBlue) c_nlp=0.618 → reliability=0.364
+[WARNING 2026-12-11 12:14:35,289] FLAGGED for review: (Malware::malware--5e7ef1dc-7fb6-4913-ac75-e06113b59e0c -[associatedWith]-> APT::cyberespionage group) c_nlp=0.695 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,289] FLAGGED for review: (Malware::malware--2eb9b131-d333-4a48-9eb4-d8dec46c19ee -[associatedWith]-> APT::cyberespionage group) c_nlp=0.692 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,289] FLAGGED for review: (Malware::malware--b136d088-a829-432c-ac26-5529c26d4c7e -[associatedWith]-> Threat-Actor::intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542) c_nlp=0.688 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,289] FLAGGED for review: (Malware::malware--b136d088-a829-432c-ac26-5529c26d4c7e -[associatedWith]-> APT::cyberespionage group) c_nlp=0.676 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,290] FLAGGED for review: (Malware::malware--e6ef745b-077f-42e1-a37d-29eecff9c754 -[associatedWith]-> Threat-Actor::intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542) c_nlp=0.673 → reliability=0.366
+[WARNING 2026-12-11 12:14:35,290] FLAGGED for review: (Malware::malware--e6ef745b-077f-42e1-a37d-29eecff9c754 -[associatedWith]-> APT::cyberespionage group) c_nlp=0.661 → reliability=0.366
+[WARNING 2026-12-11 12:14:35,293] FLAGGED for review: (Attack-Pattern::attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c -[uses]-> PROT::Microsoft Office Dynamic Data Exchange) c_nlp=0.610 → reliability=0.365
+[WARNING 2026-12-11 12:14:35,309] FLAGGED for review: (SECTEAM::Talos -[monitors]-> DOM::e.g.webmail.finance.gov.lb) c_nlp=0.614 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,309] FLAGGED for review: (ACT::hijacks -[uses]-> DOM::e.g.webmail.finance.gov.lb) c_nlp=0.696 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,309] FLAGGED for review: (ACT::obtain SSL encryption certificates -[uses]-> DOM::e.g.webmail.finance.gov.lb) c_nlp=0.649 → reliability=0.368
+[WARNING 2026-12-11 12:14:35,309] FLAGGED for review: (URL::URL -[uses]-> TOOL::SSL certificate) c_nlp=0.573 → reliability=0.366
+[WARNING 2026-12-11 12:14:35,311] FLAGGED for review: (ACT::targeted malware attacks -[uses]-> DOM::changeip.com) c_nlp=0.537 → reliability=0.365
+[WARNING 2026-12-11 12:14:35,317] FLAGGED for review: (VULNAME::EternalBlue -[targetedBy]-> Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c) c_nlp=0.619 → reliability=0.368
+[WARNING 2026-12-11 12:14:35,318] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.368
+[WARNING 2026-12-11 12:14:35,318] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,319] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> Threat-Actor::intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694) c_nlp=0.620 → reliability=0.368
+[WARNING 2026-12-11 12:14:35,320] FLAGGED for review: (VULID::CVE-2017-10271 -[associatedWith]-> TOOL::PowerShell) c_nlp=0.654 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,320] FLAGGED for review: (VULID::CVE-2017-11882 -[targetedBy]-> APT::Zyklon) c_nlp=0.628 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,320] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::checker1.exe) c_nlp=0.557 → reliability=0.367
+[WARNING 2026-12-11 12:14:35,320] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db) c_nlp=0.660 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,320] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--26c87906-d750-42c5-946c-d4162c73fc7b) c_nlp=0.664 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,320] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::psexec.exe) c_nlp=0.533 → reliability=0.366
+[WARNING 2026-12-11 12:14:35,321] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> ACT::scan-and-exploit techniques) c_nlp=0.694 → reliability=0.371
+[WARNING 2026-12-11 12:14:35,323] FLAGGED for review: (VULNAME::Java zero-day vulnerability -[associatedWith]-> FILE::Microsoft Word) c_nlp=0.695 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,323] FLAGGED for review: (VULID::CVE-2010-3333 -[associatedWith]-> TOOL::Adobe PDF Reader) c_nlp=0.640 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,323] FLAGGED for review: (VULNAME::EternalBlue -[associatedWith]-> PROT::SMB) c_nlp=0.661 → reliability=0.371
+[WARNING 2026-12-11 12:14:35,323] FLAGGED for review: (VULNAME::SMBv1 exploit -[targetedBy]-> APT::group) c_nlp=0.589 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,323] FLAGGED for review: (VULNAME::EternalBlue exploit -[targetedBy]-> ACT::ransomware campaigns WannaCry) c_nlp=0.667 → reliability=0.371
+[WARNING 2026-12-11 12:14:35,325] FLAGGED for review: (VULID::CVE-2014-6332 -[targetedBy]-> MAL::Emissary Trojan) c_nlp=0.617 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,325] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,325] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,325] FLAGGED for review: (LOC::Middle Eastern -[monitoredBy]-> SECTEAM::Kaspersky) c_nlp=0.696 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (IDTY::Microsoft -[hasVulnerability]-> VULID::CVE-2017-11882) c_nlp=0.650 → reliability=0.371
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> VULNAME::Microsoft Office vulnerability) c_nlp=0.594 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.371
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,326] FLAGGED for review: (VULNAME::zero-day vulnerabilities -[associatedWith]-> VULID::CVE-2010-0738) c_nlp=0.668 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,327] FLAGGED for review: (VULNAME::Microsoft Office exploits -[associatedWith]-> FILE::Exploit.Win32.CVE-2012-0158) c_nlp=0.666 → reliability=0.373
+[WARNING 2026-12-11 12:14:35,327] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,331] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::NavShExt.dll) c_nlp=0.682 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,331] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::iexplore.exe) c_nlp=0.628 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,332] FLAGGED for review: (VULID::CVE-20188440 -[associatedWith]-> VULNAME::proof-of-concept exploit) c_nlp=0.680 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,332] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Silences) c_nlp=0.526 → reliability=0.369
+[WARNING 2026-12-11 12:14:35,332] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::download backdoors) c_nlp=0.565 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,332] FLAGGED for review: (VULID::CVE-2017-0144 -[targetedBy]-> ACT::EternalBlue) c_nlp=0.618 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,335] FLAGGED for review: (LOC::Mexico -[targetedBy]-> MAL::Ploutus) c_nlp=0.549 → reliability=0.370
+[WARNING 2026-12-11 12:14:35,346] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,347] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,350] FLAGGED for review: (ACT::monitor -[uses]-> EMAIL::emails) c_nlp=0.602 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,355] FLAGGED for review: (ENCR::SHA256 -[usedBy]-> ACT::dropped two executables) c_nlp=0.619 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,358] FLAGGED for review: (SECTEAM::Kazuar -[uses]-> ENCR::MD5) c_nlp=0.540 → reliability=0.371
+[WARNING 2026-12-11 12:14:35,360] FLAGGED for review: (TOOL::Windows 10 Creators Update -[uses]-> SECTEAM::Windows Defender ATP) c_nlp=0.649 → reliability=0.376
+[WARNING 2026-12-11 12:14:35,363] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.376
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::MacOS) c_nlp=0.621 → reliability=0.375
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::Linux) c_nlp=0.697 → reliability=0.378
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::MacOS) c_nlp=0.601 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::Linux) c_nlp=0.684 → reliability=0.378
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::MacOS) c_nlp=0.613 → reliability=0.375
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::Linux) c_nlp=0.691 → reliability=0.378
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::execution vector -[associatedWith]-> OS::MacOS) c_nlp=0.671 → reliability=0.377
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::MacOS) c_nlp=0.622 → reliability=0.375
+[WARNING 2026-12-11 12:14:35,366] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::Linux) c_nlp=0.698 → reliability=0.378
+[WARNING 2026-12-11 12:14:35,367] FLAGGED for review: (ACT::forces -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.628 → reliability=0.376
+[WARNING 2026-12-11 12:14:35,367] FLAGGED for review: (ACT::collect -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.547 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,371] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Silences) c_nlp=0.526 → reliability=0.372
+[WARNING 2026-12-11 12:14:35,371] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::download backdoors) c_nlp=0.565 → reliability=0.374
+[WARNING 2026-12-11 12:14:35,376] FLAGGED for review: (LOC::Mexico -[targetedBy]-> MAL::Ploutus) c_nlp=0.549 → reliability=0.373
+[WARNING 2026-12-11 12:14:35,377] FLAGGED for review: (ENCR::SHA256 -[usedBy]-> ACT::dropped two executables) c_nlp=0.619 → reliability=0.377
+[WARNING 2026-12-11 12:14:35,407] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.381
+[WARNING 2026-12-11 12:14:35,407] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.379
+[WARNING 2026-12-11 12:14:35,407] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.382
+[WARNING 2026-12-11 12:14:35,407] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.380
+[WARNING 2026-12-11 12:14:35,408] FLAGGED for review: (VULID::CVE-2017-10271 -[associatedWith]-> TOOL::PowerShell) c_nlp=0.654 → reliability=0.383
+[WARNING 2026-12-11 12:14:35,408] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.381
+[WARNING 2026-12-11 12:14:35,408] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.380
+[WARNING 2026-12-11 12:14:35,408] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.382
+[WARNING 2026-12-11 12:14:35,408] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.381
+[WARNING 2026-12-11 12:14:35,410] FLAGGED for review: (ACT::malware lures -[uses]-> EMAIL::e-mails) c_nlp=0.594 → reliability=0.380
+[WARNING 2026-12-11 12:14:35,412] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> ACT::scan-and-exploit techniques) c_nlp=0.694 → reliability=0.386
+[WARNING 2026-12-11 12:14:35,414] FLAGGED for review: (Attack-Pattern::attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c -[uses]-> PROT::Microsoft Office Dynamic Data Exchange) c_nlp=0.610 → reliability=0.382
+[WARNING 2026-12-11 12:14:35,417] FLAGGED for review: (ACT::malware lures -[uses]-> EMAIL::e-mails) c_nlp=0.594 → reliability=0.382
+[WARNING 2026-12-11 12:14:35,419] FLAGGED for review: (FILE::documents -[associatedWith]-> Threat-Actor::intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0) c_nlp=0.630 → reliability=0.385
+[WARNING 2026-12-11 12:14:35,421] FLAGGED for review: (FILE::documents -[associatedWith]-> Threat-Actor::intrusion-set--17862c7d-9e60-48a0-b48e-da4dc4c3f6b0) c_nlp=0.692 → reliability=0.388
+[WARNING 2026-12-11 12:14:35,433] FLAGGED for review: (VULNAME::zero-day vulnerability -[targetedBy]-> Threat-Actor::intrusion-set--f9c06633-dcff-48a1-8588-759e7cec5694) c_nlp=0.620 → reliability=0.386
+[WARNING 2026-12-11 12:14:35,450] FLAGGED for review: (ACT::monitor -[uses]-> EMAIL::emails) c_nlp=0.602 → reliability=0.387
+[WARNING 2026-12-11 12:14:35,454] FLAGGED for review: (TOOL::IR engagements -[uses]-> SECTEAM::Falcon Intelligence) c_nlp=0.637 → reliability=0.390
+[WARNING 2026-12-11 12:14:35,479] FLAGGED for review: (TOOL::toolkit -[uses]-> SECTEAM::Trend Micro) c_nlp=0.556 → reliability=0.388
+[WARNING 2026-12-11 12:14:35,495] FLAGGED for review: (VULID::CVE-2017-10271 -[associatedWith]-> TOOL::PowerShell) c_nlp=0.654 → reliability=0.398
+[WARNING 2026-12-11 12:14:35,498] FLAGGED for review: (VULID::CVE-2017-11882 -[targetedBy]-> APT::Zyklon) c_nlp=0.628 → reliability=0.397
+[WARNING 2026-12-11 12:14:35,504] FLAGGED for review: (IDTY::BACKSWING -[uses]-> DOM::1dnscontrol.com) c_nlp=0.656 → reliability=0.400
+[WARNING 2026-12-11 12:14:35,505] FLAGGED for review: (IDTY::BACKSWING -[uses]-> DOM::1dnscontrol.com) c_nlp=0.599 → reliability=0.396
+[WARNING 2026-12-11 12:14:35,506] FLAGGED for review: (FILE::Previous versions -[monitoredBy]-> SECTEAM::Kaspersky) c_nlp=0.563 → reliability=0.393
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::checker1.exe) c_nlp=0.557 → reliability=0.394
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db) c_nlp=0.660 → reliability=0.402
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--26c87906-d750-42c5-946c-d4162c73fc7b) c_nlp=0.664 → reliability=0.402
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::psexec.exe) c_nlp=0.533 → reliability=0.392
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULID::CVE-2019-0604 -[targetedBy]-> Malware::malware--5a3a31fe-5a8f-48e1-bff0-a753e5b1be70) c_nlp=0.678 → reliability=0.404
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::checker1.exe) c_nlp=0.557 → reliability=0.395
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db) c_nlp=0.660 → reliability=0.403
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--26c87906-d750-42c5-946c-d4162c73fc7b) c_nlp=0.664 → reliability=0.403
+[WARNING 2026-12-11 12:14:35,508] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::psexec.exe) c_nlp=0.533 → reliability=0.393
+[WARNING 2026-12-11 12:14:35,510] FLAGGED for review: (VULNAME::Java zero-day vulnerability -[associatedWith]-> FILE::Microsoft Word) c_nlp=0.695 → reliability=0.407
+[WARNING 2026-12-11 12:14:35,510] FLAGGED for review: (VULID::CVE-2010-3333 -[associatedWith]-> TOOL::Adobe PDF Reader) c_nlp=0.640 → reliability=0.402
+[WARNING 2026-12-11 12:14:35,514] FLAGGED for review: (VULID::CVE-2019-0604 -[targetedBy]-> Malware::malware--5a3a31fe-5a8f-48e1-bff0-a753e5b1be70) c_nlp=0.678 → reliability=0.407
+[WARNING 2026-12-11 12:14:35,514] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::checker1.exe) c_nlp=0.557 → reliability=0.397
+[WARNING 2026-12-11 12:14:35,514] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--ff6caf67-ea1f-4895-b80e-4bb0fc31c6db) c_nlp=0.660 → reliability=0.406
+[WARNING 2026-12-11 12:14:35,514] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> Tool::tool--26c87906-d750-42c5-946c-d4162c73fc7b) c_nlp=0.664 → reliability=0.406
+[WARNING 2026-12-11 12:14:35,514] FLAGGED for review: (VULNAME::MS07-010 -[associatedWith]-> FILE::psexec.exe) c_nlp=0.533 → reliability=0.395
+[WARNING 2026-12-11 12:14:35,515] FLAGGED for review: (VULNAME::Java zero-day vulnerability -[associatedWith]-> FILE::Microsoft Word) c_nlp=0.695 → reliability=0.410
+[WARNING 2026-12-11 12:14:35,515] FLAGGED for review: (VULID::CVE-2010-3333 -[associatedWith]-> TOOL::Adobe PDF Reader) c_nlp=0.640 → reliability=0.405
+[WARNING 2026-12-11 12:14:35,516] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.407
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::MacOS) c_nlp=0.621 → reliability=0.405
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::configuration -[associatedWith]-> OS::Linux) c_nlp=0.697 → reliability=0.412
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::MacOS) c_nlp=0.601 → reliability=0.403
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::post-processing -[associatedWith]-> OS::Linux) c_nlp=0.684 → reliability=0.411
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::MacOS) c_nlp=0.613 → reliability=0.404
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::payload setup -[associatedWith]-> OS::Linux) c_nlp=0.691 → reliability=0.411
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::execution vector -[associatedWith]-> OS::MacOS) c_nlp=0.671 → reliability=0.409
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::MacOS) c_nlp=0.622 → reliability=0.405
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::survey/exfiltration -[associatedWith]-> OS::Linux) c_nlp=0.698 → reliability=0.412
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::forces -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.628 → reliability=0.406
+[WARNING 2026-12-11 12:14:35,517] FLAGGED for review: (ACT::collect -[uses]-> DOM::jquerycodedownload.live/check.aspx) c_nlp=0.547 → reliability=0.399
+[WARNING 2026-12-11 12:14:35,518] FLAGGED for review: (DOM::greensky27.vicp.net -[associatedWith]-> LOC::PRC) c_nlp=0.570 → reliability=0.401
+[WARNING 2026-12-11 12:14:35,518] FLAGGED for review: (ACT::attacks -[associatedWith]-> OS::Windows) c_nlp=0.685 → reliability=0.412
+[WARNING 2026-12-11 12:14:35,518] FLAGGED for review: (ACT::exploitation -[associatedWith]-> OS::Windows) c_nlp=0.633 → reliability=0.407
+[WARNING 2026-12-11 12:14:35,518] FLAGGED for review: (Attack-Pattern::attack-pattern--41e4d77a-6275-4976-9e35-785985598519 -[associatedWith]-> OS::Windows) c_nlp=0.678 → reliability=0.411
+[WARNING 2026-12-11 12:14:35,518] FLAGGED for review: (ACT::spearphishing attacks -[associatedWith]-> OS::Windows) c_nlp=0.685 → reliability=0.412
+[WARNING 2026-12-11 12:14:35,518] FLAGGED for review: (ACT::exploitation -[associatedWith]-> OS::Windows) c_nlp=0.584 → reliability=0.403
+[WARNING 2026-12-11 12:14:35,640] FLAGGED for review: (VULNAME::EternalBlue -[targetedBy]-> Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c) c_nlp=0.619 → reliability=0.418
+[WARNING 2026-12-11 12:14:35,646] FLAGGED for review: (APT::sellers -[targets]-> DOM::Amazon.com) c_nlp=0.504 → reliability=0.407
+[WARNING 2026-12-11 12:14:35,648] FLAGGED for review: (LOC::Mexico -[targetedBy]-> MAL::Ploutus) c_nlp=0.549 → reliability=0.414
+[WARNING 2026-12-11 12:14:35,676] FLAGGED for review: (SECTEAM::Unit 42 -[monitors]-> DOM::domforworld.com) c_nlp=0.689 → reliability=0.441
+[WARNING 2026-12-11 12:14:35,688] FLAGGED for review: (IDTY::BACKSWING -[uses]-> DOM::1dnscontrol.com) c_nlp=0.656 → reliability=0.441
+[WARNING 2026-12-11 12:14:35,688] FLAGGED for review: (IDTY::BACKSWING -[uses]-> DOM::1dnscontrol.com) c_nlp=0.599 → reliability=0.433
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.436
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.432
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.438
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.434
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULNAME::Microsoft Office exploits -[associatedWith]-> FILE::Exploit.Win32.CVE-2012-0158) c_nlp=0.666 → reliability=0.443
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.441
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::NavShExt.dll) c_nlp=0.682 → reliability=0.446
+[WARNING 2026-12-11 12:14:35,689] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::iexplore.exe) c_nlp=0.628 → reliability=0.438
+[WARNING 2026-12-11 12:14:35,691] FLAGGED for review: (IDTY::chemical makers -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.584 → reliability=0.433
+[WARNING 2026-12-11 12:14:35,691] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,691] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.434
+[WARNING 2026-12-11 12:14:35,691] FLAGGED for review: (IDTY::human rights groups.10,11 -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.612 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,694] FLAGGED for review: (VULID::CVE-2017-10271 -[associatedWith]-> TOOL::PowerShell) c_nlp=0.654 → reliability=0.446
+[WARNING 2026-12-11 12:14:35,694] FLAGGED for review: (OS::Windows Server 2008 -[targetedBy]-> ACT::local privilege escalation) c_nlp=0.690 → reliability=0.451
+[WARNING 2026-12-11 12:14:35,694] FLAGGED for review: (OS::Windows Server 2016 -[targetedBy]-> ACT::local privilege escalation) c_nlp=0.649 → reliability=0.445
+[WARNING 2026-12-11 12:14:35,694] FLAGGED for review: (OS::Windows Server 2019 -[targetedBy]-> ACT::local privilege escalation) c_nlp=0.615 → reliability=0.440
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.618 → reliability=0.441
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.590 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::PlugX Remote Access Trojan) c_nlp=0.635 → reliability=0.444
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2017-0199 -[targetedBy]-> MAL::RAT) c_nlp=0.608 → reliability=0.440
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULNAME::Microsoft Office exploits -[associatedWith]-> FILE::Exploit.Win32.CVE-2012-0158) c_nlp=0.666 → reliability=0.449
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.446
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::NavShExt.dll) c_nlp=0.682 → reliability=0.452
+[WARNING 2026-12-11 12:14:35,695] FLAGGED for review: (VULID::CVE-2017-11882 -[associatedWith]-> FILE::iexplore.exe) c_nlp=0.628 → reliability=0.443
+[WARNING 2026-12-11 12:14:35,696] FLAGGED for review: (IDTY::government agencies -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.611 → reliability=0.442
+[WARNING 2026-12-11 12:14:35,696] FLAGGED for review: (IDTY::defense contractors -[hasVulnerability]-> VULNAME::zero-day vulnerability) c_nlp=0.591 → reliability=0.439
+[WARNING 2026-12-11 12:14:35,697] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.449
+[WARNING 2026-12-11 12:14:35,697] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Silences) c_nlp=0.526 → reliability=0.431
+[WARNING 2026-12-11 12:14:35,697] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::download backdoors) c_nlp=0.565 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,698] FLAGGED for review: (VULID::CVE-2012-0158 -[targetedBy]-> ACT::take control) c_nlp=0.648 → reliability=0.450
+[WARNING 2026-12-11 12:14:35,698] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Silences) c_nlp=0.526 → reliability=0.432
+[WARNING 2026-12-11 12:14:35,698] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::download backdoors) c_nlp=0.565 → reliability=0.438
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::24.125.10.140 -[associatedWith]-> FILE::139e965e000ca6D2C80T.sample-domain.evil) c_nlp=0.504 → reliability=0.432
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::24.125.10.140 -[associatedWith]-> FILE::00339e965e1ca6EF4C07T.sample-domain.evil) c_nlp=0.504 → reliability=0.432
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::24.125.10.140 -[associatedWith]-> FILE::391 e960095eca63570BC62T.sample-domain.evil) c_nlp=0.504 → reliability=0.432
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::110.101.116.0 -[associatedWith]-> FILE::00339e965e1ca6EF4C07T.sample-domain.evil) c_nlp=0.536 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::110.101.116.0 -[associatedWith]-> FILE::391 e960095eca63570BC62T.sample-domain.evil) c_nlp=0.536 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::32.117.115.3 -[associatedWith]-> FILE::391 e960095eca63570BC62T.sample-domain.evil) c_nlp=0.536 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,704] FLAGGED for review: (IP::101.114.32.6 -[associatedWith]-> FILE::391 e960095eca63570BC62T.sample-domain.evil) c_nlp=0.536 → reliability=0.437
+[WARNING 2026-12-11 12:14:35,705] FLAGGED for review: (MAL::AdrGen -[uses]-> IP::39.2.3.1) c_nlp=0.669 → reliability=0.459
+[WARNING 2026-12-11 12:14:35,705] FLAGGED for review: (MAL::AdrGen -[uses]-> IP::39.2.3.2) c_nlp=0.669 → reliability=0.459
+[WARNING 2026-12-11 12:14:35,705] FLAGGED for review: (FILE::.NET -[uses]-> PROT::DNS) c_nlp=0.695 → reliability=0.464
+[WARNING 2026-12-11 12:14:35,710] FLAGGED for review: (ENCR::RC4 -[usedBy]-> TOOL::CryptoAPI) c_nlp=0.595 → reliability=0.450
+[WARNING 2026-12-11 12:14:35,710] FLAGGED for review: (FILE::events.exe -[usedBy]-> OS::Windows) c_nlp=0.695 → reliability=0.467
+[WARNING 2026-12-11 12:14:35,715] FLAGGED for review: (IP::192.119.15.35 -[associatedWith]-> URL::http://mynetwork.ddns.net:880/st-36-p4578.ps1) c_nlp=0.532 → reliability=0.441
+[WARNING 2026-12-11 12:14:35,722] FLAGGED for review: (DOM::xigncodeservice.com -[contains]-> URL::https://namu.wiki/w/XIGNCODE) c_nlp=0.528 → reliability=0.448
+[WARNING 2026-12-11 12:14:35,730] FLAGGED for review: (IDTY::Checkpoint -[uses]-> ENCR::SHA-1) c_nlp=0.640 → reliability=0.475
+[WARNING 2026-12-11 12:14:35,733] FLAGGED for review: (ENCR::Base64 -[usedBy]-> URL::http://linda-callaghan.icu/Minkowski/brown) c_nlp=0.510 → reliability=0.456
+[WARNING 2026-12-11 12:14:35,747] FLAGGED for review: (IDTY::online travel agencies -[uses]-> DOM::Booking.com) c_nlp=0.602 → reliability=0.484
+[WARNING 2026-12-11 12:14:35,748] FLAGGED for review: (DOM::google.com -[uses]-> PROT::DNS) c_nlp=0.637 → reliability=0.493
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::www.china-one.org -[associatedWith]-> EMAIL::lfengg@163.com) c_nlp=0.671 → reliability=0.502
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::www.china-one.org -[associatedWith]-> LOC::Shanghai) c_nlp=0.650 → reliability=0.497
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::www.china-one.org -[associatedWith]-> LOC::Australia) c_nlp=0.598 → reliability=0.485
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::www.china-one.org -[associatedWith]-> LOC::Canada) c_nlp=0.544 → reliability=0.473
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::www.china-one.org -[associatedWith]-> LOC::U.S .) c_nlp=0.644 → reliability=0.496
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::aunewsonline.com -[associatedWith]-> LOC::Australia) c_nlp=0.561 → reliability=0.477
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::aunewsonline.com -[associatedWith]-> LOC::U.S .) c_nlp=0.552 → reliability=0.475
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::canadatvsite.com -[associatedWith]-> LOC::Canada) c_nlp=0.576 → reliability=0.481
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::canadatvsite.com -[associatedWith]-> LOC::U.S .) c_nlp=0.607 → reliability=0.488
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (DOM::todayusa.org -[associatedWith]-> LOC::U.S .) c_nlp=0.672 → reliability=0.502
+[WARNING 2026-12-11 12:14:35,750] FLAGGED for review: (SECTEAM::FireEye -[monitors]-> PROT::HTTP) c_nlp=0.641 → reliability=0.496
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::DKSec -[uses]-> DOM::www.dksec.com) c_nlp=0.515 → reliability=0.473
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::DKSec -[uses]-> DOM::www.okiok.com/services/tailored-solutions) c_nlp=0.571 → reliability=0.486
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::DKSec -[uses]-> DOM::www.mainnerve.com) c_nlp=0.603 → reliability=0.493
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::DKSec -[uses]-> DOM::www.datatics.com/cyber-security) c_nlp=0.557 → reliability=0.483
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::DKSec -[uses]-> DOM::www.perspectiverisk.com) c_nlp=0.603 → reliability=0.493
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::OKIOK -[uses]-> DOM::www.mainnerve.com) c_nlp=0.510 → reliability=0.471
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::OKIOK -[uses]-> DOM::www.perspectiverisk.com) c_nlp=0.510 → reliability=0.471
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::MainNerve -[uses]-> DOM::www.mainnerve.com) c_nlp=0.548 → reliability=0.480
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::MainNerve -[uses]-> DOM::www.datatics.com/cyber-security) c_nlp=0.590 → reliability=0.490
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::MainNerve -[uses]-> DOM::www.perspectiverisk.com) c_nlp=0.634 → reliability=0.501
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::MainNerve -[uses]-> DOM::https://www.synack.com/company) c_nlp=0.501 → reliability=0.469
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::Datics -[uses]-> DOM::www.perspectiverisk.com) c_nlp=0.510 → reliability=0.471
+[WARNING 2026-12-11 12:14:35,758] FLAGGED for review: (IDTY::Perspective Risk -[uses]-> DOM::www.perspectiverisk.com) c_nlp=0.521 → reliability=0.474
+[WARNING 2026-12-11 12:14:35,763] FLAGGED for review: (DOM::kentona[.su -[uses]-> PROT::SSL) c_nlp=0.569 → reliability=0.487
+[WARNING 2026-12-11 12:14:35,764] FLAGGED for review: (DOM::kentona[.su -[uses]-> HASH::0c88e285b6fc183c96b6f03ca5700cc9ca7c83dfccc6ad14a946d1868d1cc27325) c_nlp=0.664 → reliability=0.511
+[WARNING 2026-12-11 12:14:35,764] FLAGGED for review: (DOM::kentona[.su -[uses]-> HASH::1ee1ba514212f11a69d002005dfc623b1871cc808f18ddfa2191102bbb9f623b) c_nlp=0.664 → reliability=0.511
+[WARNING 2026-12-11 12:14:35,764] FLAGGED for review: (DOM::kentona[.su -[uses]-> HASH::fd701894e7ec8d8319bc9b32bba5892b11bdf608c3d04c2f18eff83419eb6df0) c_nlp=0.664 → reliability=0.511
+[WARNING 2026-12-11 12:14:35,764] FLAGGED for review: (DOM::kentona[.su -[uses]-> HASH::c69ce39ac3e178a89076136af7418c6cb664844b0ce5cb643912ed56c373a08a) c_nlp=0.664 → reliability=0.511
+[WARNING 2026-12-11 12:14:35,764] FLAGGED for review: (DOM::kentona[.su -[uses]-> HASH::5310c2397ba4c783f7ee9724711a6da9b5c603b5c9781fff3407b46725e338b3) c_nlp=0.664 → reliability=0.511
+[WARNING 2026-12-11 12:14:35,767] FLAGGED for review: (FILE::explorer.exe -[uses]-> PROT::TCP) c_nlp=0.664 → reliability=0.513
+[WARNING 2026-12-11 12:14:35,767] FLAGGED for review: (DOM::bbs.softfix.co.kr -[usedBy]-> MAL::Invader) c_nlp=0.536 → reliability=0.482
+[WARNING 2026-12-11 12:14:35,767] FLAGGED for review: (DOM::bbs.gokickes.com -[usedBy]-> MAL::Invader) c_nlp=0.566 → reliability=0.490
+[WARNING 2026-12-11 12:14:35,782] FLAGGED for review: (ACT::testing activities -[uses]-> HASH::7cbad6b3f505a199d6766a86b41ed23786bbb99dab9cae6c18936afdc2512f00) c_nlp=0.638 → reliability=0.519
+[WARNING 2026-12-11 12:14:35,786] FLAGGED for review: (SECTEAM::Kazuar -[uses]-> ENCR::MD5) c_nlp=0.545 → reliability=0.496
+[WARNING 2026-12-11 12:14:35,788] FLAGGED for review: (TOOL::email -[uses]-> PROT::DNS) c_nlp=0.681 → reliability=0.535
+[WARNING 2026-12-11 12:14:35,788] FLAGGED for review: (SECTEAM::Talos -[monitors]-> DOM::webmail.finance.gov.lb) c_nlp=0.595 → reliability=0.512
+[WARNING 2026-12-11 12:14:35,789] FLAGGED for review: (ACT::DNSpionage -[uses]-> PROT::DNS) c_nlp=0.676 → reliability=0.534
+[WARNING 2026-12-11 12:14:35,789] FLAGGED for review: (IP::82.137.255.56 -[usedBy]-> APT::APT-C-27) c_nlp=0.688 → reliability=0.538
+[WARNING 2026-12-11 12:14:35,789] FLAGGED for review: (IP::82.137.255.56 -[usedBy]-> APT::Goldmouse) c_nlp=0.679 → reliability=0.535
+[WARNING 2026-12-11 12:14:35,791] FLAGGED for review: (IP::128.127.105.13 -[usedBy]-> APT::DoNot Team) c_nlp=0.541 → reliability=0.499
+[WARNING 2026-12-11 12:14:35,792] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> ACT::zero-day) c_nlp=0.618 → reliability=0.521
+[WARNING 2026-12-11 12:14:35,792] FLAGGED for review: (OS::Windows -[targetedBy]-> ACT::zero-day) c_nlp=0.589 → reliability=0.513
+[WARNING 2026-12-11 12:14:35,796] FLAGGED for review: (FILE::'Improvise' -[usedBy]-> OS::MacOS) c_nlp=0.623 → reliability=0.525
+[WARNING 2026-12-11 12:14:35,798] FLAGGED for review: (ACT::survey/Exfiltration -[associatedWith]-> OS::MacOS) c_nlp=0.622 → reliability=0.525
+[WARNING 2026-12-11 12:14:35,798] FLAGGED for review: (OS::Windows -[targetedBy]-> ACT::Linux) c_nlp=0.655 → reliability=0.534
+[WARNING 2026-12-11 12:14:35,803] FLAGGED for review: (VULID::CVE-20188440 -[associatedWith]-> VULNAME::proof-of-concept exploit) c_nlp=0.679 → reliability=0.545
+[WARNING 2026-12-11 12:14:35,803] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Cloud) c_nlp=0.671 → reliability=0.542
+[WARNING 2026-12-11 12:14:35,803] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> APT::Cloud) c_nlp=0.617 → reliability=0.527
+[WARNING 2026-12-11 12:14:35,805] FLAGGED for review: (ENCR::MD5 -[uses]-> PROT::IP) c_nlp=0.594 → reliability=0.521
+[WARNING 2026-12-11 12:14:35,808] FLAGGED for review: (PROT::IP -[associatedWith]-> FILE::shellcode) c_nlp=0.546 → reliability=0.509
+[WARNING 2026-12-11 12:14:35,809] FLAGGED for review: (ACT::testing activities -[uses]-> HASH::7cbad6b3f505a199d6766a86b41ed23786bbb99dab9cae6c18936afdc2512f00) c_nlp=0.638 → reliability=0.536
+[WARNING 2026-12-11 12:14:35,809] FLAGGED for review: (FILE::'Improvise' -[usedBy]-> OS::MacOS) c_nlp=0.623 → reliability=0.533
+[WARNING 2026-12-11 12:14:35,810] FLAGGED for review: (ACT::survey/Exfiltration -[associatedWith]-> OS::MacOS) c_nlp=0.622 → reliability=0.533
+[WARNING 2026-12-11 12:14:35,810] FLAGGED for review: (OS::Windows -[targetedBy]-> ACT::Linux) c_nlp=0.655 → reliability=0.543
+[WARNING 2026-12-11 12:14:35,810] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> Threat-Actor::intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d) c_nlp=0.613 → reliability=0.531
+[WARNING 2026-12-11 12:14:35,810] FLAGGED for review: (VULNAME::exploit -[targetedBy]-> Threat-Actor::intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d) c_nlp=0.563 → reliability=0.516
+[WARNING 2026-12-11 12:14:35,815] FLAGGED for review: (VULID::CVE-20188440 -[associatedWith]-> VULNAME::vulnerability) c_nlp=0.543 → reliability=0.515
+[WARNING 2026-12-11 12:14:35,818] FLAGGED for review: (TOOL::OS X app -[usedBy]-> OS::Windows) c_nlp=0.699 → reliability=0.563
+[WARNING 2026-12-11 12:14:35,819] FLAGGED for review: (IP::IP -[associatedWith]-> MAL::malware will) c_nlp=0.549 → reliability=0.518
+[WARNING 2026-12-11 12:14:35,822] FLAGGED for review: (SECTEAM::Trend Micro Mobile Security -[monitors]-> URL::URLs) c_nlp=0.524 → reliability=0.511
+[WARNING 2026-12-11 12:14:35,824] FLAGGED for review: (DOM::dw.downloadtesting.com -[uses]-> HASH::15abd32342e87455b73f1e2ecf9ab10331600eb4eae54e1dfc25ba2f9d8c2e8a) c_nlp=0.663 → reliability=0.556
+[WARNING 2026-12-11 12:14:35,825] FLAGGED for review: (IP::185.141.25.68 -[uses]-> PROT::TCP) c_nlp=0.649 → reliability=0.554
+[WARNING 2026-12-11 12:14:35,830] FLAGGED for review: (PROT::HTTP POST -[usedBy]-> DOM::amellet.bit danrnysvp.com ejtmjealr.com firop.com gefinsioje.com gesofgamd.com ponedobla.bit unoset.com) c_nlp=0.577 → reliability=0.540
+[WARNING 2026-12-11 12:14:35,830] FLAGGED for review: (DOM::ejtmjealr.com -[usedBy]-> MAL::Nymaim) c_nlp=0.586 → reliability=0.543
+[WARNING 2026-12-11 12:14:35,830] FLAGGED for review: (PROT::WHOIS -[usedBy]-> DOM::com-ho.me) c_nlp=0.606 → reliability=0.552
+[WARNING 2026-12-11 12:14:35,830] FLAGGED for review: (SECTEAM::X-Force IRIS -[monitors]-> URL::briefl.ink/{a-z0-9}[5]) c_nlp=0.667 → reliability=0.574
+[WARNING 2026-12-11 12:14:35,831] FLAGGED for review: (Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b -[uses]-> IP::5.254.100.200) c_nlp=0.606 → reliability=0.556
+[WARNING 2026-12-11 12:14:35,837] FLAGGED for review: (Attack-Pattern::attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4 -[uses]-> PROT::Network Time Protocol) c_nlp=0.660 → reliability=0.582
+[WARNING 2026-12-11 12:14:35,837] FLAGGED for review: (Attack-Pattern::attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4 -[uses]-> PROT::NTP) c_nlp=0.694 → reliability=0.594
+[WARNING 2026-12-11 12:14:35,837] FLAGGED for review: (TOOL::Domain Name System -[uses]-> PROT::Network Time Protocol) c_nlp=0.647 → reliability=0.578
+[WARNING 2026-12-11 12:14:35,837] FLAGGED for review: (TOOL::Domain Name System -[uses]-> PROT::NTP) c_nlp=0.672 → reliability=0.586
+[WARNING 2026-12-11 12:14:35,839] FLAGGED for review: (DOM::mailsinfo.net -[associatedWith]-> LOC::Middle East) c_nlp=0.559 → reliability=0.548
+[WARNING 2026-12-11 12:14:35,841] FLAGGED for review: (IDTY::iDefense -[uses]-> IP::109.248.148.42) c_nlp=0.676 → reliability=0.594
+[WARNING 2026-12-11 12:14:35,843] FLAGGED for review: (ACT::Exfiltration -[uses]-> DOM::myinvestgroup[.]com) c_nlp=0.528 → reliability=0.542
+[WARNING 2026-12-11 12:14:35,843] FLAGGED for review: (IDTY::NATO -[hasVulnerability]-> VULNAME::zero-day) c_nlp=0.599 → reliability=0.568
+[WARNING 2026-12-11 12:14:35,843] FLAGGED for review: (IDTY::Pakistani Military -[hasVulnerability]-> VULNAME::zero-day) c_nlp=0.672 → reliability=0.595
+[WARNING 2026-12-11 12:14:35,843] FLAGGED for review: (DOM::nato-news.com -[uses]-> TOOL::Flash) c_nlp=0.634 → reliability=0.580
+[WARNING 2026-12-11 12:14:35,843] FLAGGED for review: (DOM::bbc-news.org -[uses]-> TOOL::Flash) c_nlp=0.698 → reliability=0.604
+[WARNING 2026-12-11 12:14:35,843] FLAGGED for review: (IDTY::Kyrgyzstan Ministry of Foreign Affairs -[monitoredBy]-> SECTEAM::FireEye) c_nlp=0.670 → reliability=0.594
+[WARNING 2026-12-11 12:14:35,845] FLAGGED for review: (SECTEAM::CTU -[monitors]-> DOM::hillaryclinton.com) c_nlp=0.697 → reliability=0.606
+[WARNING 2026-12-11 12:14:35,848] FLAGGED for review: (FILE::msdeltemp.dll -[associatedWith]-> Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c) c_nlp=0.616 → reliability=0.578
+[WARNING 2026-12-11 12:14:35,849] FLAGGED for review: (Malware::malware--fb575479-14ef-41e9-bfab-0b7cf10bec73 -[targets]-> IDTY::Microsoft) c_nlp=0.556 → reliability=0.558
+[WARNING 2026-12-11 12:14:35,849] FLAGGED for review: (Malware::malware--fb575479-14ef-41e9-bfab-0b7cf10bec73 -[hasAttackTime]-> TIME::2015.02.10 10:01:59) c_nlp=0.589 → reliability=0.570
+[WARNING 2026-12-11 12:14:35,849] FLAGGED for review: (HASH::c3ae4a37094ecfe95c2badecf40bf5bb -[associatedWith]-> ENCR::3DES) c_nlp=0.648 → reliability=0.592
+[WARNING 2026-12-11 12:14:35,849] FLAGGED for review: (HASH::c3ae4a37094ecfe95c2badecf40bf5bb -[associatedWith]-> ENCR::XOR) c_nlp=0.627 → reliability=0.585
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::0369620eb139c3875a62e36bb7abdae8 -[associatedWith]-> ENCR::3DES) c_nlp=0.623 → reliability=0.584
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::0369620eb139c3875a62e36bb7abdae8 -[associatedWith]-> ENCR::XOR) c_nlp=0.570 → reliability=0.564
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::8b238931a7f64fddcad3057a96855f6c -[usedBy]-> TOOL::GMT) c_nlp=0.604 → reliability=0.578
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::8b238931a7f64fddcad3057a96855f6c -[usedBy]-> TOOL::GMT) c_nlp=0.683 → reliability=0.608
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::8b238931a7f64fddcad3057a96855f6c -[usedBy]-> TOOL::DLL) c_nlp=0.539 → reliability=0.553
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::ce151285e8f0e7b2b90162ba171a4b90 -[usedBy]-> TOOL::GMT) c_nlp=0.676 → reliability=0.605
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::ce151285e8f0e7b2b90162ba171a4b90 -[usedBy]-> TOOL::DLL) c_nlp=0.629 → reliability=0.587
+[WARNING 2026-12-11 12:14:35,851] FLAGGED for review: (HASH::0369620eb139c3875a62e36bb7abdae8 -[usedBy]-> TOOL::DLL) c_nlp=0.606 → reliability=0.578
+[WARNING 2026-12-11 12:14:35,863] FLAGGED for review: (TOOL::HTA -[uses]-> ENCR::bas64) c_nlp=0.616 → reliability=0.597
+[WARNING 2026-12-11 12:14:35,867] FLAGGED for review: (PROT::HTTP -[associatedWith]-> FILE::asp.net) c_nlp=0.507 → reliability=0.558
+[WARNING 2026-12-11 12:14:35,868] FLAGGED for review: (FILE::svchost.exe -[uses]-> ENCR::SHA1) c_nlp=0.659 → reliability=0.623
+[WARNING 2026-12-11 12:14:35,868] FLAGGED for review: (HASH::5e70a5c47c6b59dae7faf0f2d62b28b3 -[associatedWith]-> ENCR::SHA1) c_nlp=0.687 → reliability=0.634
+[WARNING 2026-12-11 12:14:35,868] FLAGGED for review: (HASH::5e70a5c47c6b59dae7faf0f2d62b28b3 -[associatedWith]-> ENCR::SHA256) c_nlp=0.654 → reliability=0.620
+[WARNING 2026-12-11 12:14:35,869] FLAGGED for review: (HASH::cdeea936331fcdd8158c876e9d23539f8976c305 -[associatedWith]-> ENCR::SHA256) c_nlp=0.606 → reliability=0.601
+[WARNING 2026-12-11 12:14:35,869] FLAGGED for review: (TOOL::C&C -[uses]-> IP::176.31.112.10) c_nlp=0.658 → reliability=0.625
+[WARNING 2026-12-11 12:14:35,869] FLAGGED for review: (IP::176.31.112.10 -[uses]-> PROT::SSL) c_nlp=0.559 → reliability=0.583
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (PROT::SSL -[uses]-> HASH::fef1725ad72e4ef0432f8cb0cb73bf7ead339a7c) c_nlp=0.507 → reliability=0.562
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (HASH::fef1725ad72e4ef0432f8cb0cb73bf7ead339a7c -[associatedWith]-> ENCR::RSA) c_nlp=0.698 → reliability=0.642
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (IP::213.251.187.145 -[associatedWith]-> DOM::qov.al) c_nlp=0.501 → reliability=0.560
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (Attack-Pattern::attack-pattern--a62a8db3-f23a-4d8f-afd6-9dbc77e7813b -[uses]-> DOM::qov.al) c_nlp=0.629 → reliability=0.613
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (IDTY::CrookServers -[uses]-> DOM::454-reverse.crookservers.net) c_nlp=0.690 → reliability=0.639
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (IDTY::Bundestag -[uses]-> IP::176.31.112.10) c_nlp=0.559 → reliability=0.585
+[WARNING 2026-12-11 12:14:35,870] FLAGGED for review: (ENCR::RC4 -[usedBy]-> ACT::Exfiltration) c_nlp=0.607 → reliability=0.605
+[WARNING 2026-12-11 12:14:35,871] FLAGGED for review: (DOM::8569985.securefastserver.com -[associatedWith]-> EMAIL::root@8569985.securefastserver.com) c_nlp=0.684 → reliability=0.639
+[WARNING 2026-12-11 12:14:35,871] FLAGGED for review: (IP::92.222.136.105 -[usedBy]-> Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c) c_nlp=0.603 → reliability=0.606
+[WARNING 2026-12-11 12:14:35,878] FLAGGED for review: (DOM::87.236.215.0 -[targetedBy]-> Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c) c_nlp=0.660 → reliability=0.642
+[WARNING 2026-12-11 12:14:35,878] FLAGGED for review: (Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c -[targets]-> DOM::Cdnverify.net) c_nlp=0.671 → reliability=0.649
+[WARNING 2026-12-11 12:14:35,879] FLAGGED for review: (Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c -[targets]-> DOM::mvband.net) c_nlp=0.639 → reliability=0.635
+[WARNING 2026-12-11 12:14:35,879] FLAGGED for review: (Threat-Actor::intrusion-set--bef4c620-0787-42a8-a96d-b7eb6e85917c -[targets]-> DOM::mvtband.net) c_nlp=0.697 → reliability=0.661
+[WARNING 2026-12-11 12:14:35,879] FLAGGED for review: (VULNAME::EternalBlue -[associatedWith]-> PROT::SMB) c_nlp=0.500 → reliability=0.573
+[WARNING 2026-12-11 12:14:35,880] FLAGGED for review: (FILE::sysscr.ops -[uses]-> PROT::SMTPS) c_nlp=0.581 → reliability=0.611
+[WARNING 2026-12-11 12:14:35,880] FLAGGED for review: (FILE::s.txt -[uses]-> PROT::SMTPS) c_nlp=0.560 → reliability=0.603
+[WARNING 2026-12-11 12:14:35,881] FLAGGED for review: (FILE::l.txt -[uses]-> PROT::SMTPS) c_nlp=0.584 → reliability=0.614
+[WARNING 2026-12-11 12:14:35,881] FLAGGED for review: (FILE::s.txt -[uses]-> PROT::SMTPS) c_nlp=0.599 → reliability=0.621
+[WARNING 2026-12-11 12:14:35,881] FLAGGED for review: (FILE::l.txt -[uses]-> PROT::SMTPS) c_nlp=0.596 → reliability=0.620
+[WARNING 2026-12-11 12:14:35,881] FLAGGED for review: (FILE::s.txt -[uses]-> PROT::SMTPS) c_nlp=0.581 → reliability=0.614
+[WARNING 2026-12-11 12:14:35,882] FLAGGED for review: (TOOL::C2 -[uses]-> SECTEAM::Palo Alto Networks) c_nlp=0.690 → reliability=0.664
+[WARNING 2026-12-11 12:14:35,885] FLAGGED for review: (TOOL::RAR SFX -[uses]-> SECTEAM::Norman Safeground AS) c_nlp=0.695 → reliability=0.682
+[WARNING 2026-12-11 12:14:35,885] FLAGGED for review: (VULNAME::PCRat Gh0st -[targetedBy]-> MAL::Trojan) c_nlp=0.692 → reliability=0.682
+[WARNING 2026-12-11 12:14:35,886] FLAGGED for review: (VULID::CVE-2014-6332 -[associatedWith]-> OS::Microsoft Windows) c_nlp=0.666 → reliability=0.671
+[WARNING 2026-12-11 12:14:35,886] FLAGGED for review: (IP::133.242.134.121 -[associatedWith]-> DOM::fli.fedora-dns-update.com) c_nlp=0.577 → reliability=0.629
+[WARNING 2026-12-11 12:14:35,887] FLAGGED for review: (VULNAME::vulnerability -[targetedBy]-> Malware::malware--9e9b9415-a7df-406b-b14d-92bfe6809fbe) c_nlp=0.672 → reliability=0.675
+[WARNING 2026-12-11 12:14:35,887] FLAGGED for review: (TOOL::Whoisguard -[uses]-> IP::133.242.134.121) c_nlp=0.690 → reliability=0.685
+[WARNING 2026-12-11 12:14:35,912] FLAGGED for review: (IDTY::Google -[uses]-> IP::8.8.8.8) c_nlp=0.664 → reliability=0.681
+Ingesting CTI reports… ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 100.0% 0:00:02
+
+⟳ Flushing final batch to persistent store…
+[INFO 2026-12-11 12:14:35,915] Flushing 6403 nodes + 36666 edges to persistent store
+
+
+   Phase 1 v2 — Ingestion Summary    
+┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┓
+┃ Metric                  ┃   Value ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━┩
+│ Triplets ACCEPTED       │   36172 │
+│ Triplets FLAGGED        │     494 │
+│ Triplets REJECTED       │     622 │
+│ Accept rate             │   97.0% │
+│ Flag rate               │    1.3% │
+│ Reject rate             │    1.7% │
+│ TKG Nodes               │    8599 │
+│ TKG Edges (unique)      │   40357 │
+│ Duplicate edges merged  │   16480 │
+│ Elapsed (s)             │    2.04 │
+│ Throughput (triplets/s) │ 18236.1 │
+│                         │         │
+│ c_NLP min               │  0.0020 │
+│ c_NLP max               │  0.9984 │
+│ c_NLP mean              │  0.9416 │
+│ c_NLP std               │  0.1161 │
+│ Unique c_NLP (3dp)      │     660 │
+│ UQ signal               │ VARYING │
+└─────────────────────────┴─────────┘
+
+  Edge reconciliation: 36172 ACCEPTED + 494 FLAGGED = 36666 stream writes; 16480
+duplicate (src,tgt,relation) merged → 40357 unique TKG edges (including MITRE)
+
+  c_NLP distribution (raw, before threshold weighting):
+  [<0.50 REJECTED          ]                                   1.7%  (622)
+  [0.50-0.70 FLAGGED       ]                                   1.3%  (494)
+  [0.70-0.90 ACCEPT-partial] ██                                8.1%  (3,004)
+  [>=0.90 ACCEPT-full      ] ██████████████████████████       89.0%  (33,168)
+
+  REJECTED triplet spot-check (raw c_NLP below 0.50 — excluded from TKG):
+┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━┓
+┃ Subject         ┃ Relation        ┃ Object         ┃ c_NLP ┃ Snippet         ┃
+┡━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━┩
+│ lure documents  │ uses            │ DDE            │ 0.442 │ Gallmaker used  │
+│                 │                 │                │       │ lure documents  │
+│                 │                 │                │       │ attempt to      │
+│ sample          │ uses            │ FireEye        │ 0.178 │ The MyWeb       │
+│                 │                 │                │       │ sample that     │
+│                 │                 │                │       │ FireEye         │
+│                 │                 │                │       │ analyzed h      │
+│ loaders         │ uses            │ Novetta        │ 0.490 │ This report     │
+│                 │                 │                │       │ will explore    │
+│                 │                 │                │       │ the various ins │
+│ SMB packet      │ uses            │ 192.168.56.20  │ 0.376 │ Notably , after │
+│                 │                 │                │       │ the first SMB   │
+│                 │                 │                │       │ packet sen      │
+│ SMB packet      │ uses            │ 172.16.99.5    │ 0.355 │ Notably , after │
+│                 │                 │                │       │ the first SMB   │
+│                 │                 │                │       │ packet sen      │
+│ Server Message  │ hasVulnerabili… │ MS17-010       │ 0.140 │ WannaCry ( also │
+│ Block           │                 │                │       │ known as WCry   │
+│                 │                 │                │       │ or WanaCry      │
+│ SMB             │ hasVulnerabili… │ MS17-010       │ 0.056 │ WannaCry ( also │
+│                 │                 │                │       │ known as WCry   │
+│                 │                 │                │       │ or WanaCry      │
+│ campaign        │ uses            │ 103.236.150.14 │ 0.330 │ To mitigate the │
+│                 │                 │                │       │ threat of the   │
+│                 │                 │                │       │ described       │
+│ 103.236.150.14  │ hasVulnerabili… │ CVE-2017-11882 │ 0.247 │ To mitigate the │
+│                 │                 │                │       │ threat of the   │
+│                 │                 │                │       │ described       │
+│ cca268c13885ad… │ usedBy          │ dropped two    │ 0.104 │ For example ,   │
+│                 │                 │ executable     │       │ we analyzed a   │
+│                 │                 │                │       │ DropIt sampl    │
+└─────────────────┴─────────────────┴────────────────┴───────┴─────────────────┘
+
+⟳ Exporting PyG graph for Phase 2 TGN...
+/private/tmp/claude-502/s/881835872532/scratchpad/venv/lib/python3.11/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+  ✓ PyG snapshot saved: 
+/Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/phase1_output/t
+kg_pyg_snapshot.pt
+  Nodes: 8599  Edges: 40357  Edge features: torch.Size([40357, 3])
+
+⟳ Demo: Multi-hop influence subgraph query...
+  Query node: ACT::2008
+  Subgraph: 225 nodes, 742 edges within 2 hops
+[INFO 2026-12-11 12:14:38,098] DualLayerTKG shutdown complete.
+  Entity linking: {'linked_entities': 762, 'linked_by_tier': {'exact': 535, 
+'dictionary': 26, 'fuzzy': 201}, 'linked_mitre_nodes': 345, 
+'ambiguous_entities': 6}
+  Run manifest: 
+/Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/phase1_output/r
+un_manifest.json
+
+✓ Phase 1 pipeline complete!
+  Output artifacts: 
+/Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/phase1_output/
+
+        8.19 real         6.64 user         0.68 sys
+           587808768  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              123099  page reclaims
+                4127  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4651  voluntary context switches
+                5362  involuntary context switches
+         80572311498  instructions retired
+         24862905417  cycles elapsed
+           530777312  peak memory footprint
+EXIT 0

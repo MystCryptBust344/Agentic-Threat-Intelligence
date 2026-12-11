@@ -21,7 +21,31 @@ from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import Normalizer
 
-DATA_PATH = "../TIRE/dnrti_aug_stix2_je.json"
+from features import TIRE_JSON as DATA_PATH
+
+
+# ── Split: the CURRENT saved training split (variant-grouped) ────────────────
+# Updated in the cleanup: the old code rebuilt an exact-text split here, which
+# put augmented variants of a sentence in train and val. It now reads
+# models/split_membership.json, the split the production model was trained on.
+from features import load_split_membership as _load_split_membership, text_key as _text_key
+import json as _json
+_SPLIT = _load_split_membership()
+_KEY_SPLIT = {k: name for name, keys in _SPLIT.items() for k in keys}
+
+
+def _split_of(text):
+    return _KEY_SPLIT.get(_text_key(text))
+
+
+def _expected_counts():
+    """(train, val) instance counts recorded by the training run."""
+    import os as _os
+    p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "models", "training_metrics.json")
+    with open(p, encoding="utf-8") as f:
+        n = _json.load(f)["n_instances"]
+    return n["train"], n["val"]
+
 RANDOM_STATE = 42
 
 
@@ -44,7 +68,7 @@ def inspect_dataset_distributions():
     for d in data:
         ents = d.get("entities", [])
         for rel in d.get("relations", []):
-            rt, i1, i2 = rel[0], rel[1], rel[2]
+            rt, i1, i2 = rel[0], rel[2], rel[1]  # TIRE stores [label, tail, head]: i1 = head (subject)
             if i1 >= len(ents) or i2 >= len(ents):
                 continue
             e1_t, e2_t = ents[i1][3], ents[i2][3]
@@ -108,7 +132,7 @@ def evaluate_binary_gatekeeper(data):
         text = d.get("text", "")
         ents = d.get("entities", [])
         for rel in d.get("relations", []):
-            rt, i1, i2 = rel[0], rel[1], rel[2]
+            rt, i1, i2 = rel[0], rel[2], rel[1]  # TIRE stores [label, tail, head]: i1 = head (subject)
             if i1 >= len(ents) or i2 >= len(ents):
                 continue
             e1, e2 = ents[i1], ents[i2]
@@ -122,24 +146,13 @@ def evaluate_binary_gatekeeper(data):
                 "full_relation": rt
             })
 
-    # Shuffle only texts with >= 1 instance (insertion order = canonical)
-    unique_texts = list(text_to_rows.keys())   # 5,398 texts, insertion order
-    rng = np.random.default_rng(RANDOM_STATE)
-    unique_texts = rng.permutation(unique_texts).tolist()
-
-    n = len(unique_texts)
-    n_val   = int(n * 0.15)
-    n_test  = int(n * 0.15)
-    n_train = n - n_val - n_test   # train gets rounding remainder
-
-    train_texts = set(unique_texts[:n_train])
-    val_texts   = set(unique_texts[n_train:n_train + n_val])
-
+    # Saved training split (variant-grouped), not a re-derived one
     train_rows, val_rows = [], []
     for text, rows in text_to_rows.items():
-        if text in train_texts:
+        sp = _split_of(text)
+        if sp == "train":
             train_rows.extend(rows)
-        elif text in val_texts:
+        elif sp == "val":
             val_rows.extend(rows)
 
     print(f"  Binary Train Instances : {len(train_rows):,}")
@@ -148,14 +161,11 @@ def evaluate_binary_gatekeeper(data):
     # Must match train_relation_extractor.py's canonical split (fast_extractor.pkl).
     # If this fires, check: seed=42, default_rng, valid-text-only scope, n_train=n-n_val-n_test.
     # All three root causes documented in git history (commit a28b711).
-    assert len(train_rows) == 43_996, (
-        f"Split regression: train={len(train_rows):,} != 43,996. "
-        f"Split must match train_relation_extractor.load_tire_data_dedup()"
-    )
-    assert len(val_rows) == 8_519, (
-        f"Split regression: val={len(val_rows):,} != 8,519. "
-        f"Split must match train_relation_extractor.load_tire_data_dedup()"
-    )
+    _exp_train, _exp_val = _expected_counts()
+    assert len(train_rows) == _exp_train, (
+        f"Split regression: train={len(train_rows):,} != {_exp_train:,} (training_metrics.json)")
+    assert len(val_rows) == _exp_val, (
+        f"Split regression: val={len(val_rows):,} != {_exp_val:,} (training_metrics.json)")
     # ─────────────────────────────────────────────────────────────────────────
 
     y_train = [r["binary_label"] for r in train_rows]

@@ -1,0 +1,20 @@
+{
+  "examples_crossing_splits": [],
+  "masked_exact": {
+    "cross_split_pairs": {},
+    "heldout_sentences_with_a_train_variant": {},
+    "pairs": 467
+  },
+  "raw_token_jaccard_ge_0.8": {
+    "cross_split_pairs": {},
+    "heldout_sentences_with_a_train_variant": {},
+    "pairs": 516
+  },
+  "sentences": 5398,
+  "split_file": "split_membership.json",
+  "variant_rule": {
+    "cross_split_pairs": {},
+    "heldout_sentences_with_a_train_variant": {},
+    "pairs": 880
+  }
+}

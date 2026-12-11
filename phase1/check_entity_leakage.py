@@ -27,8 +27,31 @@ from sklearn.metrics import accuracy_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import Normalizer
 
-DATA_PATH = "../TIRE/dnrti_aug_stix2_je.json"
+from features import TIRE_JSON as DATA_PATH
 RANDOM_STATE = 42
+
+
+# ── Split: the CURRENT saved training split (variant-grouped) ────────────────
+# Updated in the cleanup: the old code rebuilt an exact-text split here, which
+# put augmented variants of a sentence in train and val. It now reads
+# models/split_membership.json, the split the production model was trained on.
+from features import load_split_membership as _load_split_membership, text_key as _text_key
+import json as _json
+_SPLIT = _load_split_membership()
+_KEY_SPLIT = {k: name for name, keys in _SPLIT.items() for k in keys}
+
+
+def _split_of(text):
+    return _KEY_SPLIT.get(_text_key(text))
+
+
+def _expected_counts():
+    """(train, val) instance counts recorded by the training run."""
+    import os as _os
+    p = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "models", "training_metrics.json")
+    with open(p, encoding="utf-8") as f:
+        n = _json.load(f)["n_instances"]
+    return n["train"], n["val"]
 
 
 def load_data():
@@ -60,7 +83,7 @@ def text_dedup_split(data, train_frac=0.70, val_frac=0.15, seed=RANDOM_STATE):
         text = d.get("text", "")
         ents = d.get("entities", [])
         for rel in d.get("relations", []):
-            rt, i1, i2 = rel[0], rel[1], rel[2]
+            rt, i1, i2 = rel[0], rel[2], rel[1]  # TIRE stores [label, tail, head]: i1 = head (subject)
             if i1 >= len(ents) or i2 >= len(ents):
                 continue
             e1 = ents[i1]
@@ -74,30 +97,11 @@ def text_dedup_split(data, train_frac=0.70, val_frac=0.15, seed=RANDOM_STATE):
                 "obj_type": e2[3] if len(e2) > 3 else "UNK",
             })
 
-    # Step 2: shuffle only texts that produced >= 1 instance (insertion order)
-    unique_texts = list(text_to_rows.keys())      # 5,398 texts, insertion order
-    rng = np.random.default_rng(seed)             # matches canonical RNG
-    shuffled = rng.permutation(unique_texts).tolist()
-
-    # Step 3: compute split sizes — train gets the rounding remainder
-    n = len(shuffled)
-    n_val  = int(n * val_frac)
-    n_test = int(n * (1.0 - train_frac - val_frac))
-    n_train = n - n_val - n_test
-
-    texts_train = set(shuffled[:n_train])
-    texts_val   = set(shuffled[n_train:n_train + n_val])
-    texts_test  = set(shuffled[n_train + n_val:])
-
-    # Step 4: expand into split buckets
+    # Steps 2-4: assign each sentence to the saved training split
     train, val, test = [], [], []
+    buckets = {"train": train, "val": val, "test": test}
     for text, rows in text_to_rows.items():
-        if text in texts_train:
-            train.extend(rows)
-        elif text in texts_val:
-            val.extend(rows)
-        else:
-            test.extend(rows)
+        buckets[_split_of(text)].extend(rows)
 
     return train, val, test
 
@@ -208,8 +212,7 @@ def main():
     # which trained fast_extractor.pkl. If this assertion fires, the split logic
     # has drifted from the canonical split. Check: seed, RNG API, text-set scope,
     # and rounding — all three bugs are documented in the git history (a28b711).
-    _EXPECTED_TRAIN = 43_996
-    _EXPECTED_VAL   =  8_519
+    _EXPECTED_TRAIN, _EXPECTED_VAL = _expected_counts()
     assert len(train) == _EXPECTED_TRAIN, (
         f"Split regression: train={len(train):,} != {_EXPECTED_TRAIN:,}. "
         f"Split logic must match train_relation_extractor.load_tire_data_dedup()"

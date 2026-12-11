@@ -1,0 +1,40 @@
+{
+  "_doc": "Cross-dataset mapping TIRE <-> AZERG (Stage 2). Written before any cross-dataset result was seen. Labels are mapped into a shared space; 'reverse' means the TIRE label is the inverse relation, so head and tail are swapped. Anything not listed maps to 'other'. Entity types map to STIX 2.1 SDO names as used by AZERG; TIRE types with no AZERG counterpart map to 'OTHER'.",
+  "shared_labels": ["uses", "targets", "located-at", "noRelation", "other"],
+  "tire_label": {
+    "uses": ["uses", false],
+    "usedBy": ["uses", true],
+    "targets": ["targets", false],
+    "targetedBy": ["targets", true],
+    "hasAttackLocation": ["targets", false],
+    "hasLocation": ["located-at", false],
+    "noRelation": ["noRelation", false]
+  },
+  "azerg_label": {
+    "uses": "uses",
+    "targets": "targets",
+    "located-at": "located-at",
+    "noRelation": "noRelation"
+  },
+  "tire_type": {
+    "APT": "THREAT_ACTOR",
+    "MAL": "MALWARE",
+    "TOOL": "TOOL",
+    "IDTY": "IDENTITY",
+    "SECTEAM": "IDENTITY",
+    "LOC": "LOCATION",
+    "ACT": "ATTACK_PATTERN",
+    "VULID": "VULNERABILITY",
+    "VULNAME": "VULNERABILITY",
+    "FILE": "INDICATOR",
+    "HASH": "INDICATOR",
+    "IP": "INDICATOR",
+    "DOM": "INDICATOR",
+    "URL": "INDICATOR",
+    "EMAIL": "INDICATOR",
+    "OS": "INFRASTRUCTURE",
+    "PROT": "OTHER",
+    "ENCR": "OTHER",
+    "TIME": "OTHER"
+  }
+}
