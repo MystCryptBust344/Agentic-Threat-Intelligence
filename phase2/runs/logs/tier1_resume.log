@@ -1,0 +1,29 @@
+[data] snapshot 8599 nodes, 40357 edges, 18 relations, sha256 0e862f1f9fc4
+[data] threshold_weight {'accepted_full_w1': 38516, 'accepted_partial_wc': 1587, 'flagged_w0_3': 254}
+[tier1 seed 0] resume: using finished run /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase2/runs/zero_day/tier1_seed0/metrics.json
+[tier1 seed 1] resume: using finished run /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase2/runs/zero_day/tier1_seed1/metrics.json
+[tier1 seed 2] 49 ransomware nodes, 759 held-out edges; training on 33586 edges without them
+[tier1 s2] epoch   1 loss 25.9808 lr 3.40e-04 sel MRR 0.0028 H@1 0.0000 H@10 0.0051 (49.1s) *
+[tier1 s2] epoch   2 loss 8.1543 lr 6.70e-04 sel MRR 0.0139 H@1 0.0025 H@10 0.0364 (45.3s) *
+[tier1 s2] epoch   3 loss 6.7760 lr 1.00e-03 sel MRR 0.0205 H@1 0.0071 H@10 0.0424 (49.0s) *
+[tier1 s2] epoch   4 loss 6.4409 lr 9.96e-04 sel MRR 0.0216 H@1 0.0066 H@10 0.0455 (46.2s) *
+[tier1 s2] epoch   5 loss 6.1616 lr 9.83e-04 sel MRR 0.0290 H@1 0.0096 H@10 0.0626 (45.7s) *
+[tier1 s2] epoch   6 loss 5.9424 lr 9.61e-04 sel MRR 0.0275 H@1 0.0076 H@10 0.0646 (47.2s)
+[tier1 s2] epoch   7 loss 5.7368 lr 9.30e-04 sel MRR 0.0347 H@1 0.0121 H@10 0.0732 (48.3s) *
+[tier1 s2] epoch   8 loss 5.5626 lr 8.92e-04 sel MRR 0.0393 H@1 0.0172 H@10 0.0788 (49.5s) *
+[tier1 s2] epoch   9 loss 5.3908 lr 8.47e-04 sel MRR 0.0406 H@1 0.0177 H@10 0.0899 (47.4s) *
+[tier1 s2] epoch  10 loss 5.2553 lr 7.96e-04 sel MRR 0.0380 H@1 0.0157 H@10 0.0833 (45.7s)
+[tier1 s2] epoch  11 loss 5.1347 lr 7.40e-04 sel MRR 0.0398 H@1 0.0177 H@10 0.0859 (46.3s)
+[tier1 s2] epoch  12 loss 5.0224 lr 6.79e-04 sel MRR 0.0372 H@1 0.0157 H@10 0.0798 (46.4s)
+[tier1 s2] epoch  13 loss 4.9326 lr 6.16e-04 sel MRR 0.0401 H@1 0.0167 H@10 0.0874 (44.2s)
+[tier1 s2] epoch  14 loss 4.8397 lr 5.51e-04 sel MRR 0.0376 H@1 0.0131 H@10 0.0869 (44.8s)
+[tier1 s2] epoch  15 loss 4.7618 lr 4.85e-04 sel MRR 0.0422 H@1 0.0187 H@10 0.0884 (44.1s) *
+[tier1 s2] epoch  16 loss 4.6856 lr 4.20e-04 sel MRR 0.0393 H@1 0.0162 H@10 0.0854 (45.8s)
+[tier1 s2] epoch  17 loss 4.6261 lr 3.58e-04 sel MRR 0.0403 H@1 0.0172 H@10 0.0838 (46.8s)
+[tier1 s2] epoch  18 loss 4.5635 lr 2.98e-04 sel MRR 0.0404 H@1 0.0177 H@10 0.0823 (45.5s)
+[tier1 s2] epoch  19 loss 4.5094 lr 2.43e-04 sel MRR 0.0394 H@1 0.0157 H@10 0.0843 (45.0s)
+[tier1 s2] epoch  20 loss 4.4682 lr 1.93e-04 sel MRR 0.0390 H@1 0.0152 H@10 0.0833 (43.9s)
+[tier1 s2] epoch  21 loss 4.4316 lr 1.49e-04 sel MRR 0.0399 H@1 0.0157 H@10 0.0854 (40.5s)
+[tier1 s2] early stop at epoch 21 (no select-MRR gain for 6 epochs)
+[tier1 seed 2] MRR 0.0298 H@1 0.0145 H@10 0.0534 (random 0.0012, popularity 0.0935, no-MITRE encoding 0.0171)
+tier1 done
