@@ -8,10 +8,10 @@ hardcoded numbers - audit finding 16):
     runs/zero_day/summary.json
     ../phase1/phase1_output/tkg_pyg_snapshot.pt                  (edge counts)
 
-Outputs: plots/v2/*.png (the old plots/ files are left untouched).
+Outputs: plots/*.png (the pre-audit figures were moved to Final_project/backups/).
 
 Usage:
-    python plot_phase2_results.py [--runs runs] [--out plots/v2]
+    python plot_phase2_results.py [--runs runs] [--out plots]
 """
 
 from __future__ import annotations
@@ -193,7 +193,7 @@ def fig_threshold(out: str):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--runs", default=os.path.join(HERE, "runs"))
-    p.add_argument("--out", default=os.path.join(HERE, "plots", "v2"))
+    p.add_argument("--out", default=os.path.join(HERE, "plots"))
     a = p.parse_args()
     for f in (fig_training, fig_validation, fig_tier1, fig_tier23):
         f(a.runs, a.out)

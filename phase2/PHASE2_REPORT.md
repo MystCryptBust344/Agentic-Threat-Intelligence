@@ -57,13 +57,13 @@ One fix per finding, with the code location and test: [FIX_PLAN.md](FIX_PLAN.md)
 | `ranking.py` | new: negatives, filtered ranking, metrics, baselines |
 | `train_tgn.py` | rewritten (`--no-relations`, `--no-mitre`, `--resume`, `--quick-check`) |
 | `zero_day_test.py` | rewritten (`--tier1-only`, `--skip-tier1`, `--resume`) |
-| `plot_phase2_results.py` | rewritten; outputs `plots/v2/` |
+| `plot_phase2_results.py` | rewritten; outputs `plots/` |
 | `export_embeddings.py` | new: Phase 3 export |
 | `run_phase2.sh`, `resume_phase2.sh` | new: full run / resume after interruption |
 | `tests/test_phase2.py` | new: 32 tests |
 | `AUDIT.md`, `FIX_PLAN.md`, `PHASE2_REPORT.md` | new |
 
-Not changed or deleted: `models/tgn_phase2.pt`, `models/*.json`, `plots/*.png` (old outputs kept as they were).
+Old outputs replaced on 2026-12-11: the pre-audit `models/tgn_phase2.pt`, `models/*.json` and `plots/*.png` (invalid protocol) were moved to `Final_project/backups/phase2_old_outputs_20261211T151812Z/` (also zipped). The repaired run's outputs are canonical: checkpoints, metrics and the Phase 3 export under `runs/`, figures under `plots/`.
 No Phase 1 code was changed.
 
 ## 4. Tests
@@ -186,7 +186,7 @@ separates "malicious-type" from "other-type" nodes; it is **not** a working nove
 SHA-256, checkpoint `runs/main/seed0/model.pt`, encoded with all 40,357 edges at `reference_time`.
 **[9417, 128] was not generated**: 9,417 is the old snapshot's node count, and that snapshot is not on this Mac.
 
-### 6.6 Figures (`plots/v2/`, all read from the JSON above)
+### 6.6 Figures (`plots/`, all read from the JSON above)
 
 `fig1_training_curves.png`, `fig2_validation_ranking.png`, `fig3_tier1_ransomware.png`, `fig4_tier2_3.png`,
 `fig5_threshold_weights.png`.
