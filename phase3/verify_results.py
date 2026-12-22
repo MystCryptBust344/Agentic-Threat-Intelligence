@@ -101,9 +101,46 @@ def checks():
     h = fd["headroom_oracle_vs_stale"]
     out.append(("6k headroom", f"ORACLE − STALE = {num(h['mean_diff'], 2, True)} return/episode (SE {h['se']:.2f}), "
                                f"one-sided p = {h['p_one_sided']:.2f}"))
+    # 6l (E6): one table row per model over dev / seen / fresh, and the three fresh tests
+    v2 = {k: load(f"campaigns_v2_{k}.json") for k in ("dev", "seen", "fresh")}
+    for m in v2["fresh"]["models"]:
+        out.append((f"6l {m}", f"| `{m}` | " + " | ".join(rank4(v2[k]["models"][m]) for k in ("dev", "seen", "fresh")) + " |"))
+    fr = v2["fresh"]
+    out.append(("6l n", f"dev (n = {v2['dev']['n']}) | seen (n = {v2['seen']['n']}, not evidence) | **fresh (n = {fr['n']})**"))
+    out.append(("6l E6a", f"mean chance {pct(fr['chance_top5'])} top-5; exact Poisson-binomial), Holm p = {fmt_p(fr['p_holm']['E6a'])}"))
+    c = fr["E6c_vs_e5"]
+    out.append(("6l E6c", f"{c['a_only']} reports in the top 5 only with `new`, {c['b_only']} only with `e5`, "
+                          f"Holm p = {fmt_p(fr['p_holm']['E6c'])}"))
+    b = fr["E6b_vs_largest_profile"]
+    out.append(("6l E6b", f"{b['a_only']} vs {b['b_only']}, p = {fmt_p(b['p'])}"))
+    out.append(("6l off-profile", f"{round(100 * fr['off_profile_rate'])}% of its techniques were not yet in the group's ATT&CK profile "
+                                  f"(seen campaigns: {round(100 * v2['seen']['off_profile_rate'])}%)"))
+    # 6m (E7): dev grid, frozen model, one-time test
+    dv, ts, sn = load("campaigns_v3_dev.json"), load("campaigns_v3_test.json"), load("campaigns_v3_seen.json")
+    fz = load("campaigns_v3_frozen.json")["key"]
+    out.append(("6m dev frozen", f"dev top-5, {rank4(dv['grid'][fz])}"))
+    out.append(("6m dev largest", f"Largest profile: {rank4(dv['grid']['largest_profile'])}"))
+    out.append(("6m dev n", f"dev {ts['n_cases']['dev']} cases ({dv['n']} usable)"))
+    out.append(("6m test n", f"test 262 (249 usable)" if (ts["n_cases"]["test"], ts["n"]) == (262, 249) else "MISMATCH test n"))
+    out.append(("6m tuned", f"| **frozen model (= E6)** | {rank4(ts['models']['tuned'])} |"))
+    out.append(("6m largest", f"| largest profile first | {rank4(ts['models']['largest_profile'])} |"))
+    out.append(("6m chance", f"| chance (top-5) | {pct(ts['chance_top5'])} |"))
+    for k, label in (("with_software", "with software"), ("no_software", "no software")):
+        v = ts["by_software"][k]
+        out.append((f"6m {k}", f"| {label} (n = {v['n']}) | {rank4(v['tuned'])} | {rank4(v['largest_profile'])} |"))
+    e7 = ts["tests"]["E7a_tuned_vs_largest_profile"]
+    out.append(("6m E7a", f"{e7['a_only']} cases in the top 5 only with the model and {e7['b_only']} only with the rule, "
+                          f"Holm p = {fmt_p(ts['p_holm']['E7a'])}"))
+    out.append(("6m seen", f"{pct(sn['campaigns_21']['tuned']['top5'])} top-5 on the 21 campaigns, "
+                           f"{pct(sn['annoctr_19']['tuned']['top5'])} on the 19"))
     for name, p, _, adj in holm_family():
         out.append((f"Holm {name}", f"| {name} | {fmt_p(p)} | {fmt_p(adj)} |"))
     return out
+
+
+def rank4(s):
+    """top-1 / top-5 / top-10 / MRR, as the attribution tables write it."""
+    return f"{pct(s['top1'])} / {pct(s['top5'])} / {pct(s['top10'])} / {num(s['mrr'])}"
 
 
 def fmt_p(p):

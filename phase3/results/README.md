@@ -38,12 +38,15 @@ for evidence before hardening the deeper subnets.
 | Against an adaptive attacker that evades deployed mitigations (6i) | Learned defender **0.2% breaches** (flat DDQN 72.3%); still non-inferior to the best rule |
 | Identifying the attacking group from alerts (6g) | **93.3% top-1, 99.3% top-5** among 121 groups (simpler belief: 62.0% / 79.3%), on simulated attacks |
 | Identifying the group behind real ATT&CK campaigns (6j) | 14.3% top-1, 23.8% top-5 among 151 groups (chance 3.3% top-5, p = 5.2e-4); "largest profile first" also gets 23.8% top-5 |
+| Improved model (malware/tools added) on 19 unseen real reports, past-only knowledge (6l) | **36.8% top-5** (old model 0%, largest profile 15.8%); beats chance and the old model, not shown to beat the simple rule |
+| Same improved model on 249 held-out report cases, leave-one-report-out (6m) | **45.0% top-1, 61.4% top-5** vs 14.9% for largest profile (p = 1.6e-26); an easier, undated setting |
 | Flagging never-seen groups as unknown (6g) | AUROC 0.857 |
 | Attribution improves defence (6d, 6g) | Yes against unseen groups with harden-ahead (6d, +1.43, survives Holm); kill-chain attribution's extra gain is significant for known groups only |
 
 ## 2. How these results were produced
 
-1. `pytest`: 28 of 28 tests passed (the log is in `../runs/logs/pytest.log`).
+1. `pytest`: 28 of 28 tests passed at the time of the main run. With the tests added for later
+   sections, 43 of 43 pass (2026-12-22; the log is in `../runs/logs/pytest.log`).
 2. `kg_adapter.py` built the threat catalog from the Phase 1 graph snapshot (sha256
    `0e862f1f9fc4…`) and the Phase 2 embeddings:
    - 697 techniques, 42 mitigations and 151 threat actors
@@ -88,6 +91,10 @@ for evidence before hardening the deeper subnets.
 | `schedule_rl_main.json`, `fig7_learned_main.png` | Section 6f: the learned schedule in the main environment vs. rules and the flat DDQN (fresh seeds), M1/M2/S1/S2 |
 | `killchain.json`, `fig8_killchain.png` | Section 6g: kill-chain attribution accuracy (A1, A2) and defence tests G1–G3 (fresh seeds) |
 | `adaptive.json`, `fig9_adaptive.png` | Section 6i: all main-environment defenders against the adaptive attacker (evade 0 / 0.5 / 1.0, fresh seeds), R1–R3 |
+| `campaigns.json` | Section 6j: E5, attribution on the 21 real ATT&CK campaigns |
+| `forecast_defence_dev.json` | Section 6k: forecast → defence headroom check (development seeds) |
+| `campaigns_v2_dev.json`, `campaigns_v2_seen.json`, `campaigns_v2_fresh.json` | Section 6l: the improved model (C1–C4) and ablations on 2022 pseudo-campaigns, the 21 seen campaigns and the 19 fresh AnnoCTR reports (E6) |
+| `campaigns_v3_dev.json`, `campaigns_v3_frozen.json`, `campaigns_v3_test.json`, `campaigns_v3_seen.json` | Section 6m: the 18-configuration dev grid, the frozen choice, the one-time test on 249 report cases (E7) and the frozen model on the seen sets |
 | `traces_final/*.jsonl` | **Phase 4 input (recommended).** 5 episodes per actor set for `harden_2u1s_killchain`, `harden_ahead_killchain` and the main-environment learned schedule (kg, seed 0): each step's decision with its ATT&CK mitigation name and TKG node ID, the kill-chain attribution (top groups with node IDs, P(unknown)) before the decision, the attacker event and the reward (`../make_traces.py`) |
 | `traces/*.jsonl` | Step-by-step logs of 5 episodes per defender and actor set: belief, chosen action with its ATT&CK mitigation name and graph node ID, attacker event, reward. These are the input for Phase 4 (explanations). |
 
@@ -855,7 +862,8 @@ Even with the largest possible Holm factor for the family E1, E3, E5 (×3), the 
    29 of its 55 techniques are in its profile.
    **Not done here:** tuning `p_off` or adding a group-size prior on these 21 campaigns would be
    tuning on the test set. Any such change has to be chosen on other data first (for example, links
-   added in the 2022 development window) and then confirmed on new evidence.
+   added in the 2022 development window) and then confirmed on new evidence. **This was done
+   afterwards in 6l and 6m.**
 
 ## 6k. Does the Phase 2 forecast help the defender? (step D of `../../PREREGISTRATION.md`, 2026-12-22)
 
@@ -907,6 +915,121 @@ from its static actor → technique → mitigation structure (6c, 6d, 6g), not f
 changes. A different, separately pre-registered design (for example an attacker restricted to its
 new techniques) could test a narrower version. It was not run here.
 
+## 6l. Improved attribution for real campaigns (E6, section 10 of `../../PREREGISTRATION.md`, 2026-12-22)
+
+**Why.** 6j showed the simulator-built belief is weak on real campaigns. Four changes were fixed in
+advance, with **no tuning on any data** (every setting written down before any code):
+
+| change | rule |
+|---|---|
+| C1 | off-profile rate averaged over 0.05, 0.15, …, 0.95 instead of fixed at 0.25 |
+| C2 | group prior proportional to the number of techniques in its profile |
+| C3 | malware and tools as a second kind of evidence (same off-list averaging as C1) |
+| C4 | a technique whose parent or sub-technique is in the profile counts as half a match |
+
+`new` = C1 + C2 + C3 + C4. With all four switched off, the code reproduces E5 exactly (unit test).
+
+**Three evaluation sets** (`analysis_campaigns_v2.py`):
+- **dev:** 18 pseudo-campaigns made of a group's links added in 2022, knowledge from before 2022.
+  For finding bugs only; every technique and every software in them is new to the group by
+  construction. It found one bug: groups with no known technique scored as generic attackers and
+  outranked every real group. They are no longer candidates (Deviations table).
+- **seen:** the 21 campaigns of 6j. **Already seen, so not evidence.**
+- **fresh (the test):** ATT&CK 19.2, 20.0 and 20.1 add only one new campaign, with no group. So,
+  as logged in the Deviations table before any score, the fresh set is **AnnoCTR reports**
+  (Phase 1's corpus) whose expert links name exactly one ATT&CK group and at least 3 techniques:
+  22 reports, of which 3 were dropped because their group had no known technique before the report
+  date, leaving **19 reports**. For each report the model only sees 19.1 links created **before the
+  report's date** (50 to 103 candidate groups). Run once.
+
+### Results (`campaigns_v2_dev.json`, `campaigns_v2_seen.json`, `campaigns_v2_fresh.json`)
+
+top-1 / top-5 / top-10 / MRR:
+
+| model | dev (n = 18) | seen (n = 21, not evidence) | **fresh (n = 19)** |
+|---|---|---|---|
+| `e5` | 0.0% / 0.0% / 0.0% / 0.011 | 14.3% / 23.8% / 33.3% / 0.214 | 0.0% / 0.0% / 5.3% / 0.035 |
+| `e5+C1` | 0.0% / 0.0% / 0.0% / 0.011 | 9.5% / 23.8% / 38.1% / 0.201 | 0.0% / 0.0% / 5.3% / 0.032 |
+| `e5+C2` | 0.0% / 0.0% / 0.0% / 0.015 | 14.3% / 23.8% / 38.1% / 0.227 | 0.0% / 0.0% / 0.0% / 0.029 |
+| `e5+C3` | 0.0% / 0.0% / 0.0% / 0.011 | 42.9% / 66.7% / 71.4% / 0.527 | 21.1% / 26.3% / 31.6% / 0.265 |
+| `e5+C4` | 0.0% / 0.0% / 0.0% / 0.011 | 9.5% / 14.3% / 47.6% / 0.174 | 0.0% / 5.3% / 10.5% / 0.045 |
+| `new` | 0.0% / 0.0% / 0.0% / 0.020 | 66.7% / 76.2% / 85.7% / 0.711 | 26.3% / 36.8% / 36.8% / 0.338 |
+| `jaccard` | 0.0% / 0.0% / 0.0% / 0.010 | 9.5% / 19.0% / 23.8% / 0.174 | 0.0% / 5.3% / 5.3% / 0.051 |
+| `largest_profile` | 5.6% / 5.6% / 11.1% / 0.096 | 0.0% / 23.8% / 57.1% / 0.123 | 0.0% / 15.8% / 26.3% / 0.087 |
+
+**Pre-registered tests on the fresh set (Holm over E6a–E6c):**
+- **E6a met:** `new` beats chance (mean chance 6.6% top-5; exact Poisson-binomial), Holm p = 3.9e-4.
+- **E6c met:** `new` beats `e5` at top 5: 7 reports in the top 5 only with `new`, 0 only with `e5`, Holm p = 0.016.
+- **E6b not met:** `new` vs "largest profile first": 7 vs 3, p = 0.172.
+
+The section's main claim needed E6b and E6c, so it is **not met**: on unseen reports the new model
+beats chance and the old model, but is not shown to beat the simple rule.
+
+**What this shows**
+1. **Malware and tools are what work.** C3 alone takes fresh top-5 from 0% to 26.3%; the other
+   three changes add little, and C4 alone is slightly worse on the seen set. Every one of the 7
+   fresh hits had at least one of the report's software in the group's earlier list; with no
+   software match, the best rank was 13th.
+2. **The 76.2% on the seen campaigns does not carry over in full**, because the fresh setting is
+   harder: at each report's date, 89% of its techniques were not yet in the group's ATT&CK profile
+   (seen campaigns: 52%).
+3. **The honest real-world number for the improved model is 36.8% top-5 on unseen reports with
+   past-only knowledge.**
+
+## 6m. Report-level test with more data (E7, section 11 of `../../PREREGISTRATION.md`, 2026-12-22)
+
+**Why.** 19 reports are too few to separate the model from the simple rule (E6b), and all 40 real
+cases used so far had been seen. ATT&CK cites the report behind each group → technique and group →
+software link, which gives a much larger set.
+
+**Design (fixed before any score; `analysis_campaigns_v3.py`).**
+- One case = one (group, report) pair: the group's techniques (at least 3) and software that cite
+  that report. Excluded: reports also cited by a campaign (219 pairs had too few techniques, 9 reports
+  overlapped campaigns, 29 named several groups).
+- **Leave one report out:** the group keeps only links that also cite another report. This setting
+  is **not dated** (other reports may be later), so it is easier than the AnnoCTR test of 6l.
+- Split fixed by a hash of the report name: **dev 310 cases (301 usable)** for tuning, **test 262
+  (249 usable)** scored once.
+- Tuned on dev: neighbour smoothing (techniques and software of the 20 most similar groups,
+  beta 0 / 0.1 / 0.3) and evidence weights (software ×1 / 2 / 3, size prior on/off): 18
+  configurations, E6 among them. With E6 settings the code reproduces the E6 ranks exactly.
+
+**Dev grid.** No new configuration beat E6: E6 (beta 0, software ×1, prior on) had the best dev
+top-5, 49.2% / 65.4% / 73.4% / 0.570; the best smoothing had the same top-5 with lower MRR
+(47.5% / 65.4% / 73.4% / 0.558). Largest profile: 4.3% / 14.0% / 20.6% / 0.100. **The frozen model
+is E6 itself.**
+
+### Test results (`campaigns_v3_test.json`, n = 249, run once)
+
+| model | top-1 / top-5 / top-10 / MRR |
+|---|---|
+| **frozen model (= E6)** | 45.0% / 61.4% / 70.3% / 0.535 |
+| largest profile first | 2.4% / 14.9% / 24.9% / 0.089 |
+| chance (top-5) | 3.3% |
+
+| cases | frozen model | largest profile first |
+|---|---|---|
+| with software (n = 166) | 56.0% / 69.9% / 76.5% / 0.632 | 1.2% / 13.9% / 21.7% / 0.073 |
+| no software (n = 83) | 22.9% / 44.6% / 57.8% / 0.342 | 4.8% / 16.9% / 31.3% / 0.119 |
+
+**Pre-registered tests (Holm over E7a–E7c):**
+- **E7a and E7c met:** the model beats "largest profile first" at top 5, 126 cases in the top 5 only
+  with the model and 10 only with the rule, Holm p = 1.6e-26. (E7a and E7c are the same comparison
+  because tuning chose E6.)
+- **E7b not met by construction:** the tuned model is E6, so there is no difference (0 vs 0).
+
+On the seen sets the frozen model is unchanged: 76.2% top-5 on the 21 campaigns, 36.8% on the 19
+AnnoCTR reports (`campaigns_v3_seen.json`).
+
+**What this shows**
+1. **With enough cases, the improved model clearly beats the simple rule** (61.4% vs 14.9% top-5),
+   answering the question E6b could not with 19 reports.
+2. **Tuning did not help.** Neighbour smoothing and heavier software weights did not beat the
+   fixed E6 settings, so the score increase from 37% to 61% comes from the **easier setting**, not
+   from a better model.
+3. **Two numbers, two questions:** 61.4% = "given everything else known about every group, which
+   group is this report about?"; 36.8% (6l) = "a new report, with only what was known at the time".
+
 ## 7. Reproduce
 
 From `phase3/`, with `../.venv-win`:
@@ -928,6 +1051,8 @@ powershell -ExecutionPolicy Bypass -File .\run_schedule_main.ps1     # section 6
 ..\.venv-win\Scripts\python.exe analysis_adaptive.py --episodes 300  # section 6i, about 30 min
 ..\.venv-win\Scripts\python.exe analysis_campaigns.py                # section 6j, seconds
 ..\.venv-win\Scripts\python.exe analysis_forecast.py --phase dev     # section 6k, about 3 min (needs ../phase2 dated_attack.py and forecast_attack.py outputs)
+..\.venv-win\Scripts\python.exe analysis_campaigns_v2.py --phase dev   # section 6l (also --phase seen; --phase fresh ran once and refuses to rerun)
+..\.venv-win\Scripts\python.exe analysis_campaigns_v3.py --phase seen  # section 6m (--phase dev froze the model; --phase test ran once and refuses to rerun)
 ..\.venv-win\Scripts\python.exe make_traces.py --episodes 5          # traces_final/
 ..\.venv-win\Scripts\python.exe verify_results.py --holm             # section 6h + README number check
 ```
@@ -947,6 +1072,7 @@ before.
 | Knowing the attacker (from the TKG) can improve defence | Perfect attribution beats no attribution when resources are scarce (breaches 96% → 80% on held-out actors, p = 1e-9), but not in the main setting (section 6c) | **Supported only as an upper bound, and only when resources are scarce** |
 | The defender can infer the attacker from alerts well enough to benefit | Deploying everything at once leaves nothing to infer: belief-greedy is never better than greedy (section 6c). With "harden ahead", alert-based attribution beats the same schedule without it on held-out actors (+1.43 return/episode, p = 2.5e-5, pre-registered) and captures about 84% of the oracle's gain (section 6d) | **Supported** (modest effect: breaches −3 points) |
 | The TKG identifies the attacker from noisy alerts | Kill-chain attribution (technique → tactic → kill-chain step, technique → platform, group → profile): **93.3% top-1, 99.3% top-5** among 121 groups, vs. 62.0% / 79.3% for the simpler belief; fresh seeds, pre-registered, McNemar p = 2e-27, survives Holm (6g A1, 6h). On **real** ATT&CK campaigns (6j): 14.3% top-1, 23.8% top-5 among 151 groups, above chance (E5, p = 5.2e-4) but equal to "largest profile first" at top-5 | **Supported in the simulator**; on real campaigns better than chance, but modest |
+| Real-world evidence (malware/tools, group size) improves attribution on unseen reports | Pre-registered, no tuning (6l): on 19 unseen AnnoCTR reports with past-only knowledge, 36.8% top-5 vs 0% for the 6j model (E6c, Holm p = 0.016) and 15.8% for largest profile (E6b, p = 0.17, not met). On 249 held-out leave-one-report-out cases (6m): 61.4% top-5 vs 14.9% (E7a, Holm p = 1.6e-26). Tuning on 301 dev cases found nothing better | **Supported**: beats the old model on unseen reports, and the simple rule given other reports' knowledge; with past-only knowledge, not shown to beat the simple rule |
 | It can flag never-seen groups as unknown | AUROC 0.857; at the threshold fixed on tuning data, 45% of held-out groups flagged at 6% false alarms (6g A2) | **Partly supported** |
 | A learned (DDQN) defender can defend well | Main environment, fresh seeds, pre-registered: learned schedule (9 macro actions, from demonstrations, 5 seeds) has **0.0% breaches** on held-out actors vs. **71.3%** for section 4's flat DDQN (p = 7e-186, survives Holm) and is non-inferior to the best rules (6f M1, M2) | **Supported** |
 | The defence holds against an attacker that adapts | Worst-case adaptive attacker (sees and evades every deployed mitigation), fresh seeds, pre-registered: learned defender 0.2% breaches on unseen groups, non-inferior to the greedy playbook (R1) and far better than the flat DDQN (R2, p = 4e-155). Adapting costs every mitigation-based defender about 3.4 return/episode but no extra breaches (6i) | **Supported** for a one-step adaptive attacker; a learning (self-play) attacker is future work |
@@ -969,7 +1095,10 @@ before (pre-registered test, p = 2.5e-5), and captures most of the value of perf
 attribution. The effect is modest, and the deployment schedule matters more than
 attribution. Modelling the kill-chain step and platform implied by each alerted technique
 identifies the simulated attacking group among 121 with 93% top-1 and 99% top-5 accuracy (on
-real ATT&CK campaigns, 14% top-1 and 24% top-5 among 151 groups, above chance), and this
+real ATT&CK campaigns, 14% top-1 and 24% top-5 among 151 groups, above chance; adding the
+malware and tools a report names, as a pre-registered change, raises this to 37% top-5 on unseen
+reports with past-only knowledge and to 61% top-5 on 249 held-out report cases, where it clearly
+beats a largest-profile baseline), and this
 better attribution improves defence against known groups; for never-seen groups the gain was
 not significant. A Double DQN defender over the flat 172-action space failed to learn (71%
 breaches against unseen groups). Learning the schedule over 9 macro actions, started from
@@ -992,6 +1121,9 @@ cost in compromise."
   after the main runs and left unchanged, so that those runs stay reproducible.
 - The positive attribution result (6d) is modest: about 3 breach points. It used the test set
   shared with sections 4 and 6c–6e (section 6h).
+- Real-world attribution (6j–6m) rests on few unseen dated cases (19 AnnoCTR reports). A report
+  naming one group is taken as its attribution, and the 249-case test (6m) is not dated, so it may
+  use knowledge from later reports.
 - No learned defender beats the best rule. The learned defender's strength is reliability
   (breaches below 1% on every fresh test set, including against the adaptive attacker), not a
   new strategy.

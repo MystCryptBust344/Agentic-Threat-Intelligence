@@ -1,0 +1,74 @@
+{
+  "preregistration": "PREREGISTRATION.md section 11 (E7), fixed 2026-12-22",
+  "attack_version": "19.1",
+  "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "excluded": {
+    "too_few_techniques": 219,
+    "cited_by_campaign": 9,
+    "several_groups": 29
+  },
+  "n_cases": {
+    "dev": 310,
+    "test": 262
+  },
+  "note": "ALREADY SEEN (E5 campaigns, E6 AnnoCTR reports): descriptive only",
+  "frozen": {
+    "beta": 0.0,
+    "w_sw": 1.0,
+    "w_prior": 1.0
+  },
+  "campaigns_21": {
+    "n": 21,
+    "tuned": {
+      "top1": 0.6666666666666666,
+      "top5": 0.7619047619047619,
+      "top10": 0.8571428571428571,
+      "mrr": 0.7109750566893424,
+      "median_rank": 1.0,
+      "top5_hits": 16
+    },
+    "e6": {
+      "top1": 0.6666666666666666,
+      "top5": 0.7619047619047619,
+      "top10": 0.8571428571428571,
+      "mrr": 0.7109750566893424,
+      "median_rank": 1.0,
+      "top5_hits": 16
+    },
+    "largest_profile": {
+      "top1": 0.0,
+      "top5": 0.23809523809523808,
+      "top10": 0.5714285714285714,
+      "mrr": 0.12340025767293225,
+      "median_rank": 9.0,
+      "top5_hits": 5
+    }
+  },
+  "annoctr_19": {
+    "n": 19,
+    "tuned": {
+      "top1": 0.2631578947368421,
+      "top5": 0.3684210526315789,
+      "top10": 0.3684210526315789,
+      "mrr": 0.33804770691846786,
+      "median_rank": 19.0,
+      "top5_hits": 7
+    },
+    "e6": {
+      "top1": 0.2631578947368421,
+      "top5": 0.3684210526315789,
+      "top10": 0.3684210526315789,
+      "mrr": 0.33804770691846786,
+      "median_rank": 19.0,
+      "top5_hits": 7
+    },
+    "largest_profile": {
+      "top1": 0.0,
+      "top5": 0.15789473684210525,
+      "top10": 0.2631578947368421,
+      "mrr": 0.0865194056173339,
+      "median_rank": 36.0,
+      "top5_hits": 3
+    }
+  }
+}

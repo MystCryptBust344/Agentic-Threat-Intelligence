@@ -347,6 +347,72 @@ def test_campaign_attribution_helpers(cat):
     assert binom_sf(2, 3, 0.5) == pytest.approx(0.5)
 
 
+def test_campaign_attribution_v2(cat):
+    """analysis_campaigns_v2.py (E6): reproduces E5 at p_off 0.25, C4 half matches, software term, tests."""
+    from attribution import KillChainBelief
+    import analysis_campaigns_v2 as V
+    masks = build_technique_masks(cat)
+    T = cat.T
+    rel = V.half_matches(["T1", "T1.001", "T1.002", "T2"] + [""] * (T - 4))
+    assert sorted(rel[0]) == [1, 2] and rel[1] == [0] and rel[3] == []          # siblings 1, 2 not linked
+    prof = np.zeros((2, T), dtype=np.float32)
+    prof[0, 0] = 1.0
+    prof[1, 1] = 1.0
+    p4 = V.c4_profiles(prof, rel)
+    assert p4[0, 1] == p4[0, 2] == V.HALF and p4[1, 0] == V.HALF and p4[1, 2] == 0.0 and p4[0, 0] == 1.0
+    kn = V.Knowledge(cat, masks, cat.profiles, {0: {"s1"}}, ["s1", "s2"], rel, "test")
+    lik0, lik1 = kn.parts[False]
+    kcb = KillChainBelief(cat, list(range(cat.A)), masks)
+    assert np.allclose(0.75 * lik0 + 0.25 * lik1, kcb.lik[:, :-1], atol=1e-12)
+    sw = kn.sw_loglik(["s1"], 0.5)
+    assert sw[0] > sw[1]                                   # the only group listing s1 gains
+    e5 = V.score(kn, [0, 1, 2], [], V.VARIANTS["e5"])
+    assert np.allclose(e5, kcb.log_posterior(V.platform_counts(cat, [0, 1, 2]))[:-1] - kcb.log_prior[0])
+    r = V.mcnemar_one_sided(np.array([1, 1, 1, 0], bool), np.array([0, 0, 1, 1], bool))
+    assert (r["a_only"], r["b_only"]) == (2, 1) and r["p"] == pytest.approx(0.5)
+    from analysis_campaigns import binom_sf
+    assert V.poisson_binom_sf(3, [0.2] * 7) == pytest.approx(binom_sf(3, 7, 0.2))
+    assert V.poisson_binom_sf(1, [0.5, 0.25]) == pytest.approx(1 - 0.5 * 0.75)
+    h = V.holm({"a": 0.01, "b": 0.04, "c": 0.03})
+    assert h["a"] == pytest.approx(0.03) and h["c"] == pytest.approx(0.06) and h["b"] == pytest.approx(0.06)
+
+
+def test_campaign_attribution_v3(cat):
+    """analysis_campaigns_v3.py (E7): equals E6 at E6 settings, leave-one-report-out, split, smoothing."""
+    import analysis_campaigns_v2 as V2
+    import analysis_campaigns_v3 as V3
+    masks = build_technique_masks(cat)
+    rel = V2.half_matches([""] * cat.T)
+    software = ["s0", "s1", "s2"]
+    gsw = {0: {"s0"}, 1: {"s1", "s2"}}
+    bsw = np.zeros((cat.A, 3))
+    for a, ss in gsw.items():
+        for s in ss:
+            bsw[a, software.index(s)] = 1.0
+    prof = (cat.profiles > 0).astype(np.float64)
+    kn2 = V2.Knowledge(cat, masks, prof, gsw, software, rel, "test")
+    kn3 = V3.KnowledgeV3(cat, masks, rel, prof, bsw)
+    techs = [int(t) for t in np.nonzero(prof[0])[0][:3]]
+    s2 = V2.score(kn2, techs, ["s0", "s2"], V2.VARIANTS["new"])
+    s3 = V3.combine(kn3.terms(techs, [0, 2], 0.0), kn3.size, V3.E6_CONFIG)
+    assert np.allclose(s2, s3)
+    # leave one report out: a link cited only by report R disappears, one also cited elsewhere stays
+    t_only, t_both = techs[0], techs[1]
+    cd = {"gt": {(0, t_only): {"R"}, (0, t_both): {"R", "Q"}}, "gs": {(0, 0): {"R"}}}
+    kn = V3.case_knowledge(cat, masks, rel, cd, bsw, {"id": "R", "group": 0})
+    assert kn.prof[0, t_only] == 0 and kn.prof[0, t_both] == 1 and kn.sw_bin[0, 0] == 0
+    assert kn.prof[1].sum() == prof[1].sum()                         # other groups untouched
+    # split is a fixed function of the report name and gives both halves
+    names = [f"report {i}" for i in range(64)]
+    assert [V3.split_of(n) for n in names] == [V3.split_of(n) for n in names]
+    assert {V3.split_of(n) for n in names} == {"dev", "test"}
+    # neighbour mean: each group's single nearest neighbour
+    b = np.array([[1, 1, 0], [1, 1, 0], [0, 0, 1]], dtype=float)
+    nm = V3.neighbour_mean(b > 0, b, k=1)
+    assert np.allclose(nm[0], b[1]) and np.allclose(nm[1], b[0])
+    assert len(V3.CONFIGS) == 18 and V3.E6_CONFIG in V3.CONFIGS
+
+
 # ── DDQN ─────────────────────────────────────────────────────────────────────
 def test_masked_argmax_ignores_invalid_actions():
     q = torch.tensor([[1.0, 100.0, 2.0], [5.0, 4.0, 300.0]])
