@@ -1,0 +1,228 @@
+{
+  "seed": 0,
+  "method": "scratch",
+  "kg": false,
+  "best": {
+    "mean_return": -27.537782051282054,
+    "breach_rate": 0.7666666666666667,
+    "step": 80000
+  },
+  "curve": [
+    {
+      "step": 10000,
+      "eps": 0.81,
+      "mean_return": -35.75846794871795,
+      "breach_rate": 0.9666666666666667,
+      "invalid_actions": 0,
+      "train_return_last20": -30.30653846153846,
+      "elapsed_s": 169.3
+    },
+    {
+      "step": 20000,
+      "eps": 0.62,
+      "mean_return": -33.62444230769231,
+      "breach_rate": 0.95,
+      "invalid_actions": 0,
+      "train_return_last20": -30.529134615384613,
+      "elapsed_s": 320.3
+    },
+    {
+      "step": 30000,
+      "eps": 0.43000000000000005,
+      "mean_return": -28.488025641025637,
+      "breach_rate": 0.8833333333333333,
+      "invalid_actions": 0,
+      "train_return_last20": -30.92001923076923,
+      "elapsed_s": 519.8
+    },
+    {
+      "step": 40000,
+      "eps": 0.24,
+      "mean_return": -30.49960897435897,
+      "breach_rate": 0.8833333333333333,
+      "invalid_actions": 0,
+      "train_return_last20": -32.72482692307692,
+      "elapsed_s": 714.7
+    },
+    {
+      "step": 50000,
+      "eps": 0.050000000000000044,
+      "mean_return": -31.538089743589747,
+      "breach_rate": 0.8833333333333333,
+      "invalid_actions": 0,
+      "train_return_last20": -29.363403846153847,
+      "elapsed_s": 919.4
+    },
+    {
+      "step": 60000,
+      "eps": 0.05,
+      "mean_return": -30.360102564102572,
+      "breach_rate": 0.8833333333333333,
+      "invalid_actions": 0,
+      "train_return_last20": -30.448615384615387,
+      "elapsed_s": 1119.5
+    },
+    {
+      "step": 70000,
+      "eps": 0.05,
+      "mean_return": -29.89620512820513,
+      "breach_rate": 0.8833333333333333,
+      "invalid_actions": 0,
+      "train_return_last20": -29.73301923076923,
+      "elapsed_s": 1322.5
+    },
+    {
+      "step": 80000,
+      "eps": 0.05,
+      "mean_return": -27.537782051282054,
+      "breach_rate": 0.7666666666666667,
+      "invalid_actions": 0,
+      "train_return_last20": -29.954884615384618,
+      "elapsed_s": 1529.0
+    },
+    {
+      "step": 90000,
+      "eps": 0.05,
+      "mean_return": -28.24353205128205,
+      "breach_rate": 0.8333333333333334,
+      "invalid_actions": 0,
+      "train_return_last20": -30.198403846153845,
+      "elapsed_s": 1730.0
+    },
+    {
+      "step": 100000,
+      "eps": 0.05,
+      "mean_return": -28.83949358974359,
+      "breach_rate": 0.9166666666666666,
+      "invalid_actions": 0,
+      "train_return_last20": -30.818788461538464,
+      "elapsed_s": 1905.3
+    }
+  ],
+  "validation_references": {
+    "harden_2u1c": {
+      "mean_return": -24.657243589743587,
+      "breach_rate": 0.8
+    },
+    "harden_ahead_greedy": {
+      "mean_return": -26.57346153846154,
+      "breach_rate": 0.8333333333333334
+    }
+  },
+  "schedule_config": {
+    "total_steps": 100000,
+    "lr": 0.0005,
+    "finetune_lr": 0.0001,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_fraction": 0.5,
+    "ft_eps_start": 0.1,
+    "ft_eps_end": 0.02,
+    "teacher": "harden_2u1c",
+    "demo_episodes": 400,
+    "pretrain_updates": 10000,
+    "margin": 0.8,
+    "lam": 1.0,
+    "demo_fraction": 0.25,
+    "val_episodes": 60,
+    "eval_every": 10000
+  },
+  "train_config": {
+    "total_steps": 150000,
+    "learning_starts": 2000,
+    "batch_size": 128,
+    "gamma": 0.97,
+    "lr": 0.0005,
+    "hidden": [
+      256,
+      256
+    ],
+    "replay_size": 100000,
+    "target_sync_every": 1000,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_fraction": 0.6,
+    "grad_clip": 10.0,
+    "eval_every": 10000,
+    "eval_episodes": 30,
+    "train_every": 1
+  },
+  "env_config": {
+    "subnet_sizes": [
+      8,
+      5,
+      2
+    ],
+    "subnet_names": [
+      "user",
+      "server",
+      "critical"
+    ],
+    "subnet_criticality": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "subnet_platform_probs": [
+      [
+        0.7,
+        0.05,
+        0.25
+      ],
+      [
+        0.45,
+        0.55,
+        0.0
+      ],
+      [
+        0.5,
+        0.5,
+        0.0
+      ]
+    ],
+    "links_per_lower_host": [
+      1,
+      2
+    ],
+    "horizon": 60,
+    "p_success": 0.75,
+    "mitigation_efficacy": 0.85,
+    "p_off_profile": 0.1,
+    "p_random_host": 0.2,
+    "attacker_actions_per_step": 2,
+    "p_detect": 0.3,
+    "p_detect_monitored": 0.9,
+    "p_false_alert": 0.15,
+    "mitigation_budget": 3,
+    "monitor_budget": 5,
+    "max_isolated_fraction": 0.3,
+    "allow_isolate_critical": false,
+    "restore_steps": 6,
+    "restore_budget": 3,
+    "disruption_by_criticality": true,
+    "w_compromise": 0.7,
+    "w_disruption": 0.2,
+    "w_action_cost": 0.1,
+    "cost_mitigation": 1.0,
+    "cost_isolate": 0.3,
+    "cost_restore": 0.5,
+    "cost_monitor": 0.2,
+    "stage_compromise": [
+      0.0,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      1.0
+    ],
+    "belief_epsilon": 0.25,
+    "belief_prior_unknown": 0.2,
+    "features": "full"
+  },
+  "episodes": 2414,
+  "minutes": 31.8,
+  "env": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu"
+  }
+}

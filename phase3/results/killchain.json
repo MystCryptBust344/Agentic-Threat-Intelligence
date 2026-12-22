@@ -1,0 +1,300 @@
+{
+  "seeds": "fresh test seeds 4000000000000 + i",
+  "A": {
+    "accuracy_train_actors": {
+      "env_belief": {
+        "10": {
+          "top1": 0.45666666666666667,
+          "top5": 0.6933333333333334,
+          "n": 300
+        },
+        "20": {
+          "top1": 0.5233333333333333,
+          "top5": 0.76,
+          "n": 300
+        },
+        "end": {
+          "top1": 0.62,
+          "top5": 0.7933333333333333,
+          "n": 300
+        }
+      },
+      "killchain": {
+        "10": {
+          "top1": 0.61,
+          "top5": 0.8666666666666667,
+          "n": 300
+        },
+        "20": {
+          "top1": 0.7966666666666666,
+          "top5": 0.96,
+          "n": 300
+        },
+        "end": {
+          "top1": 0.9333333333333333,
+          "top5": 0.9933333333333333,
+          "n": 300
+        }
+      }
+    },
+    "A1": {
+      "killchain_top1_end": 0.9333333333333333,
+      "env_top1_end": 0.62,
+      "mcnemar_b_kc_only": 95,
+      "mcnemar_c_env_only": 1,
+      "p": 2.4486242498060206e-27,
+      "met": true
+    },
+    "A2": {
+      "auroc": 0.8568444444444444,
+      "threshold_from_tuning": 0.19776705825487356,
+      "detected_heldout": 0.4533333333333333,
+      "false_positive_train": 0.06
+    }
+  },
+  "B": {
+    "train_actors": {
+      "defenders": {
+        "greedy_coverage": {
+          "normalized_return": {
+            "mean": -0.46473525641025637,
+            "se": 0.00787826153029692
+          },
+          "breach_rate": {
+            "mean": 0.9566666666666667,
+            "se": 0.01177486063591281
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1c": {
+          "normalized_return": {
+            "mean": -0.4300084401709402,
+            "se": 0.007805332172818586
+          },
+          "breach_rate": {
+            "mean": 0.8166666666666667,
+            "se": 0.022377292466572503
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1s_greedy": {
+          "normalized_return": {
+            "mean": -0.42880993589743593,
+            "se": 0.00832663210070303
+          },
+          "breach_rate": {
+            "mean": 0.8666666666666667,
+            "se": 0.01965892748731961
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1s_killchain": {
+          "normalized_return": {
+            "mean": -0.3933111111111111,
+            "se": 0.008266474406608512
+          },
+          "breach_rate": {
+            "mean": 0.8166666666666667,
+            "se": 0.022377292466572503
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1s_oracle": {
+          "normalized_return": {
+            "mean": -0.40755106837606836,
+            "se": 0.008658128400453822
+          },
+          "breach_rate": {
+            "mean": 0.8066666666666666,
+            "se": 0.02283835560647653
+          },
+          "invalid_actions": 0
+        },
+        "harden_ahead_belief": {
+          "normalized_return": {
+            "mean": -0.46099732905982915,
+            "se": 0.007649982341977366
+          },
+          "breach_rate": {
+            "mean": 0.89,
+            "se": 0.018094881849956345
+          },
+          "invalid_actions": 0
+        },
+        "harden_ahead_killchain": {
+          "normalized_return": {
+            "mean": -0.4409072649572649,
+            "se": 0.007859253449165248
+          },
+          "breach_rate": {
+            "mean": 0.85,
+            "se": 0.02064997347897266
+          },
+          "invalid_actions": 0
+        }
+      },
+      "tests": {
+        "G1": {
+          "comparison": "harden_2u1s_killchain vs harden_2u1s_greedy",
+          "paired": {
+            "mean_diff": 2.1299294871794876,
+            "t": 5.232787250589405,
+            "p": 3.148442227264932e-07,
+            "n": 300
+          },
+          "breach_rate_diff": -0.050000000000000044,
+          "p_holm": 6.296884454529864e-07,
+          "met": true
+        },
+        "G2": {
+          "comparison": "harden_2u1s_killchain vs harden_2u1c",
+          "paired": {
+            "mean_diff": 2.201839743589744,
+            "t": 5.589859941973838,
+            "p": 5.121819164671678e-08,
+            "n": 300
+          },
+          "breach_rate_diff": 0.0,
+          "p_holm": 1.5365457494015035e-07,
+          "met": true
+        },
+        "G3": {
+          "comparison": "harden_ahead_killchain vs harden_ahead_belief",
+          "paired": {
+            "mean_diff": 1.2054038461538459,
+            "t": 3.3137391487506553,
+            "p": 0.0010337779452014918,
+            "n": 300
+          },
+          "breach_rate_diff": -0.040000000000000036,
+          "p_holm": 0.0010337779452014918,
+          "met": true
+        }
+      }
+    },
+    "heldout_actors": {
+      "defenders": {
+        "greedy_coverage": {
+          "normalized_return": {
+            "mean": -0.4809217948717948,
+            "se": 0.007920755546608822
+          },
+          "breach_rate": {
+            "mean": 0.9533333333333334,
+            "se": 0.012198043717391773
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1c": {
+          "normalized_return": {
+            "mean": -0.43005940170940166,
+            "se": 0.008120286610538013
+          },
+          "breach_rate": {
+            "mean": 0.7733333333333333,
+            "se": 0.024212609617951835
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1s_greedy": {
+          "normalized_return": {
+            "mean": -0.4359961538461538,
+            "se": 0.008766198627154482
+          },
+          "breach_rate": {
+            "mean": 0.84,
+            "se": 0.02120137561006826
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1s_killchain": {
+          "normalized_return": {
+            "mean": -0.4232582264957264,
+            "se": 0.008470854030232585
+          },
+          "breach_rate": {
+            "mean": 0.8233333333333334,
+            "se": 0.022056142680706676
+          },
+          "invalid_actions": 0
+        },
+        "harden_2u1s_oracle": {
+          "normalized_return": {
+            "mean": -0.40814113247863254,
+            "se": 0.008379097732366633
+          },
+          "breach_rate": {
+            "mean": 0.8066666666666666,
+            "se": 0.02283835560647653
+          },
+          "invalid_actions": 0
+        },
+        "harden_ahead_belief": {
+          "normalized_return": {
+            "mean": -0.4726217948717948,
+            "se": 0.0075892512949748995
+          },
+          "breach_rate": {
+            "mean": 0.8966666666666666,
+            "se": 0.017603545131283895
+          },
+          "invalid_actions": 0
+        },
+        "harden_ahead_killchain": {
+          "normalized_return": {
+            "mean": -0.4652294871794872,
+            "se": 0.007269662835997956
+          },
+          "breach_rate": {
+            "mean": 0.89,
+            "se": 0.018094881849956345
+          },
+          "invalid_actions": 0
+        }
+      },
+      "tests": {
+        "G1": {
+          "comparison": "harden_2u1s_killchain vs harden_2u1s_greedy",
+          "paired": {
+            "mean_diff": 0.7642756410256414,
+            "t": 1.8779485684207546,
+            "p": 0.06136134299785669,
+            "n": 300
+          },
+          "breach_rate_diff": -0.016666666666666607,
+          "p_holm": 0.18408402899357007,
+          "met": false
+        },
+        "G2": {
+          "comparison": "harden_2u1s_killchain vs harden_2u1c",
+          "paired": {
+            "mean_diff": 0.408070512820513,
+            "t": 0.9675926546111008,
+            "p": 0.33402984107144856,
+            "n": 300
+          },
+          "breach_rate_diff": 0.050000000000000044,
+          "p_holm": 0.4761695007726884,
+          "met": false
+        },
+        "G3": {
+          "comparison": "harden_ahead_killchain vs harden_ahead_belief",
+          "paired": {
+            "mean_diff": 0.4435384615384616,
+            "t": 1.1821517661288083,
+            "p": 0.2380847503863442,
+            "n": 300
+          },
+          "breach_rate_diff": -0.006666666666666599,
+          "p_holm": 0.4761695007726884,
+          "met": false
+        }
+      }
+    }
+  },
+  "catalog_inputs": {
+    "snapshot_sha256": "0e862f1f9fc4e9e920e28dcc8dfea5de1f144f8301b8ee070315bb391f7eba93",
+    "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3"
+  },
+  "minutes": 7.1
+}

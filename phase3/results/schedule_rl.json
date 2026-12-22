@@ -1,0 +1,492 @@
+{
+  "kg_run": "sched_kg",
+  "nokg_run": "sched_nokg",
+  "env_config": {
+    "subnet_sizes": [
+      8,
+      5,
+      2
+    ],
+    "subnet_names": [
+      "user",
+      "server",
+      "critical"
+    ],
+    "subnet_criticality": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "subnet_platform_probs": [
+      [
+        0.7,
+        0.05,
+        0.25
+      ],
+      [
+        0.45,
+        0.55,
+        0.0
+      ],
+      [
+        0.5,
+        0.5,
+        0.0
+      ]
+    ],
+    "links_per_lower_host": [
+      1,
+      2
+    ],
+    "horizon": 60,
+    "p_success": 0.75,
+    "mitigation_efficacy": 0.85,
+    "p_off_profile": 0.1,
+    "p_random_host": 0.2,
+    "attacker_actions_per_step": 2,
+    "p_detect": 0.3,
+    "p_detect_monitored": 0.9,
+    "p_false_alert": 0.15,
+    "mitigation_budget": 3,
+    "monitor_budget": 5,
+    "max_isolated_fraction": 0.3,
+    "allow_isolate_critical": false,
+    "restore_steps": 6,
+    "restore_budget": 3,
+    "disruption_by_criticality": true,
+    "w_compromise": 0.7,
+    "w_disruption": 0.2,
+    "w_action_cost": 0.1,
+    "cost_mitigation": 1.0,
+    "cost_isolate": 0.3,
+    "cost_restore": 0.5,
+    "cost_monitor": 0.2,
+    "stage_compromise": [
+      0.0,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      1.0
+    ],
+    "belief_epsilon": 0.25,
+    "belief_prior_unknown": 0.2,
+    "features": "full"
+  },
+  "seeds": "test seeds 2*10**12 + i (evaluate.episode_plan)",
+  "sets": {
+    "train_actors": {
+      "episodes": 300,
+      "defenders": {
+        "greedy_coverage": {
+          "normalized_return": {
+            "mean": -0.4464215811965812,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.9233333333333333,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -26.78529487179487
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.07301638812266753,
+            "monitor": 0.048677592081778354,
+            "noop": 0.8052896316728866,
+            "restore": 0.07301638812266753
+          }
+        },
+        "harden_ahead_greedy": {
+          "normalized_return": {
+            "mean": -0.48901912393162394,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.9133333333333333,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -29.341147435897437
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.07477567298105683,
+            "monitor": 0.049850448654037885,
+            "noop": 0.8005982053838484,
+            "restore": 0.07477567298105683
+          }
+        },
+        "harden_ahead_belief": {
+          "normalized_return": {
+            "mean": -0.46346004273504265,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.8866666666666667,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -27.807602564102563
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.07111813512445674,
+            "monitor": 0.047412090082971155,
+            "noop": 0.8103516396681154,
+            "restore": 0.07111813512445674
+          }
+        },
+        "harden_2u1c": {
+          "normalized_return": {
+            "mean": -0.4281311965811966,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.7866666666666666,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -25.687871794871796
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.06660746003552398,
+            "monitor": 0.04440497335701599,
+            "noop": 0.822380106571936,
+            "restore": 0.06660746003552398
+          }
+        },
+        "rl_kg": {
+          "normalized_return": {
+            "mean": -0.4295438247863248,
+            "sd_over_seeds": 0.00153335150782708
+          },
+          "breach_rate": {
+            "mean": 0.7973333333333333,
+            "sd_over_seeds": 0.005333333333333329
+          },
+          "seed_mean_return": [
+            -25.676673076923077,
+            -25.90286538461538,
+            -25.73328205128205,
+            -25.86057692307692,
+            -25.689749999999997
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mit_critical_belief": 0.0003865423784249885,
+            "mit_critical_freq": 0.020813820376730147,
+            "mit_server_belief": 0.00019327118921249424,
+            "mit_server_freq": 0.00037167536387018124,
+            "mit_user_belief": 0.000178404174657687,
+            "mit_user_freq": 0.04495785201373712,
+            "monitor_critical": 0.04460104366442175,
+            "noop": 0.821595825342313,
+            "restore": 0.06690156549663262
+          },
+          "seeds": [
+            "seed0",
+            "seed1",
+            "seed2",
+            "seed3",
+            "seed4"
+          ]
+        },
+        "rl_nokg": {
+          "normalized_return": {
+            "mean": -0.4271986965811966,
+            "sd_over_seeds": 0.003222923877192118
+          },
+          "breach_rate": {
+            "mean": 0.798,
+            "sd_over_seeds": 0.015289793254906309
+          },
+          "seed_mean_return": [
+            -25.716570512820514,
+            -25.65546153846154,
+            -25.320326923076923,
+            -25.558307692307693,
+            -25.908942307692307
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mit_critical_freq": 0.02038734476641041,
+            "mit_server_freq": 0.0014931992903607332,
+            "mit_user_freq": 0.0446481371969249,
+            "monitor_critical": 0.044352454169130695,
+            "noop": 0.8225901833234772,
+            "restore": 0.06652868125369604
+          },
+          "seeds": [
+            "seed0",
+            "seed1",
+            "seed2",
+            "seed3",
+            "seed4"
+          ]
+        }
+      },
+      "tests": {
+        "S1": {
+          "comparison": "rl_kg vs harden_2u1c",
+          "paired_episodes": {
+            "mean_diff": -0.08475769230769242,
+            "t": -1.5352671502657576,
+            "p": 0.12577567883391516,
+            "n": 300
+          },
+          "seeds_better": 1,
+          "breach_rate_diff": 0.010666666666666713,
+          "met": false
+        },
+        "S2": {
+          "comparison": "rl_kg vs rl_nokg",
+          "paired_episodes": {
+            "mean_diff": -0.14070769230769234,
+            "t": -1.0639051015955485,
+            "p": 0.28823013673101316,
+            "n": 300
+          },
+          "welch_seed_means": {
+            "mean_diff": -0.1407076923076893,
+            "t": -1.3141321991163681,
+            "p": 0.23901598753611328,
+            "n": [
+              5,
+              5
+            ]
+          },
+          "breach_rate_diff": -0.0006666666666667043,
+          "met": false
+        },
+        "S3": {
+          "comparison": "rl_kg vs harden_ahead_belief",
+          "paired_episodes": {
+            "mean_diff": 2.0349730769230776,
+            "t": 4.067377303845049,
+            "p": 6.087247939233188e-05,
+            "n": 300
+          },
+          "breach_rate_diff": -0.08933333333333338
+        },
+        "extra_rl_nokg_vs_harden_2u1c": {
+          "paired_episodes": {
+            "mean_diff": 0.055949999999999944,
+            "t": 0.40536227125174235,
+            "p": 0.68550113022222,
+            "n": 300
+          }
+        }
+      }
+    },
+    "heldout_actors": {
+      "episodes": 300,
+      "defenders": {
+        "greedy_coverage": {
+          "normalized_return": {
+            "mean": -0.47705576923076926,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.9566666666666667,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -28.623346153846153
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.07693622841511369,
+            "monitor": 0.05129081894340913,
+            "noop": 0.7948367242263635,
+            "restore": 0.07693622841511369
+          }
+        },
+        "harden_ahead_greedy": {
+          "normalized_return": {
+            "mean": -0.48189059829059827,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.9,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -28.913435897435896
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.0730816077953715,
+            "monitor": 0.048721071863580996,
+            "noop": 0.805115712545676,
+            "restore": 0.0730816077953715
+          }
+        },
+        "harden_ahead_belief": {
+          "normalized_return": {
+            "mean": -0.4580307692307692,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.8733333333333333,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -27.481846153846153
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.06927873142945117,
+            "monitor": 0.04618582095296744,
+            "noop": 0.8152567161881302,
+            "restore": 0.06927873142945117
+          }
+        },
+        "harden_2u1c": {
+          "normalized_return": {
+            "mean": -0.4333788461538461,
+            "sd_over_seeds": 0.0
+          },
+          "breach_rate": {
+            "mean": 0.8366666666666667,
+            "sd_over_seeds": 0.0
+          },
+          "seed_mean_return": [
+            -26.00273076923077
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mitigate": 0.06647953907519574,
+            "monitor": 0.044319692716797164,
+            "noop": 0.8227212291328113,
+            "restore": 0.06647953907519574
+          }
+        },
+        "rl_kg": {
+          "normalized_return": {
+            "mean": -0.43465072649572645,
+            "sd_over_seeds": 0.0024540472479574666
+          },
+          "breach_rate": {
+            "mean": 0.8393333333333334,
+            "sd_over_seeds": 0.010624918300339504
+          },
+          "seed_mean_return": [
+            -26.22351282051282,
+            -26.0599358974359,
+            -26.12909615384615,
+            -26.177448717948717,
+            -25.805224358974357
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mit_critical_belief": 0.0002671653753673524,
+            "mit_critical_freq": 0.020809214236946004,
+            "mit_server_belief": 0.00032653545878231957,
+            "mit_server_freq": 0.00037106302134354497,
+            "mit_user_belief": 0.00019295277109864338,
+            "mit_user_freq": 0.04482441297830023,
+            "monitor_critical": 0.0445275625612254,
+            "noop": 0.8218897497550984,
+            "restore": 0.0667913438418381
+          },
+          "seeds": [
+            "seed0",
+            "seed1",
+            "seed2",
+            "seed3",
+            "seed4"
+          ]
+        },
+        "rl_nokg": {
+          "normalized_return": {
+            "mean": -0.4397500726495726,
+            "sd_over_seeds": 0.0025291400455212387
+          },
+          "breach_rate": {
+            "mean": 0.848,
+            "sd_over_seeds": 0.006182412330330485
+          },
+          "seed_mean_return": [
+            -26.362019230769228,
+            -26.18704487179487,
+            -26.58270641025641,
+            -26.26233974358974,
+            -26.530911538461538
+          ],
+          "invalid_actions": 0,
+          "action_share": {
+            "mit_critical_freq": 0.020775165871085893,
+            "mit_server_freq": 0.001396019093938575,
+            "mit_user_freq": 0.04537812603200336,
+            "monitor_critical": 0.044972830166021195,
+            "noop": 0.8199435587979225,
+            "restore": 0.0675343000390285
+          },
+          "seeds": [
+            "seed0",
+            "seed1",
+            "seed2",
+            "seed3",
+            "seed4"
+          ]
+        }
+      },
+      "tests": {
+        "S1": {
+          "comparison": "rl_kg vs harden_2u1c",
+          "paired_episodes": {
+            "mean_diff": -0.07631282051282037,
+            "t": -0.9378571120511578,
+            "p": 0.3490747848068806,
+            "n": 300
+          },
+          "seeds_better": 1,
+          "breach_rate_diff": 0.002666666666666706,
+          "met": false
+        },
+        "S2": {
+          "comparison": "rl_kg vs rl_nokg",
+          "paired_episodes": {
+            "mean_diff": 0.30596076923076904,
+            "t": 2.4087925861833086,
+            "p": 0.016610055998733907,
+            "n": 300
+          },
+          "welch_seed_means": {
+            "mean_diff": 0.30596076923076865,
+            "t": 2.894029623042441,
+            "p": 0.020093939320279766,
+            "n": [
+              5,
+              5
+            ]
+          },
+          "breach_rate_diff": -0.008666666666666711,
+          "met": true
+        },
+        "S3": {
+          "comparison": "rl_kg vs harden_ahead_belief",
+          "paired_episodes": {
+            "mean_diff": 1.4028025641025645,
+            "t": 2.711414723885527,
+            "p": 0.007087211811910233,
+            "n": 300
+          },
+          "breach_rate_diff": -0.03399999999999992
+        },
+        "extra_rl_nokg_vs_harden_2u1c": {
+          "paired_episodes": {
+            "mean_diff": -0.38227358974358944,
+            "t": -2.9126327772109555,
+            "p": 0.003853975952319016,
+            "n": 300
+          }
+        }
+      }
+    }
+  },
+  "minutes": 5.8
+}

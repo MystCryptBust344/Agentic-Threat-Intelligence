@@ -1,0 +1,1730 @@
+{
+  "preregistration": "PREREGISTRATION.md (E5), fixed 2026-12-22",
+  "hypotheses_known_groups": 151,
+  "attack_version": "19.1",
+  "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "n_campaigns_live": 56,
+  "excluded": {
+    "not_attributed": 31,
+    "group_not_in_catalog": 3,
+    "too_few_techniques": 1
+  },
+  "campaigns": [
+    {
+      "id": "C0011",
+      "name": "C0011",
+      "created": "2022-09-22T17:12:02.893Z",
+      "first_seen": "2021-12-01T06:00:00.000Z",
+      "groups": [
+        "Transparent Tribe"
+      ],
+      "n_techniques": 8
+    },
+    {
+      "id": "C0017",
+      "name": "C0017",
+      "created": "2022-12-01T15:40:34.011Z",
+      "first_seen": "2021-05-01T04:00:00.000Z",
+      "groups": [
+        "APT41"
+      ],
+      "n_techniques": 29
+    },
+    {
+      "id": "C0022",
+      "name": "Operation Dream Job",
+      "created": "2023-03-17T13:37:42.596Z",
+      "first_seen": "2019-09-01T04:00:00.000Z",
+      "groups": [
+        "Lazarus Group"
+      ],
+      "n_techniques": 55
+    },
+    {
+      "id": "C0023",
+      "name": "Operation Ghost",
+      "created": "2023-03-23T17:51:58.539Z",
+      "first_seen": "2013-09-01T04:00:00.000Z",
+      "groups": [
+        "APT29"
+      ],
+      "n_techniques": 8
+    },
+    {
+      "id": "C0024",
+      "name": "SolarWinds Compromise",
+      "created": "2023-03-24T14:59:26.744Z",
+      "first_seen": "2019-08-01T05:00:00.000Z",
+      "groups": [
+        "APT29"
+      ],
+      "n_techniques": 71
+    },
+    {
+      "id": "C0025",
+      "name": "2016 Ukraine Electric Power Attack",
+      "created": "2023-03-31T17:22:23.567Z",
+      "first_seen": "2016-12-01T05:00:00.000Z",
+      "groups": [
+        "Sandworm Team"
+      ],
+      "n_techniques": 21
+    },
+    {
+      "id": "C0027",
+      "name": "C0027",
+      "created": "2023-06-30T19:28:30.616Z",
+      "first_seen": "2022-06-01T04:00:00.000Z",
+      "groups": [
+        "Scattered Spider"
+      ],
+      "n_techniques": 28
+    },
+    {
+      "id": "C0028",
+      "name": "2015 Ukraine Electric Power Attack",
+      "created": "2023-09-27T13:11:52.340Z",
+      "first_seen": "2015-12-01T05:00:00.000Z",
+      "groups": [
+        "Sandworm Team"
+      ],
+      "n_techniques": 17
+    },
+    {
+      "id": "C0034",
+      "name": "2022 Ukraine Electric Power Attack",
+      "created": "2024-03-27T19:43:25.703Z",
+      "first_seen": "2022-06-01T04:00:00.000Z",
+      "groups": [
+        "Sandworm Team"
+      ],
+      "n_techniques": 10
+    },
+    {
+      "id": "C0035",
+      "name": "KV Botnet Activity",
+      "created": "2024-06-10T18:57:09.920Z",
+      "first_seen": "2022-10-01T04:00:00.000Z",
+      "groups": [
+        "Volt Typhoon"
+      ],
+      "n_techniques": 20
+    },
+    {
+      "id": "C0038",
+      "name": "HomeLand Justice",
+      "created": "2024-08-06T20:52:19.002Z",
+      "first_seen": "2021-05-01T04:00:00.000Z",
+      "groups": [
+        "VOID MANTICORE"
+      ],
+      "n_techniques": 25
+    },
+    {
+      "id": "C0039",
+      "name": "Versa Director Zero Day Exploitation",
+      "created": "2024-08-27T18:34:35.056Z",
+      "first_seen": "2024-06-01T06:00:00.000Z",
+      "groups": [
+        "Volt Typhoon"
+      ],
+      "n_techniques": 8
+    },
+    {
+      "id": "C0040",
+      "name": "APT41 DUST",
+      "created": "2024-09-16T09:05:01.249Z",
+      "first_seen": "2023-01-31T23:00:00.000Z",
+      "groups": [
+        "APT41"
+      ],
+      "n_techniques": 23
+    },
+    {
+      "id": "C0042",
+      "name": "Outer Space",
+      "created": "2024-11-21T21:08:27.153Z",
+      "first_seen": "2021-01-01T05:00:00.000Z",
+      "groups": [
+        "OilRig"
+      ],
+      "n_techniques": 8
+    },
+    {
+      "id": "C0044",
+      "name": "Juicy Mix",
+      "created": "2024-11-25T20:35:10.872Z",
+      "first_seen": "2022-01-01T05:00:00.000Z",
+      "groups": [
+        "OilRig"
+      ],
+      "n_techniques": 14
+    },
+    {
+      "id": "C0047",
+      "name": "RedDelta Modified PlugX Infection Chain Operations",
+      "created": "2025-01-14T22:38:27.986Z",
+      "first_seen": "2023-07-01T06:00:00.000Z",
+      "groups": [
+        "Mustang Panda"
+      ],
+      "n_techniques": 22
+    },
+    {
+      "id": "C0049",
+      "name": "Leviathan Australian Intrusions",
+      "created": "2025-02-03T19:41:59.392Z",
+      "first_seen": "2022-04-01T06:00:00.000Z",
+      "groups": [
+        "Leviathan"
+      ],
+      "n_techniques": 26
+    },
+    {
+      "id": "C0051",
+      "name": "APT28 Nearest Neighbor Campaign",
+      "created": "2025-02-25T17:11:53.066Z",
+      "first_seen": "2022-02-01T05:00:00.000Z",
+      "groups": [
+        "APT28"
+      ],
+      "n_techniques": 18
+    },
+    {
+      "id": "C0052",
+      "name": "SPACEHOP Activity",
+      "created": "2025-03-25T22:32:28.946Z",
+      "first_seen": "2019-01-01T05:00:00.000Z",
+      "groups": [
+        "Ke3chang",
+        "APT5"
+      ],
+      "n_techniques": 4
+    },
+    {
+      "id": "C0056",
+      "name": "RedPenguin",
+      "created": "2025-06-24T15:14:52.789Z",
+      "first_seen": "2024-07-01T04:00:00.000Z",
+      "groups": [
+        "UNC3886"
+      ],
+      "n_techniques": 26
+    },
+    {
+      "id": "C0060",
+      "name": "Operation AkaiRy\u016b",
+      "created": "2026-04-17T20:03:43.454Z",
+      "first_seen": "2004-06-01T04:00:00.000Z",
+      "groups": [
+        "MirrorFace"
+      ],
+      "n_techniques": 26
+    }
+  ],
+  "primary_all_techniques": {
+    "n": 21,
+    "chance_top5": 0.033112582781456956,
+    "killchain": {
+      "n": 21,
+      "top1": 0.14285714285714285,
+      "top5": 0.23809523809523808,
+      "top10": 0.3333333333333333,
+      "mrr": 0.2141532316112148,
+      "median_rank": 21.0,
+      "top5_hits": 5
+    },
+    "jaccard": {
+      "n": 21,
+      "top1": 0.09523809523809523,
+      "top5": 0.19047619047619047,
+      "top10": 0.23809523809523808,
+      "mrr": 0.1737116890782397,
+      "median_rank": 26.0,
+      "top5_hits": 4
+    },
+    "largest_profile": {
+      "n": 21,
+      "top1": 0.0,
+      "top5": 0.23809523809523808,
+      "top10": 0.5714285714285714,
+      "mrr": 0.12340025767293225,
+      "median_rank": 9.0,
+      "top5_hits": 5
+    },
+    "rows": [
+      {
+        "campaign": "C0011",
+        "name": "C0011",
+        "true_groups": [
+          "Transparent Tribe"
+        ],
+        "n_techniques": 8,
+        "in_profile": 6,
+        "rank_killchain": 7,
+        "rank_jaccard": 2,
+        "rank_largest_profile": 104,
+        "top3_killchain": [
+          "TA2541",
+          "FIN4",
+          "Confucius"
+        ]
+      },
+      {
+        "campaign": "C0017",
+        "name": "C0017",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 29,
+        "in_profile": 16,
+        "rank_killchain": 48,
+        "rank_jaccard": 22,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "GALLIUM",
+          "Volatile Cedar",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0022",
+        "name": "Operation Dream Job",
+        "true_groups": [
+          "Lazarus Group"
+        ],
+        "n_techniques": 55,
+        "in_profile": 29,
+        "rank_killchain": 44,
+        "rank_jaccard": 8,
+        "rank_largest_profile": 3,
+        "top3_killchain": [
+          "MirrorFace",
+          "RedEcho",
+          "EXOTIC LILY"
+        ]
+      },
+      {
+        "campaign": "C0023",
+        "name": "Operation Ghost",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 8,
+        "in_profile": 2,
+        "rank_killchain": 40,
+        "rank_jaccard": 59,
+        "rank_largest_profile": 15,
+        "top3_killchain": [
+          "Andariel",
+          "Metador",
+          "Rancor"
+        ]
+      },
+      {
+        "campaign": "C0024",
+        "name": "SolarWinds Compromise",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 71,
+        "in_profile": 22,
+        "rank_killchain": 21,
+        "rank_jaccard": 15,
+        "rank_largest_profile": 15,
+        "top3_killchain": [
+          "RedEcho",
+          "TA459",
+          "EXOTIC LILY"
+        ]
+      },
+      {
+        "campaign": "C0025",
+        "name": "2016 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 21,
+        "in_profile": 9,
+        "rank_killchain": 25,
+        "rank_jaccard": 37,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "RedEcho",
+          "Cleaver",
+          "GALLIUM"
+        ]
+      },
+      {
+        "campaign": "C0027",
+        "name": "C0027",
+        "true_groups": [
+          "Scattered Spider"
+        ],
+        "n_techniques": 28,
+        "in_profile": 14,
+        "rank_killchain": 10,
+        "rank_jaccard": 2,
+        "rank_largest_profile": 17,
+        "top3_killchain": [
+          "LAPSUS$",
+          "APT29",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0028",
+        "name": "2015 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 17,
+        "in_profile": 13,
+        "rank_killchain": 2,
+        "rank_jaccard": 21,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Wizard Spider",
+          "Sandworm Team",
+          "TA459"
+        ]
+      },
+      {
+        "campaign": "C0034",
+        "name": "2022 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 10,
+        "in_profile": 5,
+        "rank_killchain": 5,
+        "rank_jaccard": 36,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Storm-0501",
+          "Volatile Cedar",
+          "CURIUM"
+        ]
+      },
+      {
+        "campaign": "C0035",
+        "name": "KV Botnet Activity",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 20,
+        "in_profile": 7,
+        "rank_killchain": 56,
+        "rank_jaccard": 58,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "TeamTNT",
+          "Rocke",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0038",
+        "name": "HomeLand Justice",
+        "true_groups": [
+          "VOID MANTICORE"
+        ],
+        "n_techniques": 25,
+        "in_profile": 13,
+        "rank_killchain": 26,
+        "rank_jaccard": 21,
+        "rank_largest_profile": 18,
+        "top3_killchain": [
+          "Magic Hound",
+          "Volatile Cedar",
+          "BlackByte"
+        ]
+      },
+      {
+        "campaign": "C0039",
+        "name": "Versa Director Zero Day Exploitation",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 8,
+        "in_profile": 3,
+        "rank_killchain": 21,
+        "rank_jaccard": 64,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "APT39",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0040",
+        "name": "APT41 DUST",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 23,
+        "in_profile": 10,
+        "rank_killchain": 34,
+        "rank_jaccard": 33,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "Moses Staff",
+          "FIN6",
+          "Threat Group-3390"
+        ]
+      },
+      {
+        "campaign": "C0042",
+        "name": "Outer Space",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 8,
+        "in_profile": 5,
+        "rank_killchain": 34,
+        "rank_jaccard": 60,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Moonstone Sleet",
+          "Transparent Tribe",
+          "Malteiro"
+        ]
+      },
+      {
+        "campaign": "C0044",
+        "name": "Juicy Mix",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 14,
+        "in_profile": 9,
+        "rank_killchain": 13,
+        "rank_jaccard": 30,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Stealth Falcon",
+          "MuddyWater",
+          "Molerats"
+        ]
+      },
+      {
+        "campaign": "C0047",
+        "name": "RedDelta Modified PlugX Infection Chain Operations",
+        "true_groups": [
+          "Mustang Panda"
+        ],
+        "n_techniques": 22,
+        "in_profile": 16,
+        "rank_killchain": 18,
+        "rank_jaccard": 26,
+        "rank_largest_profile": 5,
+        "top3_killchain": [
+          "Sidewinder",
+          "EXOTIC LILY",
+          "APT-C-36"
+        ]
+      },
+      {
+        "campaign": "C0049",
+        "name": "Leviathan Australian Intrusions",
+        "true_groups": [
+          "Leviathan"
+        ],
+        "n_techniques": 26,
+        "in_profile": 6,
+        "rank_killchain": 51,
+        "rank_jaccard": 30,
+        "rank_largest_profile": 28,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "RedEcho",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0051",
+        "name": "APT28 Nearest Neighbor Campaign",
+        "true_groups": [
+          "APT28"
+        ],
+        "n_techniques": 18,
+        "in_profile": 10,
+        "rank_killchain": 1,
+        "rank_jaccard": 25,
+        "rank_largest_profile": 3,
+        "top3_killchain": [
+          "APT28",
+          "MirrorFace",
+          "Agrius"
+        ]
+      },
+      {
+        "campaign": "C0052",
+        "name": "SPACEHOP Activity",
+        "true_groups": [
+          "Ke3chang",
+          "APT5"
+        ],
+        "n_techniques": 4,
+        "in_profile": 2,
+        "rank_killchain": 12,
+        "rank_jaccard": 53,
+        "rank_largest_profile": 33,
+        "top3_killchain": [
+          "Salt Typhoon",
+          "Rocke",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0056",
+        "name": "RedPenguin",
+        "true_groups": [
+          "UNC3886"
+        ],
+        "n_techniques": 26,
+        "in_profile": 13,
+        "rank_killchain": 1,
+        "rank_jaccard": 1,
+        "rank_largest_profile": 29,
+        "top3_killchain": [
+          "UNC3886",
+          "RedEcho",
+          "APT12"
+        ]
+      },
+      {
+        "campaign": "C0060",
+        "name": "Operation AkaiRy\u016b",
+        "true_groups": [
+          "MirrorFace"
+        ],
+        "n_techniques": 26,
+        "in_profile": 15,
+        "rank_killchain": 1,
+        "rank_jaccard": 1,
+        "rank_largest_profile": 39,
+        "top3_killchain": [
+          "MirrorFace",
+          "RedEcho",
+          "FIN8"
+        ]
+      }
+    ],
+    "binomial_p_top5_vs_chance": 0.0005191616094618685
+  },
+  "secondary_not_in_profile": {
+    "n": 19,
+    "chance_top5": 0.033112582781456956,
+    "killchain": {
+      "n": 19,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.006730007251515408,
+      "median_rank": 151.0,
+      "top5_hits": 0
+    },
+    "jaccard": {
+      "n": 19,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.006622516556291391,
+      "median_rank": 151.0,
+      "top5_hits": 0
+    },
+    "largest_profile": {
+      "n": 19,
+      "top1": 0.0,
+      "top5": 0.2631578947368421,
+      "top10": 0.631578947368421,
+      "mrr": 0.13428878927437696,
+      "median_rank": 9.0,
+      "top5_hits": 5
+    },
+    "rows": [
+      {
+        "campaign": "C0017",
+        "name": "C0017",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "Lotus Blossom",
+          "Volatile Cedar",
+          "Mustang Panda"
+        ]
+      },
+      {
+        "campaign": "C0022",
+        "name": "Operation Dream Job",
+        "true_groups": [
+          "Lazarus Group"
+        ],
+        "n_techniques": 26,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 3,
+        "top3_killchain": [
+          "Storm-0501",
+          "MirrorFace",
+          "EXOTIC LILY"
+        ]
+      },
+      {
+        "campaign": "C0023",
+        "name": "Operation Ghost",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 6,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 15,
+        "top3_killchain": [
+          "Andariel",
+          "TA551",
+          "Aquatic Panda"
+        ]
+      },
+      {
+        "campaign": "C0024",
+        "name": "SolarWinds Compromise",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 49,
+        "in_profile": 0,
+        "rank_killchain": 150,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 15,
+        "top3_killchain": [
+          "RedEcho",
+          "TA459",
+          "EXOTIC LILY"
+        ]
+      },
+      {
+        "campaign": "C0025",
+        "name": "2016 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 12,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "DarkVishnya",
+          "RedEcho",
+          "HAFNIUM"
+        ]
+      },
+      {
+        "campaign": "C0027",
+        "name": "C0027",
+        "true_groups": [
+          "Scattered Spider"
+        ],
+        "n_techniques": 14,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 17,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "BlackTech",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0028",
+        "name": "2015 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 4,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "BlackByte",
+          "Wizard Spider",
+          "Gamaredon Group"
+        ]
+      },
+      {
+        "campaign": "C0034",
+        "name": "2022 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 5,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Storm-0501",
+          "VOID MANTICORE",
+          "Cinnamon Tempest"
+        ]
+      },
+      {
+        "campaign": "C0035",
+        "name": "KV Botnet Activity",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "TeamTNT",
+          "EXOTIC LILY",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0038",
+        "name": "HomeLand Justice",
+        "true_groups": [
+          "VOID MANTICORE"
+        ],
+        "n_techniques": 12,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 18,
+        "top3_killchain": [
+          "Magic Hound",
+          "Agrius",
+          "Volatile Cedar"
+        ]
+      },
+      {
+        "campaign": "C0039",
+        "name": "Versa Director Zero Day Exploitation",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 5,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "Storm-1811",
+          "APT42",
+          "APT39"
+        ]
+      },
+      {
+        "campaign": "C0040",
+        "name": "APT41 DUST",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "Moses Staff",
+          "Threat Group-3390",
+          "Volatile Cedar"
+        ]
+      },
+      {
+        "campaign": "C0042",
+        "name": "Outer Space",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 3,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Moonstone Sleet",
+          "Fox Kitten",
+          "APT38"
+        ]
+      },
+      {
+        "campaign": "C0044",
+        "name": "Juicy Mix",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 5,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 9,
+        "top3_killchain": [
+          "Volt Typhoon",
+          "Sidewinder",
+          "MuddyWater"
+        ]
+      },
+      {
+        "campaign": "C0047",
+        "name": "RedDelta Modified PlugX Infection Chain Operations",
+        "true_groups": [
+          "Mustang Panda"
+        ],
+        "n_techniques": 6,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 5,
+        "top3_killchain": [
+          "APT-C-36",
+          "ZIRCONIUM",
+          "Rancor"
+        ]
+      },
+      {
+        "campaign": "C0049",
+        "name": "Leviathan Australian Intrusions",
+        "true_groups": [
+          "Leviathan"
+        ],
+        "n_techniques": 20,
+        "in_profile": 0,
+        "rank_killchain": 116,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 28,
+        "top3_killchain": [
+          "RedEcho",
+          "EXOTIC LILY",
+          "TA459"
+        ]
+      },
+      {
+        "campaign": "C0051",
+        "name": "APT28 Nearest Neighbor Campaign",
+        "true_groups": [
+          "APT28"
+        ],
+        "n_techniques": 8,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 3,
+        "top3_killchain": [
+          "Magic Hound",
+          "MirrorFace",
+          "VOID MANTICORE"
+        ]
+      },
+      {
+        "campaign": "C0056",
+        "name": "RedPenguin",
+        "true_groups": [
+          "UNC3886"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 29,
+        "top3_killchain": [
+          "Higaisa",
+          "APT19",
+          "TA2541"
+        ]
+      },
+      {
+        "campaign": "C0060",
+        "name": "Operation AkaiRy\u016b",
+        "true_groups": [
+          "MirrorFace"
+        ],
+        "n_techniques": 11,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 39,
+        "top3_killchain": [
+          "MuddyWater",
+          "APT38",
+          "RedEcho"
+        ]
+      }
+    ],
+    "binomial_p_top5_vs_chance": 1.0
+  },
+  "secondary_dated_profiles": {
+    "n": 21,
+    "chance_top5": 0.033112582781456956,
+    "killchain": {
+      "n": 21,
+      "top1": 0.14285714285714285,
+      "top5": 0.23809523809523808,
+      "top10": 0.38095238095238093,
+      "mrr": 0.21544564516705883,
+      "median_rank": 25.0,
+      "top5_hits": 5
+    },
+    "jaccard": {
+      "n": 21,
+      "top1": 0.09523809523809523,
+      "top5": 0.23809523809523808,
+      "top10": 0.2857142857142857,
+      "mrr": 0.17472870999845846,
+      "median_rank": 26.0,
+      "top5_hits": 5
+    },
+    "largest_profile": {
+      "n": 21,
+      "top1": 0.047619047619047616,
+      "top5": 0.23809523809523808,
+      "top10": 0.42857142857142855,
+      "mrr": 0.14568071524107212,
+      "median_rank": 12.0,
+      "top5_hits": 5
+    },
+    "rows": [
+      {
+        "campaign": "C0011",
+        "name": "C0011",
+        "true_groups": [
+          "Transparent Tribe"
+        ],
+        "n_techniques": 8,
+        "in_profile": 6,
+        "rank_killchain": 7,
+        "rank_jaccard": 2,
+        "rank_largest_profile": 69,
+        "top3_killchain": [
+          "FIN4",
+          "Confucius",
+          "LazyScripter"
+        ]
+      },
+      {
+        "campaign": "C0017",
+        "name": "C0017",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 29,
+        "in_profile": 14,
+        "rank_killchain": 90,
+        "rank_jaccard": 5,
+        "rank_largest_profile": 8,
+        "top3_killchain": [
+          "GALLIUM",
+          "Volatile Cedar",
+          "Mustard Tempest"
+        ]
+      },
+      {
+        "campaign": "C0022",
+        "name": "Operation Dream Job",
+        "true_groups": [
+          "Lazarus Group"
+        ],
+        "n_techniques": 55,
+        "in_profile": 29,
+        "rank_killchain": 72,
+        "rank_jaccard": 3,
+        "rank_largest_profile": 1,
+        "top3_killchain": [
+          "BlackByte",
+          "Mustard Tempest",
+          "Volt Typhoon"
+        ]
+      },
+      {
+        "campaign": "C0023",
+        "name": "Operation Ghost",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 8,
+        "in_profile": 2,
+        "rank_killchain": 55,
+        "rank_jaccard": 33,
+        "rank_largest_profile": 19,
+        "top3_killchain": [
+          "Andariel",
+          "Leviathan",
+          "TA551"
+        ]
+      },
+      {
+        "campaign": "C0024",
+        "name": "SolarWinds Compromise",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 71,
+        "in_profile": 11,
+        "rank_killchain": 70,
+        "rank_jaccard": 41,
+        "rank_largest_profile": 19,
+        "top3_killchain": [
+          "BlackByte",
+          "Mustard Tempest",
+          "Volt Typhoon"
+        ]
+      },
+      {
+        "campaign": "C0025",
+        "name": "2016 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 21,
+        "in_profile": 9,
+        "rank_killchain": 48,
+        "rank_jaccard": 14,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "GALLIUM",
+          "BlackByte",
+          "Mustard Tempest"
+        ]
+      },
+      {
+        "campaign": "C0027",
+        "name": "C0027",
+        "true_groups": [
+          "Scattered Spider"
+        ],
+        "n_techniques": 28,
+        "in_profile": 0,
+        "rank_killchain": 38,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 151,
+        "top3_killchain": [
+          "APT29",
+          "LAPSUS$",
+          "BlackByte"
+        ]
+      },
+      {
+        "campaign": "C0028",
+        "name": "2015 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 17,
+        "in_profile": 13,
+        "rank_killchain": 2,
+        "rank_jaccard": 12,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "Wizard Spider",
+          "Sandworm Team",
+          "Silence"
+        ]
+      },
+      {
+        "campaign": "C0034",
+        "name": "2022 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 10,
+        "in_profile": 4,
+        "rank_killchain": 34,
+        "rank_jaccard": 51,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "APT-C-36",
+          "APT38"
+        ]
+      },
+      {
+        "campaign": "C0035",
+        "name": "KV Botnet Activity",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 20,
+        "in_profile": 7,
+        "rank_killchain": 60,
+        "rank_jaccard": 51,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "TeamTNT",
+          "Rocke",
+          "Salt Typhoon"
+        ]
+      },
+      {
+        "campaign": "C0038",
+        "name": "HomeLand Justice",
+        "true_groups": [
+          "VOID MANTICORE"
+        ],
+        "n_techniques": 25,
+        "in_profile": 0,
+        "rank_killchain": 22,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 151,
+        "top3_killchain": [
+          "Magic Hound",
+          "Volatile Cedar",
+          "Sandworm Team"
+        ]
+      },
+      {
+        "campaign": "C0039",
+        "name": "Versa Director Zero Day Exploitation",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 8,
+        "in_profile": 3,
+        "rank_killchain": 16,
+        "rank_jaccard": 54,
+        "rank_largest_profile": 5,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "APT39",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0040",
+        "name": "APT41 DUST",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 23,
+        "in_profile": 10,
+        "rank_killchain": 43,
+        "rank_jaccard": 26,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "Moses Staff",
+          "FIN6",
+          "Threat Group-3390"
+        ]
+      },
+      {
+        "campaign": "C0042",
+        "name": "Outer Space",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 8,
+        "in_profile": 4,
+        "rank_killchain": 25,
+        "rank_jaccard": 55,
+        "rank_largest_profile": 12,
+        "top3_killchain": [
+          "Moonstone Sleet",
+          "Transparent Tribe",
+          "Malteiro"
+        ]
+      },
+      {
+        "campaign": "C0044",
+        "name": "Juicy Mix",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 14,
+        "in_profile": 8,
+        "rank_killchain": 10,
+        "rank_jaccard": 25,
+        "rank_largest_profile": 12,
+        "top3_killchain": [
+          "Stealth Falcon",
+          "WIRTE",
+          "MuddyWater"
+        ]
+      },
+      {
+        "campaign": "C0047",
+        "name": "RedDelta Modified PlugX Infection Chain Operations",
+        "true_groups": [
+          "Mustang Panda"
+        ],
+        "n_techniques": 22,
+        "in_profile": 13,
+        "rank_killchain": 3,
+        "rank_jaccard": 7,
+        "rank_largest_profile": 28,
+        "top3_killchain": [
+          "Sidewinder",
+          "EXOTIC LILY",
+          "Mustang Panda"
+        ]
+      },
+      {
+        "campaign": "C0049",
+        "name": "Leviathan Australian Intrusions",
+        "true_groups": [
+          "Leviathan"
+        ],
+        "n_techniques": 26,
+        "in_profile": 5,
+        "rank_killchain": 66,
+        "rank_jaccard": 31,
+        "rank_largest_profile": 29,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "Salt Typhoon",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0051",
+        "name": "APT28 Nearest Neighbor Campaign",
+        "true_groups": [
+          "APT28"
+        ],
+        "n_techniques": 18,
+        "in_profile": 10,
+        "rank_killchain": 1,
+        "rank_jaccard": 16,
+        "rank_largest_profile": 3,
+        "top3_killchain": [
+          "APT28",
+          "Agrius",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0052",
+        "name": "SPACEHOP Activity",
+        "true_groups": [
+          "Ke3chang",
+          "APT5"
+        ],
+        "n_techniques": 4,
+        "in_profile": 2,
+        "rank_killchain": 9,
+        "rank_jaccard": 47,
+        "rank_largest_profile": 27,
+        "top3_killchain": [
+          "Salt Typhoon",
+          "Rocke",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0056",
+        "name": "RedPenguin",
+        "true_groups": [
+          "UNC3886"
+        ],
+        "n_techniques": 26,
+        "in_profile": 13,
+        "rank_killchain": 1,
+        "rank_jaccard": 1,
+        "rank_largest_profile": 26,
+        "top3_killchain": [
+          "UNC3886",
+          "RedEcho",
+          "Contagious Interview"
+        ]
+      },
+      {
+        "campaign": "C0060",
+        "name": "Operation AkaiRy\u016b",
+        "true_groups": [
+          "MirrorFace"
+        ],
+        "n_techniques": 26,
+        "in_profile": 15,
+        "rank_killchain": 1,
+        "rank_jaccard": 1,
+        "rank_largest_profile": 37,
+        "top3_killchain": [
+          "MirrorFace",
+          "RedEcho",
+          "Cleaver"
+        ]
+      }
+    ],
+    "binomial_p_top5_vs_chance": 0.0005191616094618685
+  },
+  "secondary_dated_not_in_profile": {
+    "n": 19,
+    "chance_top5": 0.033112582781456956,
+    "killchain": {
+      "n": 19,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.00982810721079622,
+      "median_rank": 151.0,
+      "top5_hits": 0
+    },
+    "jaccard": {
+      "n": 19,
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.006622516556291391,
+      "median_rank": 151.0,
+      "top5_hits": 0
+    },
+    "largest_profile": {
+      "n": 19,
+      "top1": 0.05263157894736842,
+      "top5": 0.2631578947368421,
+      "top10": 0.47368421052631576,
+      "mrr": 0.15830343312643627,
+      "median_rank": 12.0,
+      "top5_hits": 5
+    },
+    "rows": [
+      {
+        "campaign": "C0017",
+        "name": "C0017",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 15,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 8,
+        "top3_killchain": [
+          "Volatile Cedar",
+          "GALLIUM",
+          "Mustard Tempest"
+        ]
+      },
+      {
+        "campaign": "C0022",
+        "name": "Operation Dream Job",
+        "true_groups": [
+          "Lazarus Group"
+        ],
+        "n_techniques": 26,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 1,
+        "top3_killchain": [
+          "EXOTIC LILY",
+          "BlackByte",
+          "TA577"
+        ]
+      },
+      {
+        "campaign": "C0023",
+        "name": "Operation Ghost",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 6,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 19,
+        "top3_killchain": [
+          "Andariel",
+          "Indrik Spider",
+          "TA551"
+        ]
+      },
+      {
+        "campaign": "C0024",
+        "name": "SolarWinds Compromise",
+        "true_groups": [
+          "APT29"
+        ],
+        "n_techniques": 60,
+        "in_profile": 0,
+        "rank_killchain": 127,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 19,
+        "top3_killchain": [
+          "BlackByte",
+          "Mustard Tempest",
+          "Volt Typhoon"
+        ]
+      },
+      {
+        "campaign": "C0025",
+        "name": "2016 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 12,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "DarkVishnya",
+          "HAFNIUM",
+          "Volt Typhoon"
+        ]
+      },
+      {
+        "campaign": "C0027",
+        "name": "C0027",
+        "true_groups": [
+          "Scattered Spider"
+        ],
+        "n_techniques": 28,
+        "in_profile": 0,
+        "rank_killchain": 38,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 151,
+        "top3_killchain": [
+          "APT29",
+          "LAPSUS$",
+          "BlackByte"
+        ]
+      },
+      {
+        "campaign": "C0028",
+        "name": "2015 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 4,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "Wizard Spider",
+          "Turla",
+          "TA2541"
+        ]
+      },
+      {
+        "campaign": "C0034",
+        "name": "2022 Ukraine Electric Power Attack",
+        "true_groups": [
+          "Sandworm Team"
+        ],
+        "n_techniques": 6,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 7,
+        "top3_killchain": [
+          "APT-C-36",
+          "BITTER",
+          "Higaisa"
+        ]
+      },
+      {
+        "campaign": "C0035",
+        "name": "KV Botnet Activity",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "TeamTNT",
+          "Windigo",
+          "TA577"
+        ]
+      },
+      {
+        "campaign": "C0038",
+        "name": "HomeLand Justice",
+        "true_groups": [
+          "VOID MANTICORE"
+        ],
+        "n_techniques": 25,
+        "in_profile": 0,
+        "rank_killchain": 22,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 151,
+        "top3_killchain": [
+          "Magic Hound",
+          "Volatile Cedar",
+          "Sandworm Team"
+        ]
+      },
+      {
+        "campaign": "C0039",
+        "name": "Versa Director Zero Day Exploitation",
+        "true_groups": [
+          "Volt Typhoon"
+        ],
+        "n_techniques": 5,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 5,
+        "top3_killchain": [
+          "APT39",
+          "Elderwood",
+          "Mustard Tempest"
+        ]
+      },
+      {
+        "campaign": "C0040",
+        "name": "APT41 DUST",
+        "true_groups": [
+          "APT41"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 4,
+        "top3_killchain": [
+          "Moses Staff",
+          "Threat Group-3390",
+          "Volatile Cedar"
+        ]
+      },
+      {
+        "campaign": "C0042",
+        "name": "Outer Space",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 4,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 12,
+        "top3_killchain": [
+          "Scattered Spider",
+          "Moonstone Sleet",
+          "Fox Kitten"
+        ]
+      },
+      {
+        "campaign": "C0044",
+        "name": "Juicy Mix",
+        "true_groups": [
+          "OilRig"
+        ],
+        "n_techniques": 6,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 12,
+        "top3_killchain": [
+          "Volt Typhoon",
+          "Sidewinder",
+          "Mustang Panda"
+        ]
+      },
+      {
+        "campaign": "C0047",
+        "name": "RedDelta Modified PlugX Infection Chain Operations",
+        "true_groups": [
+          "Mustang Panda"
+        ],
+        "n_techniques": 9,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 28,
+        "top3_killchain": [
+          "Rancor",
+          "TA505",
+          "ZIRCONIUM"
+        ]
+      },
+      {
+        "campaign": "C0049",
+        "name": "Leviathan Australian Intrusions",
+        "true_groups": [
+          "Leviathan"
+        ],
+        "n_techniques": 21,
+        "in_profile": 0,
+        "rank_killchain": 129,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 29,
+        "top3_killchain": [
+          "Salt Typhoon",
+          "Storm-1811",
+          "RedEcho"
+        ]
+      },
+      {
+        "campaign": "C0051",
+        "name": "APT28 Nearest Neighbor Campaign",
+        "true_groups": [
+          "APT28"
+        ],
+        "n_techniques": 8,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 3,
+        "top3_killchain": [
+          "Magic Hound",
+          "Lazarus Group",
+          "Moses Staff"
+        ]
+      },
+      {
+        "campaign": "C0056",
+        "name": "RedPenguin",
+        "true_groups": [
+          "UNC3886"
+        ],
+        "n_techniques": 13,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 26,
+        "top3_killchain": [
+          "Higaisa",
+          "WIRTE",
+          "APT19"
+        ]
+      },
+      {
+        "campaign": "C0060",
+        "name": "Operation AkaiRy\u016b",
+        "true_groups": [
+          "MirrorFace"
+        ],
+        "n_techniques": 11,
+        "in_profile": 0,
+        "rank_killchain": 151,
+        "rank_jaccard": 151,
+        "rank_largest_profile": 37,
+        "top3_killchain": [
+          "MuddyWater",
+          "APT38",
+          "Scattered Spider"
+        ]
+      }
+    ],
+    "binomial_p_top5_vs_chance": 1.0
+  },
+  "E5": {
+    "top5_hits": 5,
+    "n": 21,
+    "chance": 0.033112582781456956,
+    "p_raw": 0.0005191616094618685,
+    "note": "Holm over E1, E3, E5 is applied when all three are available"
+  }
+}

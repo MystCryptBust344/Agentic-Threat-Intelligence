@@ -1,0 +1,159 @@
+"""
+verify_results.py - check that the hand-written numbers in results/README.md match the result files.
+
+Each check recomputes a number from a results/*.json file, formats it the way the README writes it, and
+asserts that this exact text appears in the README. Exit code 1 and a list of mismatches if any fails.
+
+Usage:  python verify_results.py
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+import config as C
+
+R = C.RESULTS_DIR
+
+
+def load(name):
+    with open(os.path.join(R, name), encoding="utf-8") as f:
+        return json.load(f)
+
+
+def num(x, d=3, sign=False):
+    s = f"{x:+.{d}f}" if sign else f"{x:.{d}f}"
+    return s.replace("-", "−")
+
+
+def pct(x, d=1):
+    return f"{100 * x:.{d}f}%"
+
+
+def checks():
+    out = []
+    av = load("actor_value.json")["simulation"]
+    for setting in ("current", "scarce"):
+        st = av[setting]["sets"]["heldout_actors"]["policies"]
+        for p in ("restore_only", "greedy_coverage", "belief_greedy", "oracle_playbook"):
+            out.append((f"6c {setting} {p} return", num(st[p]["normalized_return"]["mean"])))
+    ha = load("harden_ahead.json")["sets"]
+    for s in ("train_actors", "heldout_actors"):
+        for d, v in ha[s]["defenders"].items():
+            out.append((f"6d {s} {d}", f"{num(v['normalized_return']['mean'])} / {pct(v['breach_rate']['mean'])}"))
+    out.append(("6d H1 held-out diff", num(ha["heldout_actors"]["tests"]["H1"]["return"]["mean_diff"], 2, True)))
+    sr = load("schedule_rl.json")["sets"]
+    for s in ("train_actors", "heldout_actors"):
+        for d, v in sr[s]["defenders"].items():
+            out.append((f"6e {s} {d}", f"{num(v['normalized_return']['mean'])} / {pct(v['breach_rate']['mean'])}"))
+    out.append(("6e S2 held-out diff", num(sr["heldout_actors"]["tests"]["S2"]["paired_episodes"]["mean_diff"], 2, True)))
+    kc = load("killchain.json")
+    a = kc["A"]["accuracy_train_actors"]
+    for m in ("env_belief", "killchain"):
+        for k in ("10", "20", "end"):
+            out.append((f"6g {m} n={k}", f"{pct(a[m][k]['top1'])} / {pct(a[m][k]['top5'])}"))
+    out.append(("6g A2 AUROC", f"{kc['A']['A2']['auroc']:.3f}"))
+    for s in ("train_actors", "heldout_actors"):
+        for k, t in kc["B"][s]["tests"].items():
+            out.append((f"6g {s} {k} diff", num(t["paired"]["mean_diff"], 2, True)))
+    a1 = kc["A"]["A1"]
+    out.append(("6g A1 McNemar counts", f"{a1['mcnemar_b_kc_only']} episodes correct only with the kill-chain belief, "
+                                        f"{a1['mcnemar_c_env_only']} only"))
+    sm = load("schedule_rl_main.json")["sets"]
+    for s in ("train_actors", "heldout_actors"):
+        for d, v in sm[s]["defenders"].items():
+            out.append((f"6f {s} {d}", f"{num(v['normalized_return']['mean'])} / {pct(v['breach_rate']['mean'])}"))
+        t = sm[s]["tests"]
+        for k in ("M1", "M2", "S1", "S2"):
+            out.append((f"6f {s} {k} diff", num(t[k]["paired_episodes"]["mean_diff"], 2, True)))
+        lo, hi = t["M1"]["diff_ci95"]
+        out.append((f"6f {s} M1 CI", f"[{num(lo, 2)}, {num(hi, 2)}]"))
+    ad = load("adaptive.json")["sets"]
+    hc = ad["heldout_actors"]["conditions"]
+    for n in hc["1.0"]:
+        out.append((f"6i heldout {n}", " | ".join(
+            f"{num(hc[ev][n]['normalized_return']['mean'])} / {pct(hc[ev][n]['breach_rate']['mean'])}"
+            for ev in ("0.0", "0.5", "1.0"))))
+    for s in ("train_actors", "heldout_actors"):
+        t = ad[s]["tests"]
+        lo, hi = t["R1"]["diff_ci95"]
+        out.append((f"6i {s} R1", f"{num(t['R1']['paired_episodes']['mean_diff'], 2, True)}, 95% CI "
+                                  f"[{num(lo, 2)}, {num(hi, 2)}]"))
+        out.append((f"6i {s} R2", num(t["R2"]["paired_episodes"]["mean_diff"], 2, True)))
+    for n, x in ad["heldout_actors"]["tests"]["R3"].items():
+        out.append((f"6i R3 {n}", num(x["return_change"]["mean_diff"], 2, True)))
+    cp = load("campaigns.json")
+    for key in ("primary_all_techniques", "secondary_not_in_profile", "secondary_dated_profiles",
+                "secondary_dated_not_in_profile"):
+        for m in ("killchain", "jaccard", "largest_profile"):
+            s = cp[key][m]
+            out.append((f"6j {key} {m}", f"{pct(s['top1'])} / {pct(s['top5'])} / {pct(s['top10'])} / {num(s['mrr'])}"))
+    e5 = cp["E5"]
+    out.append(("6j E5", f"{e5['top5_hits']} of {e5['n']} campaigns have the true group in the top 5 against "
+                         f"{pct(e5['chance'])} chance, p = {fmt_p(e5['p_raw'])}"))
+    fd = load("forecast_defence_dev.json")
+    for k, v in fd["per_k"].items():
+        s = v["summary"]
+        out.append((f"6k k={k}", f"| {k} | " + " | ".join(
+            f"{num(s[x]['return'], 2)} / {pct(s[x]['breach_rate'])}" for x in ("STALE", "BASELINE", "FORECAST", "ORACLE"))))
+    h = fd["headroom_oracle_vs_stale"]
+    out.append(("6k headroom", f"ORACLE − STALE = {num(h['mean_diff'], 2, True)} return/episode (SE {h['se']:.2f}), "
+                               f"one-sided p = {h['p_one_sided']:.2f}"))
+    for name, p, _, adj in holm_family():
+        out.append((f"Holm {name}", f"| {name} | {fmt_p(p)} | {fmt_p(adj)} |"))
+    return out
+
+
+def fmt_p(p):
+    if p < 1e-3:
+        m, e = f"{p:.1e}".split("e")
+        return f"{m}e{int(e)}"
+    return f"{p:.3f}"
+
+
+def holm_family():
+    """All pre-registered PRIMARY superiority tests, each on its primary set. Holm over m = 8.
+    M1 (6f) is a non-inferiority test decided by a confidence interval and is not in this family."""
+    ha = load("harden_ahead.json")["sets"]["heldout_actors"]["tests"]
+    sr = load("schedule_rl.json")["sets"]["heldout_actors"]["tests"]
+    sm = load("schedule_rl_main.json")["sets"]["heldout_actors"]["tests"]
+    kc = load("killchain.json")
+    fam = [
+        ("6d H1", ha["H1"]["return"]["p"], ha["H1"]["return"]["mean_diff"] > 0),
+        ("6e S1", sr["S1"]["paired_episodes"]["p"], sr["S1"]["paired_episodes"]["mean_diff"] > 0),
+        ("6e S2", sr["S2"]["paired_episodes"]["p"], sr["S2"]["paired_episodes"]["mean_diff"] > 0),
+        ("6f M2", sm["M2"]["paired_episodes"]["p"], sm["M2"]["paired_episodes"]["mean_diff"] > 0),
+        ("6f S1", sm["S1"]["paired_episodes"]["p"], sm["S1"]["paired_episodes"]["mean_diff"] > 0),
+        ("6f S2", sm["S2"]["paired_episodes"]["p"], sm["S2"]["paired_episodes"]["mean_diff"] > 0),
+        ("6g A1", kc["A"]["A1"]["p"], kc["A"]["A1"]["mcnemar_b_kc_only"] > kc["A"]["A1"]["mcnemar_c_env_only"]),
+        ("6g G1", kc["B"]["heldout_actors"]["tests"]["G1"]["paired"]["p"],
+         kc["B"]["heldout_actors"]["tests"]["G1"]["paired"]["mean_diff"] > 0),
+    ]
+    m = len(fam)
+    order = sorted(range(m), key=lambda i: fam[i][1])
+    adj, run = [0.0] * m, 0.0
+    for rank, i in enumerate(order):
+        run = max(run, min(1.0, (m - rank) * fam[i][1]))
+        adj[i] = run
+    return [(n, p, ok, adj[i]) for i, (n, p, ok) in enumerate(fam)]
+
+
+def main():
+    with open(os.path.join(R, "README.md"), encoding="utf-8") as f:
+        text = f.read()
+    if "--holm" in sys.argv:
+        for n, p, ok, a in holm_family():
+            print(f"{n}: p={p:.3g} holm={a:.3g} right_direction={ok}")
+    cs = checks()
+    flat = " ".join(text.split())  # README lines are wrapped; compare with whitespace collapsed
+    bad = [(n, s) for n, s in cs if " ".join(s.split()) not in flat]
+    print(f"{len(cs) - len(bad)} of {len(cs)} README numbers match the result files")
+    for n, s in bad:
+        print(f"  MISSING/MISMATCH: {n}: expected text '{s}'")
+    sys.exit(1 if bad else 0)
+
+
+if __name__ == "__main__":
+    main()

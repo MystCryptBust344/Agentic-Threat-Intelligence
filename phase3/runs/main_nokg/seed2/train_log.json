@@ -1,0 +1,240 @@
+{
+  "seed": 2,
+  "method": "dqfd",
+  "kg": false,
+  "setting": "current",
+  "best": {
+    "mean_return": -7.526538461538462,
+    "breach_rate": 0.0,
+    "step": 0
+  },
+  "curve": [
+    {
+      "step": 0,
+      "phase": "pretrained",
+      "mean_return": -7.526538461538462,
+      "breach_rate": 0.0,
+      "invalid_actions": 0
+    },
+    {
+      "step": 10000,
+      "eps": 0.092,
+      "mean_return": -7.604102564102565,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -7.892115384615384,
+      "elapsed_s": 294.0
+    },
+    {
+      "step": 20000,
+      "eps": 0.084,
+      "mean_return": -7.526538461538462,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -9.215096153846153,
+      "elapsed_s": 442.2
+    },
+    {
+      "step": 30000,
+      "eps": 0.07600000000000001,
+      "mean_return": -7.604102564102565,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -9.173557692307693,
+      "elapsed_s": 589.9
+    },
+    {
+      "step": 40000,
+      "eps": 0.068,
+      "mean_return": -7.693974358974359,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -10.170384615384616,
+      "elapsed_s": 737.8
+    },
+    {
+      "step": 50000,
+      "eps": 0.060000000000000005,
+      "mean_return": -7.880038461538462,
+      "breach_rate": 0.016666666666666666,
+      "invalid_actions": 0,
+      "train_return_last20": -10.621365384615386,
+      "elapsed_s": 885.1
+    },
+    {
+      "step": 60000,
+      "eps": 0.052000000000000005,
+      "mean_return": -7.628814102564104,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -9.82028846153846,
+      "elapsed_s": 1033.0
+    },
+    {
+      "step": 70000,
+      "eps": 0.044000000000000004,
+      "mean_return": -7.5720897435897445,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -9.393134615384614,
+      "elapsed_s": 1180.9
+    },
+    {
+      "step": 80000,
+      "eps": 0.036000000000000004,
+      "mean_return": -7.926705128205128,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -10.591365384615385,
+      "elapsed_s": 1329.0
+    },
+    {
+      "step": 90000,
+      "eps": 0.02800000000000001,
+      "mean_return": -8.053647435897435,
+      "breach_rate": 0.016666666666666666,
+      "invalid_actions": 0,
+      "train_return_last20": -9.341403846153847,
+      "elapsed_s": 1478.0
+    },
+    {
+      "step": 100000,
+      "eps": 0.020000000000000004,
+      "mean_return": -7.719525641025641,
+      "breach_rate": 0.0,
+      "invalid_actions": 0,
+      "train_return_last20": -9.068653846153845,
+      "elapsed_s": 1632.6
+    }
+  ],
+  "validation_references": {
+    "harden_2u1c": {
+      "mean_return": -8.370961538461538,
+      "breach_rate": 0.0
+    },
+    "harden_ahead_greedy": {
+      "mean_return": -8.78426282051282,
+      "breach_rate": 0.0
+    },
+    "harden_4u1s": {
+      "mean_return": -7.526538461538462,
+      "breach_rate": 0.0
+    }
+  },
+  "schedule_config": {
+    "total_steps": 100000,
+    "lr": 0.0005,
+    "finetune_lr": 0.0001,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_fraction": 0.5,
+    "ft_eps_start": 0.1,
+    "ft_eps_end": 0.02,
+    "teacher": "harden_4u1s",
+    "demo_episodes": 400,
+    "pretrain_updates": 10000,
+    "margin": 0.8,
+    "lam": 1.0,
+    "demo_fraction": 0.25,
+    "val_episodes": 60,
+    "eval_every": 10000
+  },
+  "train_config": {
+    "total_steps": 150000,
+    "learning_starts": 2000,
+    "batch_size": 128,
+    "gamma": 0.97,
+    "lr": 0.0005,
+    "hidden": [
+      256,
+      256
+    ],
+    "replay_size": 100000,
+    "target_sync_every": 1000,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_fraction": 0.6,
+    "grad_clip": 10.0,
+    "eval_every": 10000,
+    "eval_episodes": 30,
+    "train_every": 1
+  },
+  "env_config": {
+    "subnet_sizes": [
+      8,
+      5,
+      2
+    ],
+    "subnet_names": [
+      "user",
+      "server",
+      "critical"
+    ],
+    "subnet_criticality": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "subnet_platform_probs": [
+      [
+        0.7,
+        0.05,
+        0.25
+      ],
+      [
+        0.45,
+        0.55,
+        0.0
+      ],
+      [
+        0.5,
+        0.5,
+        0.0
+      ]
+    ],
+    "links_per_lower_host": [
+      1,
+      2
+    ],
+    "horizon": 60,
+    "p_success": 0.75,
+    "mitigation_efficacy": 0.6,
+    "p_off_profile": 0.25,
+    "p_random_host": 0.2,
+    "attacker_actions_per_step": 2,
+    "p_detect": 0.3,
+    "p_detect_monitored": 0.9,
+    "p_false_alert": 0.15,
+    "mitigation_budget": 6,
+    "monitor_budget": 5,
+    "max_isolated_fraction": 0.3,
+    "allow_isolate_critical": false,
+    "restore_steps": 6,
+    "restore_budget": null,
+    "disruption_by_criticality": true,
+    "w_compromise": 0.7,
+    "w_disruption": 0.2,
+    "w_action_cost": 0.1,
+    "cost_mitigation": 1.0,
+    "cost_isolate": 0.3,
+    "cost_restore": 0.5,
+    "cost_monitor": 0.2,
+    "stage_compromise": [
+      0.0,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      1.0
+    ],
+    "belief_epsilon": 0.25,
+    "belief_prior_unknown": 0.2,
+    "features": "full"
+  },
+  "episodes": 1677,
+  "minutes": 27.2,
+  "env": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu"
+  }
+}
