@@ -146,7 +146,9 @@ window or test seeds had already been seen at that point.
 | 2026-12-22 | **New section 10 (E6), improved real-campaign attribution**, requested by the user after E5. Four changes (C1–C4), every setting fixed before any code; new hypothesis family E6a–E6c, tested only on campaigns from ATT&CK releases after 19.1. E1, E3 and E5 and their family are unchanged. | E5 was met but low (14.3% top-1) and tied with the largest-profile rule at top 5 | **Yes for the 21 campaigns** (E5 results, the 57% off-profile rate and their software overlap had been seen), so they are reported only as "already seen". **No for the fresh test set** (not yet available or downloaded) |
 | 2026-12-22 | **E6 implementation details and one bug fix** (`phase3/analysis_campaigns_v2.py`). (a) The KillChainBelief likelihood is affine in p_off, so it is computed at 0 and 1 and interpolated; at 0.25 with E5 settings it equals E5 to 1e-16 (tested). (b) Technique frequencies stay from the plain profiles; C4 only changes the profile matrix. (c) Software background counts catalog groups only. (d) **Bug fix after the first development run:** groups with no known technique at the knowledge date were left as hypotheses, and the model scored them as generic attackers that outranked every real group (49 of 151 groups before 2022). They are now excluded, from the model and from both baselines, and chance = 5 / (groups with a known technique). This has no effect on the seen or fresh sets (every catalog group has 5 or more techniques in 19.1; seen results unchanged). (e) Development pseudo-campaigns need a group with at least one link before 2022. (f) Within a kill-chain step the profile mass is divided by max(n, 1), exactly as in KillChainBelief, so a group whose only match in a step is a C4 half match keeps half the mass (found by the unit test on fractional weights; all 19.1 weights are 1, so dev and seen results were identical before and after). No model setting in 10.2 was changed.
 | 2026-12-22 | **E6 fresh set changed to AnnoCTR reports** (decided by the user). Releases 19.2, 20.0 and 20.1 add no usable campaign (one new campaign, C0064, with no group). New fresh set, replacing 10.4's source: (a) **Reports:** AnnoCTR documents in `phase1/research/data/annoctr/AnnoCTR/linking_mitre_only/{train,dev,test}.jsonl` whose expert entity links name **exactly one** ATT&CK group (an `attack.mitre.org/groups/G...` link), which is in the 151-group catalog, and at least 3 techniques in the 19.1 catalog (`techniques/T.../[sub]` links). Software = the report's `software/S...` links that are 19.1 malware or tools. The report date is the `YYYY-MM-DD` in the document name; a report without one is excluded. A group named in a report is taken as its attribution; reports naming several groups are excluded. (b) **Knowledge per report:** only 19.1 group → technique and group → software links created **before the report date** (so MITRE adding links from the same report cannot help). Hypotheses = groups with at least one technique link before that date; a report whose group has none is excluded. Chance for E6a = 5 / (number of hypotheses), averaged over reports (exact Poisson-binomial tail). (c) Tests E6a–E6c, Holm, the 10-report minimum and the one-run rule are unchanged; results go to `results/campaigns_v2_fresh.json`. | MITRE has added too few campaigns since 19.1 | Partly: the count of reports meeting (a) (22, 16 groups, median 8 techniques, 13 with software) was seen; **no score of any model on any report had been computed** |
-| 2026-12-22 | **New section 11 (E7)**, requested by the user after E6 ("try to improve"): report-level leave-one-report-out cases from ATT&CK citations, hashed dev/test split, an 18-configuration grid tuned on dev only, and a new Holm family E7a–E7c on the test split. E1–E6 are unchanged. | E6b not met; the user wants a higher score | Counts only (609 group-report pairs with 3 or more techniques that no campaign cites; 412 with software); **no model scored on any of them**. The E6 per-case diagnosis (each hit had a software match; 89% of AnnoCTR techniques off-profile) had been seen | | (d): found in the development check, as section 10.3 intends | Yes for the 21 seen campaigns (run once before and once after the fix, identical); no for the fresh set |
+| 2026-12-22 | **New section 11 (E7)**, requested by the user after E6 ("try to improve"): report-level leave-one-report-out cases from ATT&CK citations, hashed dev/test split, an 18-configuration grid tuned on dev only, and a new Holm family E7a–E7c on the test split. E1–E6 are unchanged. | E6b not met; the user wants a higher score | Counts only (609 group-report pairs with 3 or more techniques that no campaign cites; 412 with software); **no model scored on any of them**. The E6 per-case diagnosis (each hit had a software match; 89% of AnnoCTR techniques off-profile) had been seen |
+| 2026-12-23 | **New section 12 (E8), simulator calibration**, requested by the team: attacker off-profile rate set to the observed real rates (0.57, 0.89), fresh seeds `8*10**12 + i`, calibration criteria K1–K2 and defence tests D1–D3. E1–E7 unchanged. | justify the simulator against real data | The calibration targets (57%, 89%, 5/21, 0/19) are from data already seen, used only to set and compare the simulator; **no simulation with seeds `8*10**12` had been run** |
+| 2026-12-23 | **E8 rates corrected before the test run.** A code check on tuning seeds (`10**12 + 90_000 + i`, 6 episodes) showed that `p_off_profile` is a per-attempt probability, while the real 57% / 89% are shares of **distinct** techniques. A sweep on the same tuning seeds (120 episodes per value) gave the distinct off-profile share the simulator actually produces: 0.0 → 37%, 0.10 → 53%, 0.20 → 60%, **0.25 (default) → 63%**, 0.5 → 72%, 1.0 → 84.5% (the maximum, because off-profile picks are frequency-weighted ATT&CK techniques that sometimes fall in the profile). So the rates are now matched on the same measure: conditions {0.25 (reference, 63%), **0.15** (≈ 57%, the campaigns; for K1), **1.0** (84.5%, the closest reachable to the AnnoCTR 89%; for K2)}. K1 and K2 compare at 0.15 and 1.0. **D1's primary rate is now 1.0** (the noisiest attacker; 0.15 is less noisy than the default), with 0.15 reported; D2 Holm is over 0.15 and 1.0. Seeds, defenders, evidence types and all other criteria are unchanged. | the planned rates did not measure the same thing as the real rates | No: only tuning seeds had been used; **no episode on seeds `8*10**12`** | | (d): found in the development check, as section 10.3 intends | Yes for the 21 seen campaigns (run once before and once after the fix, identical); no for the fresh set |
 
 ## 9. Planned files
 
@@ -186,6 +188,13 @@ window or test seeds had already been seen at that point.
   **E7b not met** by construction (tuned = E6, 0 discordant). With software 69.9% top-5 (n = 166),
   without 44.6% (n = 83). Seen sets with the frozen model: unchanged (76.2% on 21 campaigns, 36.8% on
   19 AnnoCTR reports).
+- **Done 2026-12-23 (section 12, E8):** `phase3/analysis_calibration.py`, `results/calibration.json`
+  (seeds `8*10**12`, used once, 44.6 min). Rates matched on distinct techniques (Deviations table).
+  **K1 not met** (simulated top-5 94.0% at the campaigns' 57% vs real 23.8%, interval
+  [10.6%, 45.1%]); **K2 met** (2.7% at 84% vs real 0%, interval [0%, 16.8%]). Outcome 2: simulated
+  attribution is an upper bound. **D1 met** at the primary rate 1.0 (−0.06, 95% CI [−0.56, 0.43];
+  breaches 0.1% vs 0.0%), narrowly not met at 0.15 (CI lower −1.10); **D2 met** at both (Holm
+  p ≤ 9.0e-173). See `phase3/results/README.md` 6n.
 
 ## 10. Improved attribution on real campaigns (E6), written 2026-12-22 before any code
 
@@ -342,3 +351,62 @@ frozen model on the 21 campaigns and the 19 AnnoCTR reports, labelled "already s
 **What would justify "about 60–70%":** only the test-split top-5 of the tuned model, in this
 leave-one-report-out setting. The dated AnnoCTR number (36.8%) stays the headline for unseen
 real reports with past-only knowledge.
+
+## 12. Calibrating the simulator to real attacker behaviour (E8), written 2026-12-23 before any code
+
+### 12.1 Why
+
+Simulated attribution (6g, 93.3% top-1) is far above the real-data results (6j: 23.8% top-5 on 21
+campaigns; 6l: 0% top-5 for the same model on 19 dated AnnoCTR reports). The team asked whether the
+simulator can be justified. The main known difference is one parameter: the simulated attacker
+picks a technique outside its ATT&CK profile with probability `p_off_profile` = 0.25, while the
+observed share of off-profile techniques is **57%** in the 21 campaigns (section 3; 6j) and **89%**
+in the 19 dated AnnoCTR reports (6l). Both rates come from data already seen; they are used only to
+set the simulator, never as test evidence.
+
+### 12.2 Design
+
+- **Conditions:** `p_off_profile` in {0.25 (reference), **0.57 (primary)**, 0.89}; every other
+  setting is the main ('current') environment, unchanged. No defender is retrained, and the
+  defenders' beliefs keep their own assumptions (KillChainBelief p_off 0.25, `belief_epsilon` 0.25):
+  the deployed models do not know the real rate.
+- **Seeds:** fresh `8*10**12 + i`, never used; 300 episodes per actor set, the same seeds and
+  attackers in every condition (paired). (`7*10**12` stays reserved for E3, which stop rule 1 ended.)
+- **Part A, attribution (training actors, greedy playbook, as in 6g):** at the end of each episode,
+  the true group's rank among the 121 training groups under KillChainBelief, from two kinds of
+  evidence: **(primary) campaign-like:** the set of distinct alerted techniques, each count split
+  over its platforms (`analysis_campaigns.platform_counts`), as E5 scored real campaigns; and
+  **(secondary) full alerts:** alert counts by host platform, as in 6g. Reported: top-1 / top-5 /
+  top-10 / MRR, and the realised off-profile share of the attacker's chosen techniques.
+- **Part B, defence (training and held-out actors):** the defenders of 6i: greedy_coverage,
+  belief_greedy, harden_4u1s, the learned schedule with and without TKG (5 seeds each, `main_kg`,
+  `main_nokg`) and the flat DDQN (5 seeds, `full`).
+
+### 12.3 Pre-specified criteria
+
+**Calibration (descriptive, decided by interval, not a significance test).** The calibrated
+simulator "reproduces real attribution" if both hold:
+- **K1:** campaign-like top-5 at p_off 0.57 lies inside the Wilson 95% interval of the real E5
+  top-5, 5/21 = [10.6%, 45.1%];
+- **K2:** campaign-like top-5 at p_off 0.89 lies inside the Wilson 95% interval of the same model
+  on the dated AnnoCTR reports, 0/19 = [0%, 16.8%].
+The real cases rank among 151 groups and the simulated ones among 121; this difference is stated,
+not corrected.
+
+**Defence under realistic attackers (held-out actors, primary p_off 0.57; 0.89 reported).**
+- **D1** (non-inferiority, as R1/M1): learned schedule (kg) vs greedy_coverage: 95% CI lower bound of
+  the paired return difference > −1.0 return/episode AND breach rate ≤ greedy_coverage's + 0.01.
+- **D2:** learned schedule (kg) beats the flat DDQN (paired one-sided t-test, p < 0.05).
+- **D3** (reported): breach rate of every defender at each rate, and the paired change from 0.25.
+Holm over D2 at 0.57 and 0.89 (2 tests). D1 is decided by its interval and is not in a Holm family.
+
+### 12.4 What each outcome means
+
+1. **K1 and K2 met:** with the real off-profile rate, the simulator reproduces real attribution
+   accuracy, so 93.3% is explained as the clean-attacker case, and the simulator is justified as
+   calibratable. Simulated attribution numbers are then reported at the calibrated rate too.
+2. **K1 or K2 not met:** the off-profile rate alone does not explain the gap; the remaining
+   differences (ordered alerts, platforms, 121 vs 151 groups, generic off-profile choices) are
+   listed, and simulated attribution is reported only as an upper bound.
+3. **D1 met at 0.57:** the defence results hold against realistically noisy attackers.
+   **D1 not met:** the defence claims are restricted to the scripted attacker, and the paper says so.

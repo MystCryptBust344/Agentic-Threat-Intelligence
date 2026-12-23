@@ -39,6 +39,7 @@ for evidence before hardening the deeper subnets.
 | Identifying the attacking group from alerts (6g) | **93.3% top-1, 99.3% top-5** among 121 groups (simpler belief: 62.0% / 79.3%), on simulated attacks |
 | Identifying the group behind real ATT&CK campaigns (6j) | 14.3% top-1, 23.8% top-5 among 151 groups (chance 3.3% top-5, p = 5.2e-4); "largest profile first" also gets 23.8% top-5 |
 | Improved model (malware/tools added) on 19 unseen real reports, past-only knowledge (6l) | **36.8% top-5** (old model 0%, largest profile 15.8%); beats chance and the old model, not shown to beat the simple rule |
+| Is the simulator realistic? Attacker calibrated to real off-profile rates (6n) | The off-profile rate does **not** explain the simulator's easier attribution (94.0% top-5 at the real campaigns' rate vs 23.8% real; K1 not met); it matches the very noisy AnnoCTR case (2.7% vs 0%; K2 met). Defence holds: learned defender 0.1% breaches on unseen groups with a fully off-profile attacker (D1 met) |
 | Same improved model on 249 held-out report cases, leave-one-report-out (6m) | **45.0% top-1, 61.4% top-5** vs 14.9% for largest profile (p = 1.6e-26); an easier, undated setting |
 | Flagging never-seen groups as unknown (6g) | AUROC 0.857 |
 | Attribution improves defence (6d, 6g) | Yes against unseen groups with harden-ahead (6d, +1.43, survives Holm); kill-chain attribution's extra gain is significant for known groups only |
@@ -46,7 +47,7 @@ for evidence before hardening the deeper subnets.
 ## 2. How these results were produced
 
 1. `pytest`: 28 of 28 tests passed at the time of the main run. With the tests added for later
-   sections, 43 of 43 pass (2026-12-22; the log is in `../runs/logs/pytest.log`).
+   sections, 44 of 44 pass (2026-12-23; the log is in `../runs/logs/pytest.log`).
 2. `kg_adapter.py` built the threat catalog from the Phase 1 graph snapshot (sha256
    `0e862f1f9fc4…`) and the Phase 2 embeddings:
    - 697 techniques, 42 mitigations and 151 threat actors
@@ -95,6 +96,7 @@ for evidence before hardening the deeper subnets.
 | `forecast_defence_dev.json` | Section 6k: forecast → defence headroom check (development seeds) |
 | `campaigns_v2_dev.json`, `campaigns_v2_seen.json`, `campaigns_v2_fresh.json` | Section 6l: the improved model (C1–C4) and ablations on 2022 pseudo-campaigns, the 21 seen campaigns and the 19 fresh AnnoCTR reports (E6) |
 | `campaigns_v3_dev.json`, `campaigns_v3_frozen.json`, `campaigns_v3_test.json`, `campaigns_v3_seen.json` | Section 6m: the 18-configuration dev grid, the frozen choice, the one-time test on 249 report cases (E7) and the frozen model on the seen sets |
+| `calibration.json` | Section 6n: attribution and defence with the attacker's off-profile rate set to 0.25 / 0.15 / 1.0 (E8, fresh seeds `8·10**12`) |
 | `traces_final/*.jsonl` | **Phase 4 input (recommended).** 5 episodes per actor set for `harden_2u1s_killchain`, `harden_ahead_killchain` and the main-environment learned schedule (kg, seed 0): each step's decision with its ATT&CK mitigation name and TKG node ID, the kill-chain attribution (top groups with node IDs, P(unknown)) before the decision, the attacker event and the reward (`../make_traces.py`) |
 | `traces/*.jsonl` | Step-by-step logs of 5 episodes per defender and actor set: belief, chosen action with its ATT&CK mitigation name and graph node ID, attacker event, reward. These are the input for Phase 4 (explanations). |
 
@@ -1030,6 +1032,73 @@ AnnoCTR reports (`campaigns_v3_seen.json`).
 3. **Two numbers, two questions:** 61.4% = "given everything else known about every group, which
    group is this report about?"; 36.8% (6l) = "a new report, with only what was known at the time".
 
+## 6n. Is the simulator realistic? Calibrating the attacker (E8, section 12 of `../../PREREGISTRATION.md`, 2026-12-23)
+
+**Why.** Simulated attribution (6g, 93.3% top-1) is far above the real-data results (6j, 6l). The
+obvious suspect was the attacker's off-profile rate: the simulated attacker leaves its ATT&CK
+profile with probability 0.25 per attempt, while 57% of real campaigns' techniques (and 89% of the
+dated AnnoCTR reports' techniques) are off-profile.
+
+**Correction found before the test (tuning seeds only, logged in the Deviations table).** The real
+rates are shares of *distinct* techniques, and on that measure the default simulator is already at
+63%, above the campaigns' 57%. The rates were therefore matched on the same measure: 0.15 → 57%
+(campaigns), 1.0 → 84% (the maximum, closest to AnnoCTR's 89%), 0.25 → 63% (default).
+
+**Design.** Main environment, fresh seeds `8·10**12 + i`, 300 paired episodes per actor set, same
+seeds in all three conditions; no defender retrained; beliefs unchanged. Attribution among the 121
+training groups from **campaign-like evidence** (the distinct alerted techniques, as E5 scored real
+campaigns; primary) and from full alerts (as in 6g). Script `analysis_calibration.py`,
+results `calibration.json`.
+
+### Part A: attribution (`calibration.json`, training actors, n = 300 each)
+
+top-1 / top-5 / top-10 / MRR:
+
+| attacker setting | distinct off-profile | campaign-like evidence | full alerts (as 6g) |
+|---|---|---|---|
+| 0.25 (default) | 63.0% | 63.0% / 87.0% / 93.7% / 0.730 | 95.0% / 99.7% / 100.0% / 0.972 |
+| 0.15 (= campaigns' 57%) | 57.0% | 81.0% / 94.0% / 98.3% / 0.866 | 95.7% / 100.0% / 100.0% / 0.976 |
+| 1.0 (closest to AnnoCTR's 89%) | 83.6% | 0.7% / 2.7% / 7.7% / 0.040 | 1.0% / 3.3% / 6.7% / 0.042 |
+
+**Calibration criteria:**
+- **K1 not met:** at the campaigns' off-profile share, simulated top-5 is 94.0%, far outside the
+  real campaigns' Wilson 95% interval [10.6%, 45.1%] (real 23.8%).
+- **K2 met:** at the AnnoCTR-like share, simulated top-5 is 2.7%, inside the interval [0%, 16.8%]
+  of the same model on the dated AnnoCTR reports (real 0%).
+
+**What this shows**
+1. **The off-profile rate does not explain why the simulator is easier.** At the real campaigns'
+   rate, simulated attribution is still near-perfect. The remaining differences are in *which*
+   techniques attackers use off-profile: the simulated attacker picks popular ATT&CK techniques that
+   every group might use, so they barely mislead the belief; real groups add specific techniques
+   that point towards other groups. Real campaigns also rank among 151 groups (here 121).
+2. **The simulator does reproduce the very noisy case** (K2). Attribution collapses when almost
+   all techniques are off-profile, in simulation and in reality.
+3. **Consequence (pre-registered outcome 2):** simulated attribution is reported as an **upper
+   bound** for attackers that follow their documented behaviour, not as real-world accuracy.
+
+### Part B: defence under the calibrated attackers (`calibration.json`)
+
+Return per step / breach rate, held-out actors (300 paired episodes):
+
+| defender | 0.25 (default) | 0.15 | 1.0 (noisiest) |
+|---|---|---|---|
+| greedy playbook | −0.140 / 0.0% | −0.133 / 0.0% | −0.143 / 0.0% |
+| learned schedule, with TKG | −0.148 / 0.6% | −0.144 / 0.1% | −0.144 / 0.1% |
+| flat DDQN (section 4) | −0.526 / 68.0% | −0.525 / 67.5% | −0.524 / 67.9% |
+
+- **D1 (primary, noisiest attacker 1.0): met.** Learned schedule vs greedy playbook −0.06, 95% CI [−0.56, 0.43]
+  return/episode; breaches 0.1% vs 0.0%. At 0.15 D1 is narrowly **not met**:
+  −0.66, 95% CI [−1.10, −0.21], just past the −1.0 margin, with breaches 0.1% vs 0.0%.
+- **D2: met at both rates.** The learned schedule beats the flat DDQN by +22.84 return/episode at
+  both rates (Holm p = 2.2e-174 and 9.0e-173).
+- **D3:** changing the attacker's off-profile rate changes no defender's breach rate by more than
+  0.6 points.
+
+**What this shows.** The defence results do not depend on the attacker following its profile:
+with a fully off-profile attacker, the learned defender still keeps breaches at 0.1% on unseen
+groups. Mitigation-based defence works on the techniques that hit the network, whoever uses them.
+
 ## 7. Reproduce
 
 From `phase3/`, with `../.venv-win`:
@@ -1053,6 +1122,7 @@ powershell -ExecutionPolicy Bypass -File .\run_schedule_main.ps1     # section 6
 ..\.venv-win\Scripts\python.exe analysis_forecast.py --phase dev     # section 6k, about 3 min (needs ../phase2 dated_attack.py and forecast_attack.py outputs)
 ..\.venv-win\Scripts\python.exe analysis_campaigns_v2.py --phase dev   # section 6l (also --phase seen; --phase fresh ran once and refuses to rerun)
 ..\.venv-win\Scripts\python.exe analysis_campaigns_v3.py --phase seen  # section 6m (--phase dev froze the model; --phase test ran once and refuses to rerun)
+..\.venv-win\Scripts\python.exe analysis_calibration.py --smoke --episodes 6   # section 6n code check on tuning seeds (the 300-episode run used seeds 8·10**12 once, about 45 min)
 ..\.venv-win\Scripts\python.exe make_traces.py --episodes 5          # traces_final/
 ..\.venv-win\Scripts\python.exe verify_results.py --holm             # section 6h + README number check
 ```
@@ -1073,6 +1143,7 @@ before.
 | The defender can infer the attacker from alerts well enough to benefit | Deploying everything at once leaves nothing to infer: belief-greedy is never better than greedy (section 6c). With "harden ahead", alert-based attribution beats the same schedule without it on held-out actors (+1.43 return/episode, p = 2.5e-5, pre-registered) and captures about 84% of the oracle's gain (section 6d) | **Supported** (modest effect: breaches −3 points) |
 | The TKG identifies the attacker from noisy alerts | Kill-chain attribution (technique → tactic → kill-chain step, technique → platform, group → profile): **93.3% top-1, 99.3% top-5** among 121 groups, vs. 62.0% / 79.3% for the simpler belief; fresh seeds, pre-registered, McNemar p = 2e-27, survives Holm (6g A1, 6h). On **real** ATT&CK campaigns (6j): 14.3% top-1, 23.8% top-5 among 151 groups, above chance (E5, p = 5.2e-4) but equal to "largest profile first" at top-5 | **Supported in the simulator**; on real campaigns better than chance, but modest |
 | Real-world evidence (malware/tools, group size) improves attribution on unseen reports | Pre-registered, no tuning (6l): on 19 unseen AnnoCTR reports with past-only knowledge, 36.8% top-5 vs 0% for the 6j model (E6c, Holm p = 0.016) and 15.8% for largest profile (E6b, p = 0.17, not met). On 249 held-out leave-one-report-out cases (6m): 61.4% top-5 vs 14.9% (E7a, Holm p = 1.6e-26). Tuning on 301 dev cases found nothing better | **Supported**: beats the old model on unseen reports, and the simple rule given other reports' knowledge; with past-only knowledge, not shown to beat the simple rule |
+| The simulator behaves like real attackers | Calibrated on distinct off-profile techniques (6n): at the real campaigns' rate, simulated attribution stays near-perfect (94.0% top-5 vs 23.8% real, K1 not met); at the AnnoCTR-like rate it matches (2.7% vs 0%, K2 met). The defence results hold at every rate (D1 met at the noisiest attacker, 0.1% breaches; D2 met) | **Partly supported**: realistic for defence; simulated attribution is an upper bound |
 | It can flag never-seen groups as unknown | AUROC 0.857; at the threshold fixed on tuning data, 45% of held-out groups flagged at 6% false alarms (6g A2) | **Partly supported** |
 | A learned (DDQN) defender can defend well | Main environment, fresh seeds, pre-registered: learned schedule (9 macro actions, from demonstrations, 5 seeds) has **0.0% breaches** on held-out actors vs. **71.3%** for section 4's flat DDQN (p = 7e-186, survives Holm) and is non-inferior to the best rules (6f M1, M2) | **Supported** |
 | The defence holds against an attacker that adapts | Worst-case adaptive attacker (sees and evades every deployed mitigation), fresh seeds, pre-registered: learned defender 0.2% breaches on unseen groups, non-inferior to the greedy playbook (R1) and far better than the flat DDQN (R2, p = 4e-155). Adapting costs every mitigation-based defender about 3.4 return/episode but no extra breaches (6i) | **Supported** for a one-step adaptive attacker; a learning (self-play) attacker is future work |
@@ -1121,6 +1192,9 @@ cost in compromise."
   after the main runs and left unchanged, so that those runs stay reproducible.
 - The positive attribution result (6d) is modest: about 3 breach points. It used the test set
   shared with sections 4 and 6c–6e (section 6h).
+- The simulated attacker's off-profile techniques are popular, generic ones, so simulated
+  attribution stays easier than real attribution at the same off-profile rate (6n). Simulated
+  attribution numbers are upper bounds.
 - Real-world attribution (6j–6m) rests on few unseen dated cases (19 AnnoCTR reports). A report
   naming one group is taken as its attribution, and the 249-case test (6m) is not dated, so it may
   use knowledge from later reports.

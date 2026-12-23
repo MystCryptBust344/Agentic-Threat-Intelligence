@@ -413,6 +413,19 @@ def test_campaign_attribution_v3(cat):
     assert len(V3.CONFIGS) == 18 and V3.E6_CONFIG in V3.CONFIGS
 
 
+def test_calibration_helpers(cat):
+    """analysis_calibration.py (E8): Wilson intervals, the recorded attacker choices, restored attacker."""
+    import analysis_calibration as K
+    lo, hi = K.wilson(5, 21)
+    assert lo == pytest.approx(0.1063, abs=1e-3) and hi == pytest.approx(0.4509, abs=1e-3)
+    assert K.wilson(0, 19)[0] == 0.0 and K.wilson(0, 19)[1] == pytest.approx(0.1682, abs=1e-3)
+    env = CyberDefenseEnv(cat, C.EnvConfig(), actor_pool=cat.train_actors, known_actors=cat.train_actors)
+    seen, tp, chosen = K.play_greedy_recording(env, {"seed": 123, "actor": cat.train_actors[0]})
+    assert all(0 <= t < cat.T for t in chosen) and len(chosen) > 0
+    assert seen.sum() == tp.sum()                                     # same alerts, two layouts
+    assert env.attacker.step.__name__ != "rec"                         # wrapper removed after the episode
+
+
 # ── DDQN ─────────────────────────────────────────────────────────────────────
 def test_masked_argmax_ignores_invalid_actions():
     q = torch.tensor([[1.0, 100.0, 2.0], [5.0, 4.0, 300.0]])

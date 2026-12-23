@@ -133,6 +133,31 @@ def checks():
                           f"Holm p = {fmt_p(ts['p_holm']['E7a'])}"))
     out.append(("6m seen", f"{pct(sn['campaigns_21']['tuned']['top5'])} top-5 on the 21 campaigns, "
                            f"{pct(sn['annoctr_19']['tuned']['top5'])} on the 19"))
+    # 6n (E8): calibration of the attacker's off-profile rate
+    cb = load("calibration.json")
+    A = cb["A_attribution"]
+    for rate, label in (("0.25", "0.25 (default)"), ("0.15", "0.15 (= campaigns' 57%)"),
+                        ("1.0", "1.0 (closest to AnnoCTR's 89%)")):
+        a = A[rate]
+        out.append((f"6n A {rate}", f"| {label} | {pct(a['realised_off_profile_distinct'])} | "
+                                    f"{rank4(a['campaign_like'])} | {rank4(a['full_alerts'])} |"))
+    k1, k2 = A["criteria"]["K1"], A["criteria"]["K2"]
+    out.append(("6n K1", f"simulated top-5 is {pct(k1['sim_campaign_like_top5'])}, far outside the real campaigns' Wilson 95% "
+                         f"interval [{pct(k1['real_wilson95'][0])}, {pct(k1['real_wilson95'][1])}]"))
+    out.append(("6n K2", f"simulated top-5 is {pct(k2['sim_campaign_like_top5'])}, inside the interval "
+                         f"[{pct(k2['real_wilson95'][0], 0)}, {pct(k2['real_wilson95'][1])}]"))
+    hb = cb["B_defence"]["heldout_actors"]
+    for n, label in (("greedy_coverage", "greedy playbook"), ("rl_kg", "learned schedule, with TKG"),
+                     ("ddqn_flat", "flat DDQN (section 4)")):
+        out.append((f"6n B {n}", f"| {label} | " + " | ".join(
+            f"{num(hb['conditions'][r][n]['normalized_return']['mean'])} / {pct(hb['conditions'][r][n]['breach_rate']['mean'])}"
+            for r in ("0.25", "0.15", "1.0")) + " |"))
+    for r in ("1.0", "0.15"):
+        d1 = hb["tests"][r]["D1"]
+        out.append((f"6n D1 {r}", f"{num(d1['paired_episodes']['mean_diff'], 2, True)}, 95% CI "
+                                  f"[{num(d1['diff_ci95'][0], 2)}, {num(d1['diff_ci95'][1], 2)}]"))
+    d2 = [hb["tests"][r]["D2"] for r in ("0.15", "1.0")]
+    out.append(("6n D2", f"(Holm p = {fmt_p(d2[0]['p_holm'])} and {fmt_p(d2[1]['p_holm'])})"))
     for name, p, _, adj in holm_family():
         out.append((f"Holm {name}", f"| {name} | {fmt_p(p)} | {fmt_p(adj)} |"))
     return out
