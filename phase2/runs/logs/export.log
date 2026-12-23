@@ -1,0 +1,3 @@
+[data] snapshot 8599 nodes, 40357 edges, 18 relations, sha256 0e862f1f9fc4
+[data] threshold_weight {'accepted_full_w1': 38516, 'accepted_partial_wc': 1587, 'flagged_w0_3': 254}
+saved /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase2/runs/main/phase3_node_embeddings.pt: embeddings (8599, 128)

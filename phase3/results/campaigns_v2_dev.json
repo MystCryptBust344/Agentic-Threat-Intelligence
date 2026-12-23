@@ -1,0 +1,491 @@
+{
+  "preregistration": "PREREGISTRATION.md section 10 (E6), fixed 2026-12-22",
+  "attack_version": "19.1",
+  "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "grid": [
+    0.05,
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    0.85,
+    0.95
+  ],
+  "variants": {
+    "e5": {
+      "C1": false,
+      "C2": false,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C1": {
+      "C1": true,
+      "C2": false,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C2": {
+      "C1": false,
+      "C2": true,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C3": {
+      "C1": false,
+      "C2": false,
+      "C3": true,
+      "C4": false
+    },
+    "e5+C4": {
+      "C1": false,
+      "C2": false,
+      "C3": false,
+      "C4": true
+    },
+    "new": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": true
+    }
+  },
+  "n_half_match_pairs": 475,
+  "n": 18,
+  "hypotheses": 102,
+  "chance_top5": 0.049019607843137254,
+  "rows": [
+    {
+      "campaign": "pseudo-2022-8",
+      "name": "Kimsuky",
+      "true_groups": [
+        "Kimsuky"
+      ],
+      "n_techniques": 37,
+      "n_software": 2,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 101,
+      "rank_e5+C1": 101,
+      "rank_e5+C2": 100,
+      "rank_e5+C3": 101,
+      "rank_e5+C4": 101,
+      "rank_new": 54,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 12
+    },
+    {
+      "campaign": "pseudo-2022-22",
+      "name": "MuddyWater",
+      "true_groups": [
+        "MuddyWater"
+      ],
+      "n_techniques": 5,
+      "n_software": 4,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 90,
+      "rank_e5+C1": 90,
+      "rank_e5+C2": 47,
+      "rank_e5+C3": 91,
+      "rank_e5+C4": 87,
+      "rank_new": 38,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 11
+    },
+    {
+      "campaign": "pseudo-2022-26",
+      "name": "Gamaredon Group",
+      "true_groups": [
+        "Gamaredon Group"
+      ],
+      "n_techniques": 13,
+      "n_software": 3,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 102,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 67,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 30
+    },
+    {
+      "campaign": "pseudo-2022-30",
+      "name": "TeamTNT",
+      "true_groups": [
+        "TeamTNT"
+      ],
+      "n_techniques": 9,
+      "n_software": 1,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 96,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 58,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 17
+    },
+    {
+      "campaign": "pseudo-2022-38",
+      "name": "Mustang Panda",
+      "true_groups": [
+        "Mustang Panda"
+      ],
+      "n_techniques": 4,
+      "n_software": 1,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 26,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 29,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 26
+    },
+    {
+      "campaign": "pseudo-2022-62",
+      "name": "Ke3chang",
+      "true_groups": [
+        "Ke3chang"
+      ],
+      "n_techniques": 13,
+      "n_software": 1,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 98,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 75,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 32
+    },
+    {
+      "campaign": "pseudo-2022-66",
+      "name": "Confucius",
+      "true_groups": [
+        "Confucius"
+      ],
+      "n_techniques": 4,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 93,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 75,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 56
+    },
+    {
+      "campaign": "pseudo-2022-67",
+      "name": "BlackTech",
+      "true_groups": [
+        "BlackTech"
+      ],
+      "n_techniques": 6,
+      "n_software": 2,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 55,
+      "rank_e5+C1": 58,
+      "rank_e5+C2": 65,
+      "rank_e5+C3": 64,
+      "rank_e5+C4": 51,
+      "rank_new": 81,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 83
+    },
+    {
+      "campaign": "pseudo-2022-75",
+      "name": "TA505",
+      "true_groups": [
+        "TA505"
+      ],
+      "n_techniques": 8,
+      "n_software": 7,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 63,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 62,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 41
+    },
+    {
+      "campaign": "pseudo-2022-83",
+      "name": "APT29",
+      "true_groups": [
+        "APT29"
+      ],
+      "n_techniques": 11,
+      "n_software": 4,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 79,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 52,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 32
+    },
+    {
+      "campaign": "pseudo-2022-96",
+      "name": "Axiom",
+      "true_groups": [
+        "Axiom"
+      ],
+      "n_techniques": 11,
+      "n_software": 4,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 63,
+      "rank_e5+C1": 63,
+      "rank_e5+C2": 87,
+      "rank_e5+C3": 69,
+      "rank_e5+C4": 97,
+      "rank_new": 102,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 100
+    },
+    {
+      "campaign": "pseudo-2022-99",
+      "name": "LazyScripter",
+      "true_groups": [
+        "LazyScripter"
+      ],
+      "n_techniques": 7,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 98,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 81,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 61
+    },
+    {
+      "campaign": "pseudo-2022-106",
+      "name": "APT28",
+      "true_groups": [
+        "APT28"
+      ],
+      "n_techniques": 4,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 22,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 14,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 1
+    },
+    {
+      "campaign": "pseudo-2022-115",
+      "name": "Winnti Group",
+      "true_groups": [
+        "Winnti Group"
+      ],
+      "n_techniques": 3,
+      "n_software": 1,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 102,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 102,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 102
+    },
+    {
+      "campaign": "pseudo-2022-118",
+      "name": "Lazarus Group",
+      "true_groups": [
+        "Lazarus Group"
+      ],
+      "n_techniques": 34,
+      "n_software": 2,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 102,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 101,
+      "rank_new": 51,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 7
+    },
+    {
+      "campaign": "pseudo-2022-140",
+      "name": "WIRTE",
+      "true_groups": [
+        "WIRTE"
+      ],
+      "n_techniques": 4,
+      "n_software": 2,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 84,
+      "rank_e5+C1": 84,
+      "rank_e5+C2": 94,
+      "rank_e5+C3": 87,
+      "rank_e5+C4": 79,
+      "rank_new": 97,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 91
+    },
+    {
+      "campaign": "pseudo-2022-142",
+      "name": "Magic Hound",
+      "true_groups": [
+        "Magic Hound"
+      ],
+      "n_techniques": 19,
+      "n_software": 5,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 99,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 98,
+      "rank_new": 59,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 27
+    },
+    {
+      "campaign": "pseudo-2022-144",
+      "name": "Threat Group-3390",
+      "true_groups": [
+        "Threat Group-3390"
+      ],
+      "n_techniques": 6,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 102,
+      "rank_e5+C1": 102,
+      "rank_e5+C2": 76,
+      "rank_e5+C3": 102,
+      "rank_e5+C4": 102,
+      "rank_new": 45,
+      "rank_jaccard": 102,
+      "rank_largest_profile": 13
+    }
+  ],
+  "models": {
+    "e5": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.010801259864548544,
+      "median_rank": 102.0,
+      "top5_hits": 0
+    },
+    "e5+C1": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.010749013260577804,
+      "median_rank": 102.0,
+      "top5_hits": 0
+    },
+    "e5+C2": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.015304959842230625,
+      "median_rank": 93.5,
+      "top5_hits": 0
+    },
+    "e5+C3": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.010552943776496076,
+      "median_rank": 102.0,
+      "top5_hits": 0
+    },
+    "e5+C4": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.010662155627500537,
+      "median_rank": 102.0,
+      "top5_hits": 0
+    },
+    "new": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.019907030891997177,
+      "median_rank": 60.5,
+      "top5_hits": 0
+    },
+    "jaccard": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.00980392156862745,
+      "median_rank": 102.0,
+      "top5_hits": 0
+    },
+    "largest_profile": {
+      "top1": 0.05555555555555555,
+      "top5": 0.05555555555555555,
+      "top10": 0.1111111111111111,
+      "mrr": 0.09587000205430961,
+      "median_rank": 31.0,
+      "top5_hits": 1
+    }
+  },
+  "E6b_vs_largest_profile": {
+    "a_only": 0,
+    "b_only": 1,
+    "p": 1.0
+  },
+  "E6c_vs_e5": {
+    "a_only": 0,
+    "b_only": 0,
+    "p": 1.0
+  },
+  "p_raw": {
+    "E6a": 0.9999999999999989,
+    "E6b": 1.0,
+    "E6c": 1.0
+  },
+  "p_holm": {
+    "E6a": 1.0,
+    "E6b": 1.0,
+    "E6c": 1.0
+  },
+  "off_profile_rate": 1.0,
+  "note": "development check only (section 10.3): used to find bugs, no setting may change because of it"
+}

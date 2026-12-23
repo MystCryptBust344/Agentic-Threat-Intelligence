@@ -11,21 +11,29 @@ Key v2 fixes:
        Stopword guard: "used", "against", "Government", etc. never tagged.
   2. extract_from_tire_sample() calls predict_proba() per triplet -> real varying c_NLP.
      v1 used TIRE_SOURCE_CONFIDENCE = 0.85 (constant) — removed entirely.
-  3. Adds diagnose_confidence_distribution() method for collapse verification.
+  3. Confidence diagnostics live in diagnostics.py (held-out split, shared features).
 """
 
-import json
 import os
 import pickle
 import re
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
+import logging
+
 import numpy as np
 
+from features import (build_feature_str, gold_probability, instance_feature,
+                      iter_tire_instances)
+
+logger = logging.getLogger("TripletExtractor")
+
 # ── Paths ──────────────────────────────────────────────────────────────────────
-FAST_MODEL_PATH = "models/fast_extractor.pkl"
-LABEL_MAP_FILE  = "models/label_map.json"
+_HERE           = os.path.dirname(os.path.abspath(__file__))
+FAST_MODEL_PATH = os.path.join(_HERE, "models", "fast_extractor.pkl")
+LABEL_MAP_FILE  = os.path.join(_HERE, "models", "label_map.json")
+NER_MODEL_DIR   = os.path.join(_HERE, "models", "ner_cysecbert")   # train_ner_tagger.py
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -181,6 +189,77 @@ def extract_entities_heuristic(text: str) -> List[Tuple[str, str, float]]:
     return results
 
 
+# NER label -> TIRE entity type code (issue 6). The relation model was trained
+# on TIRE type codes inside the feature string ("APT REL MAL | ..."), so raw-text
+# entities must use the same codes, and nodes get the same ids as TIRE nodes.
+# Candidate-Entity (Tier 2) has no known type: "UNK" (a token the model never saw).
+NER_TO_TIRE: Dict[str, str] = {
+    "Threat-Actor":     "APT",
+    "Malware":          "MAL",
+    "Attack-Pattern":   "ACT",
+    "Vulnerability":    "VULID",
+    "Domain":           "DOM",
+    "Identity":         "IDTY",
+    "Security-Team":    "SECTEAM",
+    "Candidate-Entity": "UNK",
+}
+
+
+# ══════════════════════════════════════════════════════════════════════════════
+#  NER  —  fine-tuned CySecBERT tagger (optional, --ner cysecbert)
+# ══════════════════════════════════════════════════════════════════════════════
+# Word tokens with character offsets. TIRE text is whitespace-tokenised with
+# punctuation split off; this keeps names such as X-Agent, CVE-2017-0199 and
+# evil.example.com whole and splits a sentence-final full stop.
+_WORD_RE = re.compile(r"\w[\w\-.@/:]*\w|\w|[^\w\s]")
+
+
+class TransformerNER:
+    """Token classifier saved by train_ner_tagger.py. Labels are BIO over TIRE type
+    codes, so no NER_TO_TIRE mapping is needed. Entity confidence is the mean, over
+    the span's words, of the top softmax probability of the word's first word piece."""
+
+    def __init__(self, model_dir: str = NER_MODEL_DIR, max_len: int = 256):
+        import torch
+        from transformers import AutoModelForTokenClassification, AutoTokenizer
+        self._torch = torch
+        self.tok = AutoTokenizer.from_pretrained(model_dir)
+        self.model = AutoModelForTokenClassification.from_pretrained(model_dir).eval()
+        self.id2lab = {int(k): v for k, v in self.model.config.id2label.items()}
+        self.max_len = max_len
+        self.model_dir = model_dir
+
+    def entities(self, text: str) -> List[Tuple[int, str, str, float]]:
+        """Return [(char_start, surface_text, tire_type, confidence)] in text order."""
+        words = [(m.start(), m.end(), m.group()) for m in _WORD_RE.finditer(text)]
+        if not words:
+            return []
+        enc = self.tok([w[2] for w in words], is_split_into_words=True, truncation=True,
+                       max_length=self.max_len, return_tensors="pt")
+        with self._torch.no_grad():
+            probs = self._torch.softmax(self.model(**enc).logits[0], -1)
+        tags, confs = ["O"] * len(words), [0.0] * len(words)
+        prev = None
+        for k, w in enumerate(enc.word_ids(0)):
+            if w is not None and w != prev:
+                c, i = probs[k].max(-1)
+                tags[w], confs[w] = self.id2lab[int(i)], float(c)
+            prev = w
+        out, k = [], 0
+        while k < len(words):
+            t = tags[k]
+            if t == "O" or "-" not in t:
+                k += 1
+                continue
+            typ, e = t.split("-", 1)[1], k + 1      # a stray I- starts a span, as in seqeval
+            while e < len(words) and tags[e] == f"I-{typ}":
+                e += 1
+            s_char, e_char = words[k][0], words[e - 1][1]
+            out.append((s_char, text[s_char:e_char], typ, float(np.mean(confs[k:e]))))
+            k = e
+        return out
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 #  Data class
 # ══════════════════════════════════════════════════════════════════════════════
@@ -204,27 +283,34 @@ class ExtractedTriplet:
 # ══════════════════════════════════════════════════════════════════════════════
 class TripletExtractor:
     """
-    Phase 1 v2 extractor.
+    Phase 1 extractor.
 
     Model: TF-IDF + LogisticRegression loaded from fast_extractor.pkl.
-    Confidence: predict_proba() max probability per triplet — VARIES per input.
-    NER: explicit lists + candidate-entity tier — no garbage tokens.
+    Features: features.build_feature_str (shared with training; E1 = subject).
+    Raw text (extract):        c_nlp = min(max P(relation), T(e1), T(e2))
+    Gold TIRE (extract_from_tire_sample):
+                               c_nlp = P(gold relation), out-of-fold (issue 1, 3)
     """
 
     def __init__(self, model_path: str = FAST_MODEL_PATH,
-                 label_map_path: str = LABEL_MAP_FILE):
+                 label_map_path: str = LABEL_MAP_FILE,
+                 ner: str = "rules", ner_model_dir: str = NER_MODEL_DIR):
+        if ner not in ("rules", "cysecbert"):
+            raise ValueError(f"ner must be 'rules' or 'cysecbert', not {ner!r}")
+        self.ner = ner
+        self._ner_model = TransformerNER(ner_model_dir) if ner == "cysecbert" else None
         self._pipeline   = None
         self._label_map: Dict[str, int] = {}
         self._classes:   List[str] = []
         self._model_loaded = False
+        self.unseen_gold: Dict[str, int] = {}
 
         if os.path.exists(model_path):
             self._load_model(model_path)
         else:
             print(
                 f"[TripletExtractor] No model at '{model_path}'.\n"
-                f"  -> Run: python -X utf8 train_relation_extractor.py\n"
-                f"  -> Falling back to heuristic-only mode (c_nlp=source confidence)."
+                f"  -> Run: python -X utf8 train_relation_extractor.py"
             )
 
     def _load_model(self, path: str) -> None:
@@ -232,36 +318,48 @@ class TripletExtractor:
             saved = pickle.load(f)
         self._pipeline   = saved["pipeline"]
         self._label_map  = saved["label_map"]
-        self._classes    = saved["classes"]
+        # Always use the fitted model's own class order (issue 1)
+        self._classes    = list(self._pipeline.classes_)
         self._model_loaded = True
-        val_acc      = saved.get("val_acc", "?")
-        maj_acc      = saved.get("majority_acc", "?")
+        val_acc      = saved.get("val_acc", float("nan"))
+        maj_acc      = saved.get("majority_acc", float("nan"))
         guard        = saved.get("guard", {})
         print(f"[TripletExtractor] Model loaded: {path}")
         print(f"  val_acc={val_acc:.4f}  majority_baseline={maj_acc:.4f}  "
-              f"conf_std={guard.get('std', '?'):.4f}  "
+              f"conf_std={guard.get('std', float('nan')):.4f}  "
               f"unique_confs={guard.get('unique', '?')}")
 
     # ── Inference ──────────────────────────────────────────────────────────────
-    def _build_feature_str(self, text: str, e1: str, e1_type: str,
-                            e2: str, e2_type: str) -> str:
-        marked = text
-        if e1 and e1 in marked:
-            marked = marked.replace(e1, f"[E1] {e1} [/E1]", 1)
-        if e2 and e2 in marked and e1 != e2:
-            marked = marked.replace(e2, f"[E2] {e2} [/E2]", 1)
-        return f"{e1_type} REL {e2_type} | {marked}"
+    @staticmethod
+    def _build_feature_str(text: str, e1: str, e1_type: str,
+                           e2: str, e2_type: str) -> str:
+        """Raw-text features (no gold spans); same function as training."""
+        return build_feature_str(text, e1, e1_type, e2, e2_type)
 
     def _classify_relation(self, feature_str: str) -> Tuple[str, float]:
-        """
-        Returns (predicted_relation, confidence).
-        Confidence = max(predict_proba) — varies uniquely per input.
-        """
+        """Returns (predicted_relation, P(predicted)) — for raw text with no gold label."""
         if not self._model_loaded:
-            return "unknown", 0.0
+            raise RuntimeError("No relation model loaded; run train_relation_extractor.py")
         proba    = self._pipeline.predict_proba([feature_str])[0]
         pred_idx = int(np.argmax(proba))
         return self._classes[pred_idx], float(proba[pred_idx])
+
+    def score_gold(self, feature_str: str, gold: str) -> float:
+        """
+        Issue 1: probability of the GOLD relation (not of the argmax class),
+        mapped through the model's class list. A gold label never seen in
+        training gets c_nlp = 0.0 (rejected); every such case is counted in
+        self.unseen_gold and logged.
+        """
+        if not self._model_loaded:
+            raise RuntimeError("No relation model loaded; run train_relation_extractor.py")
+        proba = self._pipeline.predict_proba([feature_str])[0]
+        p = gold_probability(proba, self._classes, gold)
+        if p is None:
+            self.unseen_gold[gold] = self.unseen_gold.get(gold, 0) + 1
+            logger.warning("gold label %r not in model classes %s -> c_nlp=0.0", gold, self._classes)
+            return 0.0
+        return p
 
     @staticmethod
     def _apply_threshold(c: float) -> Tuple[Optional[float], str]:
@@ -272,12 +370,34 @@ class TripletExtractor:
 
     # ── Public API ─────────────────────────────────────────────────────────────
     def extract(self, text: str) -> List[ExtractedTriplet]:
-        """Extract triplets from unstructured/live CTI text."""
-        entities = extract_entities_heuristic(text)
+        """Extract triplets from unstructured/live CTI text (issue 6).
+
+        Entities: tiered NER (Tier 1 lists, Tier 2 candidates). NER labels are
+        mapped to TIRE type codes (NER_TO_TIRE) before the feature string is
+        built, because the classifier was trained on those codes.
+        Confidence: P(predicted relation), capped at the entity tier
+        confidence (Tier 2 -> at most 0.65, i.e. FLAGGED at most).
+        """
+        # Pair direction follows the TIRE annotation scheme: every entity pair is
+        # annotated ONCE, with the earlier entity in the sentence as E1/head (all
+        # 61,783 TIRE relations have head index < tail index, and entities are listed
+        # in text order); the label carries direction (uses / usedBy, targets /
+        # targetedBy). The classifier never saw a (later, earlier) pair, so scoring
+        # both orders produced a second, inverse edge for every pair. Only
+        # (earlier, later) pairs are scored now.
+        if getattr(self, "_ner_model", None) is not None:
+            # Fine-tuned tagger: TIRE type codes and per-span confidence (the same
+            # cap as the rule tiers: c_nlp <= entity confidence).
+            found = self._ner_model.entities(text)
+        else:
+            found = [(text.find(t), t, NER_TO_TIRE.get(lbl, "UNK"), c)
+                     for t, lbl, c in extract_entities_heuristic(text)]
+        entities = [(t, lbl, c) for pos, t, lbl, c in sorted(found, key=lambda x: (x[0], x[1]))]
+        positions = sorted(pos for pos, *_ in found)
         triplets: List[ExtractedTriplet] = []
         for i, (e1_text, e1_label, e1_conf) in enumerate(entities):
             for j, (e2_text, e2_label, e2_conf) in enumerate(entities):
-                if i == j:
+                if j <= i or positions[j] == positions[i]:
                     continue
                 feat     = self._build_feature_str(text, e1_text, e1_label,
                                                     e2_text, e2_label)
@@ -301,167 +421,43 @@ class TripletExtractor:
                 ))
         return triplets
 
-    def extract_from_tire_sample(self, sample: Dict) -> List[ExtractedTriplet]:
+    def extract_from_tire_sample(self, sample: Dict, sample_idx: Optional[int] = None,
+                                 oof_scores: Optional[Dict[str, Dict]] = None
+                                 ) -> List[ExtractedTriplet]:
         """
-        Extract from a labeled TIRE sample.
+        Triples from a labelled TIRE sample (gold entities and gold relation).
 
-        v2 FIX: Uses model predict_proba() per triplet — NOT the constant
-        TIRE_SOURCE_CONFIDENCE = 0.85.
-
-        v2 CORRECTION (double-penalty fix): c_nlp stores the RAW classifier
-        confidence. threshold_weight is stored separately so ingest_triplet
-        does not re-apply the threshold to an already-weighted value.
+        Direction (issue 2): subject = entities[rel[2]], object = entities[rel[1]].
+        Confidence (issue 1): P(gold relation), never P(argmax class).
+        Training-data scoring (issue 3): when oof_scores is given (production
+        ingestion), c_nlp is the OUT-OF-FOLD probability for this exact relation
+        (key "<sample_idx>:<rel_idx>"), so no sentence is scored by a model
+        that was trained on it. Without oof_scores the in-sample model is used;
+        that is only valid for sentences the model never trained on.
         """
-        text     = sample.get("text", "")
-        entities = sample.get("entities", [])
+        text = sample.get("text", "")
         triplets: List[ExtractedTriplet] = []
-
-        for rel in sample.get("relations", []):
-            rel_type        = rel[0]
-            ent_idx1, ent_idx2 = rel[1], rel[2]
-            if rel_type == "noRelation":
-                continue
-            if ent_idx1 >= len(entities) or ent_idx2 >= len(entities):
-                continue
-
-            e1 = entities[ent_idx1]
-            e2 = entities[ent_idx2]
-            e1_name  = e1[2] if len(e1) > 2 else ""
-            e1_label = e1[3] if len(e1) > 3 else "Unknown"
-            e2_name  = e2[2] if len(e2) > 2 else ""
-            e2_label = e2[3] if len(e2) > 3 else "Unknown"
-
-            if self._model_loaded:
-                # Real model inference — varies per (text, e1, e2) triple
-                feat = self._build_feature_str(text, e1_name, e1_label,
-                                               e2_name, e2_label)
-                _, c_nlp = self._classify_relation(feat)
+        for inst in iter_tire_instances([sample], include_no_relation=False):
+            if oof_scores is not None:
+                if sample_idx is None:
+                    raise ValueError("sample_idx is required with oof_scores")
+                key = f"{sample_idx}:{inst.rel_idx}"
+                if key not in oof_scores:
+                    raise KeyError(f"no out-of-fold score for TIRE relation {key}; "
+                                   f"re-run train_relation_extractor.py")
+                c_nlp = float(oof_scores[key]["p_gold"])
             else:
-                # No model: use conservative source confidence (fallback only)
-                c_nlp = 0.72   # deliberately below 0.90 so FLAGGED branch can trigger
+                c_nlp = self.score_gold(instance_feature(inst), inst.label)
 
             weight, status = self._apply_threshold(c_nlp)
             triplets.append(ExtractedTriplet(
-                subject=e1_name, subject_label=e1_label,
-                relation=rel_type,
-                object_=e2_name, object_label=e2_label,
+                subject=inst.head, subject_label=inst.head_type,
+                relation=inst.label,
+                object_=inst.tail, object_label=inst.tail_type,
                 c_nlp=c_nlp,               # Store RAW confidence (not raw * weight)
                 threshold_weight=weight or 0.0,  # Policy weight separate
                 effective_confidence=0.0,
                 status=status,
                 source_text=text[:200],
             ))
-
         return triplets
-
-    # ── Diagnostics ───────────────────────────────────────────────────────────
-    def diagnose_confidence_distribution(
-        self,
-        tire_path: str = "../TIRE/dnrti_aug_stix2_je.json",
-        n_samples: int = 300,
-    ) -> Dict:
-        """
-        Run inference on the last n_samples of TIRE (test split) and report:
-          - Global confidence distribution
-          - Per-class confidence table
-          - Bucket histogram (ACCEPTED/FLAGGED/REJECTED)
-          - Collapse detection (unique values, std)
-        """
-        if not self._model_loaded:
-            print("[Diagnostics] No model loaded.")
-            return {}
-
-        if not os.path.exists(tire_path):
-            print(f"[Diagnostics] TIRE dataset not found at {tire_path}.")
-            return {}
-
-        with open(tire_path, "r", encoding="utf-8") as f:
-            raw = json.load(f)
-        test_samples = raw[-n_samples:]
-
-        all_confs:    List[float] = []
-        all_rels:     List[str]   = []
-        bucket_counts = {"ACCEPTED": 0, "FLAGGED": 0, "REJECTED": 0}
-
-        for sample in test_samples:
-            text  = sample.get("text", "")
-            ents  = sample.get("entities", [])
-            for rel in sample.get("relations", []):
-                rt, i1, i2 = rel[0], rel[1], rel[2]
-                if rt == "noRelation" or i1 >= len(ents) or i2 >= len(ents):
-                    continue
-                e1 = ents[i1]; e2 = ents[i2]
-                feat = self._build_feature_str(
-                    text,
-                    e1[2] if len(e1) > 2 else "",
-                    e1[3] if len(e1) > 3 else "UNK",
-                    e2[2] if len(e2) > 2 else "",
-                    e2[3] if len(e2) > 3 else "UNK",
-                )
-                _, conf = self._classify_relation(feat)
-                all_confs.append(conf)
-                all_rels.append(rt)
-                _, status = self._apply_threshold(conf)
-                bucket_counts[status] += 1
-
-        confs  = np.array(all_confs)
-        unique = len(set(confs.round(3)))
-        std    = float(confs.std())
-
-        sep = "=" * 55
-        print(f"\n{sep}")
-        print(f"  DIAGNOSTIC — Confidence Distribution  ({len(confs)} triplets)")
-        print(sep)
-        print(f"  Min     : {confs.min():.4f}")
-        print(f"  Max     : {confs.max():.4f}")
-        print(f"  Mean    : {confs.mean():.4f}")
-        print(f"  Std     : {std:.4f}   (threshold > {MIN_CONF_STD if False else 0.03})")
-        print(f"  Median  : {np.median(confs):.4f}")
-        print(f"  P25     : {np.percentile(confs, 25):.4f}")
-        print(f"  P75     : {np.percentile(confs, 75):.4f}")
-        print(f"  Unique values (3dp): {unique}")
-
-        collapsed = (std < 0.03) or (unique < 20)
-        print(f"\n  Model Collapse: {'YES -- WARNING' if collapsed else 'NO -- model is discriminating'}")
-
-        # Bucket histogram
-        print(f"\n  Threshold bucket distribution:")
-        buckets_def = [
-            (0.0,  0.30, "< 0.30",    "REJECTED"),
-            (0.30, 0.50, "0.30-0.50", "REJECTED"),
-            (0.50, 0.70, "0.50-0.70", "FLAGGED"),
-            (0.70, 0.90, "0.70-0.90", "ACCEPTED"),
-            (0.90, 1.01, ">= 0.90",   "ACCEPTED"),
-        ]
-        for lo, hi, label, policy in buckets_def:
-            mask  = (confs >= lo) & (confs < hi)
-            count = int(mask.sum())
-            pct   = 100 * count / max(len(confs), 1)
-            bar   = "█" * min(35, int(35 * count / max(len(confs), 1)))
-            print(f"  [{label:10s} -> {policy:8s}] {bar:<35s}  {pct:5.1f}%  ({count:,})")
-
-        # Per-relation-class confidence table
-        print(f"\n  Per-class confidence breakdown:")
-        print(f"  {'Relation':<25} {'N':>5}  {'Mean':>7}  {'Std':>7}  "
-              f"{'Min':>7}  {'Max':>7}")
-        print(f"  {'-'*25} {'-'*5}  {'-'*7}  {'-'*7}  {'-'*7}  {'-'*7}")
-        class_data: Dict[str, List[float]] = {}
-        for rt, c in zip(all_rels, all_confs):
-            class_data.setdefault(rt, []).append(c)
-        for rt, cs in sorted(class_data.items(),
-                              key=lambda x: np.mean(x[1]), reverse=True):
-            ca = np.array(cs)
-            print(f"  {rt:<25} {len(ca):>5}  {ca.mean():>7.3f}  "
-                  f"{ca.std():>7.3f}  {ca.min():>7.3f}  {ca.max():>7.3f}")
-
-        print(f"\n  Bucket counts:  {bucket_counts}")
-        all_buckets_populated = all(v > 0 for v in bucket_counts.values())
-        print(f"  All buckets populated: "
-              f"{'YES -- UQ is discriminating' if all_buckets_populated else 'NO -- some buckets empty'}")
-
-        return {
-            "n": len(confs), "min": float(confs.min()), "max": float(confs.max()),
-            "mean": float(confs.mean()), "std": std, "unique": unique,
-            "collapsed": collapsed, "buckets": bucket_counts,
-            "all_buckets_populated": all_buckets_populated,
-        }

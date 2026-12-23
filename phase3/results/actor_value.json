@@ -1,0 +1,1589 @@
+{
+  "static_upper_bound": {
+    "per_stage": [
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7181726031117835,
+        "oracle_blocked": 0.8155519896236924,
+        "gain": 0.09737938651190892,
+        "share_actors_gain_over_0.2": 0.18181818181818182,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.684969818913481,
+        "oracle_blocked": 0.7745511960652806,
+        "gain": 0.08958137715179969,
+        "share_actors_gain_over_0.2": 0.23333333333333334,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.771079195559029,
+        "oracle_blocked": 0.8703656165644004,
+        "gain": 0.09928642100537106,
+        "share_actors_gain_over_0.2": 0.19834710743801653,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7466716968477531,
+        "oracle_blocked": 0.860873015873016,
+        "gain": 0.11420131902526265,
+        "share_actors_gain_over_0.2": 0.3,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.6012901572112099,
+        "oracle_blocked": 0.6791065991424845,
+        "gain": 0.07781644193127446,
+        "share_actors_gain_over_0.2": 0.1487603305785124,
+        "mass_without_any_mitigation": 0.033411265767725094
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.6057894736842105,
+        "oracle_blocked": 0.6515350877192982,
+        "gain": 0.04574561403508772,
+        "share_actors_gain_over_0.2": 0.1,
+        "mass_without_any_mitigation": 0.056359649122807
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7996310507674144,
+        "oracle_blocked": 0.8172474057043435,
+        "gain": 0.017616354936929098,
+        "share_actors_gain_over_0.2": 0.05785123966942149,
+        "mass_without_any_mitigation": 0.033411265767725094
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7854166666666667,
+        "oracle_blocked": 0.7896271929824562,
+        "gain": 0.004210526315789468,
+        "share_actors_gain_over_0.2": 0.03333333333333333,
+        "mass_without_any_mitigation": 0.056359649122807
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.21067835628238807,
+        "oracle_blocked": 0.3072518286475242,
+        "gain": 0.09657347236513607,
+        "share_actors_gain_over_0.2": 0.2066115702479339,
+        "mass_without_any_mitigation": 0.2939401199172775
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.19985493019197206,
+        "oracle_blocked": 0.32390270506108204,
+        "gain": 0.12404777486910995,
+        "share_actors_gain_over_0.2": 0.2,
+        "mass_without_any_mitigation": 0.28112347294938916
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.37641073872049635,
+        "oracle_blocked": 0.4486008934877423,
+        "gain": 0.07219015476724595,
+        "share_actors_gain_over_0.2": 0.1652892561983471,
+        "mass_without_any_mitigation": 0.2939401199172775
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.3715924956369983,
+        "oracle_blocked": 0.47384889470622465,
+        "gain": 0.10225639906922629,
+        "share_actors_gain_over_0.2": 0.2,
+        "mass_without_any_mitigation": 0.28112347294938916
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7182852223085335,
+        "oracle_blocked": 0.7391373506643674,
+        "gain": 0.020852128355833888,
+        "share_actors_gain_over_0.2": 0.024793388429752067,
+        "mass_without_any_mitigation": 0.0016995726605410402
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7568536490683226,
+        "oracle_blocked": 0.7602617106625256,
+        "gain": 0.0034080615942028974,
+        "share_actors_gain_over_0.2": 0.0,
+        "mass_without_any_mitigation": 0.000747282608695652
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7543635070837057,
+        "oracle_blocked": 0.8167522876048973,
+        "gain": 0.06238878052119161,
+        "share_actors_gain_over_0.2": 0.1487603305785124,
+        "mass_without_any_mitigation": 0.0016995726605410402
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7887671454451347,
+        "oracle_blocked": 0.8331628493788821,
+        "gain": 0.04439570393374745,
+        "share_actors_gain_over_0.2": 0.1,
+        "mass_without_any_mitigation": 0.000747282608695652
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.29117901981007377,
+        "oracle_blocked": 0.42103991744802133,
+        "gain": 0.12986089763794761,
+        "share_actors_gain_over_0.2": 0.2396694214876033,
+        "mass_without_any_mitigation": 0.2186278928127556
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.262086003707308,
+        "oracle_blocked": 0.3837497217519161,
+        "gain": 0.12166371804460809,
+        "share_actors_gain_over_0.2": 0.2,
+        "mass_without_any_mitigation": 0.21672410750415452
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.3557563137112041,
+        "oracle_blocked": 0.5121923691231537,
+        "gain": 0.1564360554119496,
+        "share_actors_gain_over_0.2": 0.2644628099173554,
+        "mass_without_any_mitigation": 0.2186278928127556
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.32612951422102177,
+        "oracle_blocked": 0.486567433481893,
+        "gain": 0.16043791926087123,
+        "share_actors_gain_over_0.2": 0.26666666666666666,
+        "mass_without_any_mitigation": 0.21672410750415452
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.48277375017090457,
+        "oracle_blocked": 0.5549734449976115,
+        "gain": 0.07219969482670695,
+        "share_actors_gain_over_0.2": 0.14049586776859505,
+        "mass_without_any_mitigation": 0.1666610867360358
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.4717094531891352,
+        "oracle_blocked": 0.6233711675054433,
+        "gain": 0.15166171431630796,
+        "share_actors_gain_over_0.2": 0.36666666666666664,
+        "mass_without_any_mitigation": 0.1306235946032766
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.624195159917967,
+        "oracle_blocked": 0.6571733160773882,
+        "gain": 0.032978156159421054,
+        "share_actors_gain_over_0.2": 0.10743801652892562,
+        "mass_without_any_mitigation": 0.1666610867360358
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.6145594415890352,
+        "oracle_blocked": 0.6932628627262022,
+        "gain": 0.07870342113716675,
+        "share_actors_gain_over_0.2": 0.16666666666666666,
+        "mass_without_any_mitigation": 0.1306235946032766
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.09610987477115332,
+        "oracle_blocked": 0.1432122194366968,
+        "gain": 0.04710234466554349,
+        "share_actors_gain_over_0.2": 0.0743801652892562,
+        "mass_without_any_mitigation": 0.7852548784063124
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.09845467441055676,
+        "oracle_blocked": 0.15181691674338732,
+        "gain": 0.05336224233283057,
+        "share_actors_gain_over_0.2": 0.13333333333333333,
+        "mass_without_any_mitigation": 0.7730981028775147
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.19217799195618834,
+        "oracle_blocked": 0.19551209303579256,
+        "gain": 0.003334101079604238,
+        "share_actors_gain_over_0.2": 0.008264462809917356,
+        "mass_without_any_mitigation": 0.7852548784063124
+      },
+      {
+        "p_off_profile": 0.25,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.20428374729845317,
+        "oracle_blocked": 0.20176363669010727,
+        "gain": -0.0025201106083459018,
+        "share_actors_gain_over_0.2": 0.0,
+        "mass_without_any_mitigation": 0.7730981028775147
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7270653396965816,
+        "oracle_blocked": 0.8602516476268078,
+        "gain": 0.13318630793022598,
+        "share_actors_gain_over_0.2": 0.23140495867768596,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.6872219986586181,
+        "oracle_blocked": 0.8157212161860047,
+        "gain": 0.12849921752738655,
+        "share_actors_gain_over_0.2": 0.3333333333333333,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7755297764548724,
+        "oracle_blocked": 0.9001676034166431,
+        "gain": 0.12463782696177061,
+        "share_actors_gain_over_0.2": 0.2066115702479339,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "entry",
+        "tactics": [
+          "initial-access"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7462407780013414,
+        "oracle_blocked": 0.8907784484685893,
+        "gain": 0.14453767046724791,
+        "share_actors_gain_over_0.2": 0.3,
+        "mass_without_any_mitigation": 0.0
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.6004955570745044,
+        "oracle_blocked": 0.7000518859131301,
+        "gain": 0.09955632883862549,
+        "share_actors_gain_over_0.2": 0.1652892561983471,
+        "mass_without_any_mitigation": 0.03272509786863854
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.6058947368421052,
+        "oracle_blocked": 0.6648596491228069,
+        "gain": 0.058964912280701755,
+        "share_actors_gain_over_0.2": 0.1,
+        "mass_without_any_mitigation": 0.06026315789473682
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7995572609208974,
+        "oracle_blocked": 0.8305707450444293,
+        "gain": 0.031013484123531988,
+        "share_actors_gain_over_0.2": 0.05785123966942149,
+        "mass_without_any_mitigation": 0.03272509786863854
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "lateral",
+        "tactics": [
+          "lateral-movement"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7825000000000002,
+        "oracle_blocked": 0.7941842105263159,
+        "gain": 0.011684210526315804,
+        "share_actors_gain_over_0.2": 0.03333333333333333,
+        "mass_without_any_mitigation": 0.06026315789473682
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.2133724917622514,
+        "oracle_blocked": 0.3328664451666963,
+        "gain": 0.11949395340444484,
+        "share_actors_gain_over_0.2": 0.23140495867768596,
+        "mass_without_any_mitigation": 0.2982778821206283
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.20038438045375218,
+        "oracle_blocked": 0.35283682373472947,
+        "gain": 0.15245244328097732,
+        "share_actors_gain_over_0.2": 0.23333333333333334,
+        "mass_without_any_mitigation": 0.2828979057591623
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.37839445714522385,
+        "oracle_blocked": 0.47440634182601016,
+        "gain": 0.0960118846807863,
+        "share_actors_gain_over_0.2": 0.17355371900826447,
+        "mass_without_any_mitigation": 0.2982778821206283
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "objective",
+        "tactics": [
+          "collection",
+          "exfiltration",
+          "impact"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.37261256544502613,
+        "oracle_blocked": 0.5038484584060501,
+        "gain": 0.13123589296102384,
+        "share_actors_gain_over_0.2": 0.23333333333333334,
+        "mass_without_any_mitigation": 0.2828979057591623
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7255292232919793,
+        "oracle_blocked": 0.7587106885658359,
+        "gain": 0.03318146527385658,
+        "share_actors_gain_over_0.2": 0.06611570247933884,
+        "mass_without_any_mitigation": 0.0014960089317796839
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.7718113354037268,
+        "oracle_blocked": 0.778174560041408,
+        "gain": 0.006363224637681157,
+        "share_actors_gain_over_0.2": 0.0,
+        "mass_without_any_mitigation": 0.00035326086956521746
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.7598557737178379,
+        "oracle_blocked": 0.8327550088700376,
+        "gain": 0.07289923515219959,
+        "share_actors_gain_over_0.2": 0.1652892561983471,
+        "mass_without_any_mitigation": 0.0014960089317796839
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage1",
+        "tactics": [
+          "execution"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.8011401397515526,
+        "oracle_blocked": 0.8490888975155279,
+        "gain": 0.047948757763975176,
+        "share_actors_gain_over_0.2": 0.1,
+        "mass_without_any_mitigation": 0.00035326086956521746
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.2962734625155439,
+        "oracle_blocked": 0.46278760064772034,
+        "gain": 0.1665141381321764,
+        "share_actors_gain_over_0.2": 0.2809917355371901,
+        "mass_without_any_mitigation": 0.21601839284127536
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.2613618431922251,
+        "oracle_blocked": 0.4158661582488961,
+        "gain": 0.1545043150566711,
+        "share_actors_gain_over_0.2": 0.23333333333333334,
+        "mass_without_any_mitigation": 0.21373385047095395
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.3609389900660103,
+        "oracle_blocked": 0.5504173240016705,
+        "gain": 0.18947833393566027,
+        "share_actors_gain_over_0.2": 0.30578512396694213,
+        "mass_without_any_mitigation": 0.21601839284127536
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage2",
+        "tactics": [
+          "persistence",
+          "stealth",
+          "defense-impairment"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.3253868306777915,
+        "oracle_blocked": 0.519812421050872,
+        "gain": 0.19442559037308038,
+        "share_actors_gain_over_0.2": 0.3,
+        "mass_without_any_mitigation": 0.21373385047095395
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.48580670986350716,
+        "oracle_blocked": 0.5807497438638705,
+        "gain": 0.09494303400036343,
+        "share_actors_gain_over_0.2": 0.19008264462809918,
+        "mass_without_any_mitigation": 0.1731381804083313
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.4725295534853839,
+        "oracle_blocked": 0.6666790876967557,
+        "gain": 0.19414953421137168,
+        "share_actors_gain_over_0.2": 0.4,
+        "mass_without_any_mitigation": 0.12989318984902024
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.6258304227613957,
+        "oracle_blocked": 0.6743422899548989,
+        "gain": 0.048511867193503234,
+        "share_actors_gain_over_0.2": 0.12396694214876033,
+        "mass_without_any_mitigation": 0.1731381804083313
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage3",
+        "tactics": [
+          "privilege-escalation",
+          "credential-access"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.6142675607666775,
+        "oracle_blocked": 0.7206080147767427,
+        "gain": 0.10634045401006534,
+        "share_actors_gain_over_0.2": 0.2,
+        "mass_without_any_mitigation": 0.12989318984902024
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 1,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.09899214786186102,
+        "oracle_blocked": 0.15195513326407833,
+        "gain": 0.05296298540221729,
+        "share_actors_gain_over_0.2": 0.09090909090909091,
+        "mass_without_any_mitigation": 0.7854431089895357
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 1,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.11070529470529471,
+        "oracle_blocked": 0.16170770079593608,
+        "gain": 0.05100240609064137,
+        "share_actors_gain_over_0.2": 0.1,
+        "mass_without_any_mitigation": 0.7708549783549782
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 2,
+        "actors": "train",
+        "n": 121,
+        "greedy_blocked": 0.19320785882404742,
+        "oracle_blocked": 0.20053949574975338,
+        "gain": 0.007331636925705961,
+        "share_actors_gain_over_0.2": 0.01652892561983471,
+        "mass_without_any_mitigation": 0.7854431089895357
+      },
+      {
+        "p_off_profile": 0.1,
+        "stage_group": "stage4",
+        "tactics": [
+          "discovery"
+        ],
+        "k": 2,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_blocked": 0.20773476523476525,
+        "oracle_blocked": 0.207837832102538,
+        "gain": 0.00010306686777275531,
+        "share_actors_gain_over_0.2": 0.0,
+        "mass_without_any_mitigation": 0.7708549783549782
+      }
+    ],
+    "whole_profile": [
+      {
+        "k": 3,
+        "actors": "train",
+        "n": 121,
+        "greedy_covered": 0.40278985341008794,
+        "oracle_covered": 0.4896382732681687,
+        "gain": 0.08684841985808078,
+        "mean_overlap_of_sets": 0.3553719008264462,
+        "greedy_set": [
+          "User Account Management",
+          "Execution Prevention",
+          "User Training"
+        ]
+      },
+      {
+        "k": 3,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_covered": 0.4124212347411645,
+        "oracle_covered": 0.4909017633421475,
+        "gain": 0.07848052860098303,
+        "mean_overlap_of_sets": 0.32222222222222224,
+        "greedy_set": [
+          "User Account Management",
+          "Execution Prevention",
+          "User Training"
+        ]
+      },
+      {
+        "k": 6,
+        "actors": "train",
+        "n": 121,
+        "greedy_covered": 0.5691264972081079,
+        "oracle_covered": 0.6014996032158819,
+        "gain": 0.03237310600777399,
+        "mean_overlap_of_sets": 0.5661157024793388,
+        "greedy_set": [
+          "User Account Management",
+          "Execution Prevention",
+          "User Training",
+          "Privileged Account Management",
+          "Audit",
+          "Network Intrusion Prevention"
+        ]
+      },
+      {
+        "k": 6,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_covered": 0.560656947194153,
+        "oracle_covered": 0.5902311067030992,
+        "gain": 0.029574159508946152,
+        "mean_overlap_of_sets": 0.5499999999999999,
+        "greedy_set": [
+          "User Account Management",
+          "Execution Prevention",
+          "User Training",
+          "Privileged Account Management",
+          "Audit",
+          "Network Intrusion Prevention"
+        ]
+      },
+      {
+        "k": 10,
+        "actors": "train",
+        "n": 121,
+        "greedy_covered": 0.6231143345056132,
+        "oracle_covered": 0.6559268298948532,
+        "gain": 0.032812495389240026,
+        "mean_overlap_of_sets": 0.7000000000000001,
+        "greedy_set": [
+          "User Account Management",
+          "Execution Prevention",
+          "User Training",
+          "Privileged Account Management",
+          "Audit",
+          "Network Intrusion Prevention",
+          "Behavior Prevention on Endpoint",
+          "Disable or Remove Feature or Program",
+          "Restrict Web-Based Content",
+          "Antivirus/Antimalware"
+        ]
+      },
+      {
+        "k": 10,
+        "actors": "heldout",
+        "n": 30,
+        "greedy_covered": 0.6222659128906098,
+        "oracle_covered": 0.6502017695954471,
+        "gain": 0.027935856704837225,
+        "mean_overlap_of_sets": 0.7066666666666668,
+        "greedy_set": [
+          "User Account Management",
+          "Execution Prevention",
+          "User Training",
+          "Privileged Account Management",
+          "Audit",
+          "Network Intrusion Prevention",
+          "Behavior Prevention on Endpoint",
+          "Disable or Remove Feature or Program",
+          "Restrict Web-Based Content",
+          "Antivirus/Antimalware"
+        ]
+      }
+    ],
+    "techniques_without_any_mitigation": 0.2883787661406026
+  },
+  "simulation": {
+    "current": {
+      "env_config": {
+        "subnet_sizes": [
+          8,
+          5,
+          2
+        ],
+        "subnet_names": [
+          "user",
+          "server",
+          "critical"
+        ],
+        "subnet_criticality": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "subnet_platform_probs": [
+          [
+            0.7,
+            0.05,
+            0.25
+          ],
+          [
+            0.45,
+            0.55,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "links_per_lower_host": [
+          1,
+          2
+        ],
+        "horizon": 60,
+        "p_success": 0.75,
+        "mitigation_efficacy": 0.6,
+        "p_off_profile": 0.25,
+        "p_random_host": 0.2,
+        "attacker_actions_per_step": 2,
+        "p_detect": 0.3,
+        "p_detect_monitored": 0.9,
+        "p_false_alert": 0.15,
+        "mitigation_budget": 6,
+        "monitor_budget": 5,
+        "max_isolated_fraction": 0.3,
+        "allow_isolate_critical": false,
+        "restore_steps": 6,
+        "restore_budget": null,
+        "disruption_by_criticality": true,
+        "w_compromise": 0.7,
+        "w_disruption": 0.2,
+        "w_action_cost": 0.1,
+        "cost_mitigation": 1.0,
+        "cost_isolate": 0.3,
+        "cost_restore": 0.5,
+        "cost_monitor": 0.2,
+        "stage_compromise": [
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "belief_epsilon": 0.25,
+        "belief_prior_unknown": 0.2,
+        "features": "full"
+      },
+      "sets": {
+        "train_actors": {
+          "n_actors": 121,
+          "episodes": 300,
+          "policies": {
+            "noop": {
+              "normalized_return": {
+                "mean": -0.6669871794871793,
+                "se": 0.0038871669473802333
+              },
+              "breach_rate": {
+                "mean": 1.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.348798820463834,
+              "mean_disruption": 0.0,
+              "invalid_actions": 0
+            },
+            "restore_only": {
+              "normalized_return": {
+                "mean": -0.20209850427350426,
+                "se": 0.0036269523790028345
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.1883739316239316,
+              "mean_disruption": 0.20135042735042738,
+              "invalid_actions": 0
+            },
+            "greedy_coverage": {
+              "normalized_return": {
+                "mean": -0.13571004273504272,
+                "se": 0.0036370726491160707
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.09231410256410258,
+              "mean_disruption": 0.16083974358974354,
+              "invalid_actions": 0
+            },
+            "belief_greedy": {
+              "normalized_return": {
+                "mean": -0.1394919871794872,
+                "se": 0.0036757543178897556
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.09592200854700855,
+              "mean_disruption": 0.16567735042735043,
+              "invalid_actions": 0
+            },
+            "oracle_playbook": {
+              "normalized_return": {
+                "mean": -0.13990811965811967,
+                "se": 0.0037086617776010706
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.09726923076923076,
+              "mean_disruption": 0.16373717948717947,
+              "invalid_actions": 0
+            }
+          },
+          "paired_tests": {
+            "oracle_playbook_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": -0.2518846153846153,
+                "t": -1.0144353426328812,
+                "p": 0.31119523671442306,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            },
+            "belief_greedy_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": -0.2269166666666667,
+                "t": -0.952780929156751,
+                "p": 0.3414706647306835,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            },
+            "oracle_playbook_vs_belief_greedy": {
+              "return": {
+                "mean_diff": -0.024967948717948545,
+                "t": -0.10626196841317283,
+                "p": 0.9154457624933319,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            },
+            "greedy_coverage_vs_restore_only": {
+              "return": {
+                "mean_diff": 3.983307692307692,
+                "t": 14.152973078792806,
+                "p": 3.688702745625874e-35,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            }
+          }
+        },
+        "heldout_actors": {
+          "n_actors": 30,
+          "episodes": 300,
+          "policies": {
+            "noop": {
+              "normalized_return": {
+                "mean": -0.6582776709401709,
+                "se": 0.0037833048191654103
+              },
+              "breach_rate": {
+                "mean": 1.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.3519978676653297,
+              "mean_disruption": 0.0,
+              "invalid_actions": 0
+            },
+            "restore_only": {
+              "normalized_return": {
+                "mean": -0.2075409188034188,
+                "se": 0.003745149681125772
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.19551602564102563,
+              "mean_disruption": 0.20385683760683762,
+              "invalid_actions": 0
+            },
+            "greedy_coverage": {
+              "normalized_return": {
+                "mean": -0.13652200854700855,
+                "se": 0.003747371509129694
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.09290598290598293,
+              "mean_disruption": 0.16284188034188032,
+              "invalid_actions": 0
+            },
+            "belief_greedy": {
+              "normalized_return": {
+                "mean": -0.14257948717948718,
+                "se": 0.0038500619611179067
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.09974145299145301,
+              "mean_disruption": 0.1677051282051282,
+              "invalid_actions": 0
+            },
+            "oracle_playbook": {
+              "normalized_return": {
+                "mean": -0.13841079059829062,
+                "se": 0.0036570611088917945
+              },
+              "breach_rate": {
+                "mean": 0.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.09388995726495727,
+              "mean_disruption": 0.16653632478632477,
+              "invalid_actions": 0
+            }
+          },
+          "paired_tests": {
+            "oracle_playbook_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": -0.11332692307692308,
+                "t": -0.445002740669465,
+                "p": 0.6566397486127171,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            },
+            "belief_greedy_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": -0.3634487179487181,
+                "t": -1.5084314149130091,
+                "p": 0.1325000449323496,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            },
+            "oracle_playbook_vs_belief_greedy": {
+              "return": {
+                "mean_diff": 0.250121794871795,
+                "t": 1.0223714401065613,
+                "p": 0.3074315931462594,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            },
+            "greedy_coverage_vs_restore_only": {
+              "return": {
+                "mean_diff": 4.261134615384614,
+                "t": 14.963715900001045,
+                "p": 3.5783085121375026e-38,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0
+            }
+          }
+        }
+      }
+    },
+    "scarce": {
+      "env_config": {
+        "subnet_sizes": [
+          8,
+          5,
+          2
+        ],
+        "subnet_names": [
+          "user",
+          "server",
+          "critical"
+        ],
+        "subnet_criticality": [
+          1.0,
+          2.0,
+          4.0
+        ],
+        "subnet_platform_probs": [
+          [
+            0.7,
+            0.05,
+            0.25
+          ],
+          [
+            0.45,
+            0.55,
+            0.0
+          ],
+          [
+            0.5,
+            0.5,
+            0.0
+          ]
+        ],
+        "links_per_lower_host": [
+          1,
+          2
+        ],
+        "horizon": 60,
+        "p_success": 0.75,
+        "mitigation_efficacy": 0.85,
+        "p_off_profile": 0.1,
+        "p_random_host": 0.2,
+        "attacker_actions_per_step": 2,
+        "p_detect": 0.3,
+        "p_detect_monitored": 0.9,
+        "p_false_alert": 0.15,
+        "mitigation_budget": 3,
+        "monitor_budget": 5,
+        "max_isolated_fraction": 0.3,
+        "allow_isolate_critical": false,
+        "restore_steps": 6,
+        "restore_budget": 3,
+        "disruption_by_criticality": true,
+        "w_compromise": 0.7,
+        "w_disruption": 0.2,
+        "w_action_cost": 0.1,
+        "cost_mitigation": 1.0,
+        "cost_isolate": 0.3,
+        "cost_restore": 0.5,
+        "cost_monitor": 0.2,
+        "stage_compromise": [
+          0.0,
+          0.5,
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "belief_epsilon": 0.25,
+        "belief_prior_unknown": 0.2,
+        "features": "full"
+      },
+      "sets": {
+        "train_actors": {
+          "n_actors": 121,
+          "episodes": 300,
+          "policies": {
+            "noop": {
+              "normalized_return": {
+                "mean": -0.6669871794871793,
+                "se": 0.0038871669473802333
+              },
+              "breach_rate": {
+                "mean": 1.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.348798820463834,
+              "mean_disruption": 0.0,
+              "invalid_actions": 0
+            },
+            "restore_only": {
+              "normalized_return": {
+                "mean": -0.6106479700854701,
+                "se": 0.004286950439260328
+              },
+              "breach_rate": {
+                "mean": 1.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.31581195503923754,
+              "mean_disruption": 0.027232817020473435,
+              "invalid_actions": 0
+            },
+            "greedy_coverage": {
+              "normalized_return": {
+                "mean": -0.4464215811965812,
+                "se": 0.008453127763325068
+              },
+              "breach_rate": {
+                "mean": 0.9233333333333333,
+                "se": 0.015386751988387175
+              },
+              "mean_compromise": 0.23358021894898556,
+              "mean_disruption": 0.020081560488718526,
+              "invalid_actions": 0
+            },
+            "belief_greedy": {
+              "normalized_return": {
+                "mean": -0.47641121794871805,
+                "se": 0.008957502084833119
+              },
+              "breach_rate": {
+                "mean": 0.91,
+                "se": 0.01655031853102111
+              },
+              "mean_compromise": 0.2303578335401322,
+              "mean_disruption": 0.021777550123129246,
+              "invalid_actions": 0
+            },
+            "oracle_playbook": {
+              "normalized_return": {
+                "mean": -0.4267410256410256,
+                "se": 0.009603490272413626
+              },
+              "breach_rate": {
+                "mean": 0.8533333333333334,
+                "se": 0.020459238826580576
+              },
+              "mean_compromise": 0.23826106657893784,
+              "mean_disruption": 0.019861431783254935,
+              "invalid_actions": 0
+            }
+          },
+          "paired_tests": {
+            "oracle_playbook_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": 1.1808333333333334,
+                "t": 1.8141002997052824,
+                "p": 0.07066450278128603,
+                "n": 300
+              },
+              "breach_rate_diff": -0.06999999999999995
+            },
+            "belief_greedy_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": -1.799378205128205,
+                "t": -3.1920926782249266,
+                "p": 0.0015628652084533135,
+                "n": 300
+              },
+              "breach_rate_diff": -0.013333333333333308
+            },
+            "oracle_playbook_vs_belief_greedy": {
+              "return": {
+                "mean_diff": 2.9802115384615386,
+                "t": 4.787815922510977,
+                "p": 2.6560271879477305e-06,
+                "n": 300
+              },
+              "breach_rate_diff": -0.05666666666666664
+            },
+            "greedy_coverage_vs_restore_only": {
+              "return": {
+                "mean_diff": 9.853583333333335,
+                "t": 17.444306967821117,
+                "p": 1.7125605697511538e-47,
+                "n": 300
+              },
+              "breach_rate_diff": -0.07666666666666666
+            }
+          }
+        },
+        "heldout_actors": {
+          "n_actors": 30,
+          "episodes": 300,
+          "policies": {
+            "noop": {
+              "normalized_return": {
+                "mean": -0.6582776709401709,
+                "se": 0.0037833048191654103
+              },
+              "breach_rate": {
+                "mean": 1.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.3519978676653297,
+              "mean_disruption": 0.0,
+              "invalid_actions": 0
+            },
+            "restore_only": {
+              "normalized_return": {
+                "mean": -0.6155021367521367,
+                "se": 0.0044127872950726005
+              },
+              "breach_rate": {
+                "mean": 1.0,
+                "se": 0.0
+              },
+              "mean_compromise": 0.3124834805107512,
+              "mean_disruption": 0.026587900258905228,
+              "invalid_actions": 0
+            },
+            "greedy_coverage": {
+              "normalized_return": {
+                "mean": -0.47705576923076926,
+                "se": 0.007409895366084867
+              },
+              "breach_rate": {
+                "mean": 0.9566666666666667,
+                "se": 0.01177486063591281
+              },
+              "mean_compromise": 0.23431815513566287,
+              "mean_disruption": 0.020597146000232873,
+              "invalid_actions": 0
+            },
+            "belief_greedy": {
+              "normalized_return": {
+                "mean": -0.490259294871795,
+                "se": 0.007908187051538033
+              },
+              "breach_rate": {
+                "mean": 0.96,
+                "se": 0.011332611951597257
+              },
+              "mean_compromise": 0.23571049525206975,
+              "mean_disruption": 0.021386210927474017,
+              "invalid_actions": 0
+            },
+            "oracle_playbook": {
+              "normalized_return": {
+                "mean": -0.4082094017094017,
+                "se": 0.009780981949951676
+              },
+              "breach_rate": {
+                "mean": 0.8033333333333333,
+                "se": 0.02298675559401019
+              },
+              "mean_compromise": 0.243691685550077,
+              "mean_disruption": 0.01881489470442671,
+              "invalid_actions": 0
+            }
+          },
+          "paired_tests": {
+            "oracle_playbook_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": 4.130782051282052,
+                "t": 6.256871123707518,
+                "p": 1.3577732958398074e-09,
+                "n": 300
+              },
+              "breach_rate_diff": -0.15333333333333332
+            },
+            "belief_greedy_vs_greedy_coverage": {
+              "return": {
+                "mean_diff": -0.7922115384615385,
+                "t": -1.4429870778931058,
+                "p": 0.15007090023079525,
+                "n": 300
+              },
+              "breach_rate_diff": 0.0033333333333332993
+            },
+            "oracle_playbook_vs_belief_greedy": {
+              "return": {
+                "mean_diff": 4.92299358974359,
+                "t": 7.559291230865695,
+                "p": 4.998477876080409e-13,
+                "n": 300
+              },
+              "breach_rate_diff": -0.15666666666666662
+            },
+            "greedy_coverage_vs_restore_only": {
+              "return": {
+                "mean_diff": 8.30678205128205,
+                "t": 16.258395238762315,
+                "p": 5.0072349965393836e-43,
+                "n": 300
+              },
+              "breach_rate_diff": -0.043333333333333335
+            }
+          }
+        }
+      }
+    }
+  },
+  "seeds": "test seeds 2*10**12 + i (evaluate.episode_plan)",
+  "catalog_inputs": {
+    "snapshot_sha256": "0e862f1f9fc4e9e920e28dcc8dfea5de1f144f8301b8ee070315bb391f7eba93",
+    "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3"
+  },
+  "minutes": 6.3
+}

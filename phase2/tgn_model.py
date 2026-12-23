@@ -1,454 +1,219 @@
 """
-tgn_model.py — Phase 2: Attention-Guided Confidence-Weighted TGN
-=================================================================
+tgn_model.py - Phase 2: confidence-weighted, relation-aware temporal graph encoder.
 
-Architecture (per Implementation Plan 2A):
+Changes from the audited version (see AUDIT.md):
+  * Finding 6: the composite weight w = c_nlp * a * tau * w_thr now scales the
+    WHOLE neighbour message (value of the neighbour + edge term), after the
+    attention softmax.  w = 0 for every edge gives exactly the same node
+    representation as a graph with no edges.
+  * Finding 3: tau = exp(-lambda * relu(dt - delta)) with dt the real edge age in
+    hours; lambda and the offset delta are learned (lambda in log space).
+  * Finding 2: relation-aware.  Edge embedding includes a relation embedding
+    (reverse edges get their own ids), and the decoder is a relation-specific
+    Hadamard (DistMult) term plus a relation-conditioned MLP on the same product.
+  * Finding 9: node inputs are content features (hashed name + node type), so a
+    node never seen in training still gets a representation.  There is no
+    per-node-id embedding table.
 
-  ┌─────────────────────────────────────────────────────────────┐
-  │         ConfidenceWeightedTGN                               │
-  │                                                             │
-  │  edge_attr = [c_nlp | source_reputation | norm_corrob]      │
-  │                  ↓                                          │
-  │  ConfidenceEdgeEncoder  →  edge_emb (dim=edge_hidden_dim)   │
-  │                  ↓                                          │
-  │  ConfidenceAttentionAggregator                              │
-  │    Neighbor Weight = Confidence * Attention Score           │
-  │                      * Temporal Importance                  │
-  │                  ↓                                          │
-  │  TransformerConv layers (num_layers)                        │
-  │                  ↓                                          │
-  │  LinkPredictor (dot product)  -> future edge probability    │
-  └─────────────────────────────────────────────────────────────┘
-
-Edge Feature Columns (from Phase 1 to_pyg_data()):
-  Col 0: c_nlp               — raw NLP extraction confidence in [0.5, 1.0]
-  Col 1: source_reputation   — source trust (MITRE=1.0, TIRE=0.70)
-  Col 2: norm_corroboration  — log1p(obs_count) / log1p(max_obs) in [0.2, 1.0]
-
-Design Decisions:
-  - Attention scores are computed by a 2-layer MLP over edge embeddings so the
-    model can learn non-linear interactions between confidence signals.
-  - Temporal importance = exp(-lambda * delta_t_normalized), aligned with Phase 1.
-  - threshold_weight (from Phase 1 policy: 1.0/c/0.3) is injected as a hard gate
-    multiplier BEFORE the attention so FLAGGED edges are structurally visible but
-    down-weighted in every attention head.
-  - Gradient clipping (max_norm=1.0) and LR warm-up are in train_tgn.py.
+Kept: 64-d edge embeddings, 128-d node representations, 2 attention layers with
+4 heads (TransformerConv-style query/key/value attention).
 """
 
+from __future__ import annotations
+
 import math
-from typing import Optional, Tuple
+from typing import Dict, Optional
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from torch import Tensor
+from torch_geometric.nn import MessagePassing
+from torch_geometric.utils import softmax as pyg_softmax
 
-# Graceful PyG import
-try:
-    from torch_geometric.nn import TransformerConv
-    _PYG_AVAILABLE = True
-except ImportError:
-    _PYG_AVAILABLE = False
-    print("[tgn_model] WARNING: torch_geometric not installed. "
-          "Install with: pip install torch-geometric")
+from phase2_data import COL_C_NLP, EncGraph
+
+EDGE_FEAT_DIM = 3
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Constants — aligned with Phase 1 decay formula
-# ─────────────────────────────────────────────────────────────────────────────
-LAMBDA_DECAY: float = 0.01     # Identical to Phase 1 tkg_store.py
-
-# Edge feature column indices (must match Phase 1 to_pyg_data() export order)
-COL_C_NLP             = 0
-COL_SOURCE_REPUTATION = 1
-COL_NORM_CORROB       = 2
-EDGE_FEAT_DIM         = 3      # [c_nlp, source_reputation, norm_corroboration]
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 1. ConfidenceEdgeEncoder
-# ─────────────────────────────────────────────────────────────────────────────
 class ConfidenceEdgeEncoder(nn.Module):
-    """
-    Maps Phase 1 edge features [c_nlp, source_rep, norm_corrob] to a
-    dense embedding. Uses LayerNorm to prevent magnitude differences between
-    c_nlp (mean~0.95) and norm_corroboration (mean~0.23) from dominating.
-    """
+    """[c_nlp, source_reputation, corroboration] (+ relation) -> 64-d edge embedding."""
 
-    def __init__(self, edge_feat_dim: int = EDGE_FEAT_DIM,
-                 hidden_dim: int = 64, out_dim: int = 64):
+    def __init__(self, num_rel_dir: int, out_dim: int = 64, use_relations: bool = True):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(edge_feat_dim, hidden_dim),
-            nn.LayerNorm(hidden_dim),
-            nn.GELU(),
-            nn.Linear(hidden_dim, out_dim),
-            nn.LayerNorm(out_dim),
-        )
+        self.mlp = nn.Sequential(nn.Linear(EDGE_FEAT_DIM, out_dim), nn.LayerNorm(out_dim), nn.GELU(),
+                                 nn.Linear(out_dim, out_dim), nn.LayerNorm(out_dim))
+        self.use_relations = use_relations
+        self.rel = nn.Embedding(num_rel_dir, out_dim) if use_relations else None
+        if self.rel is not None:
+            nn.init.normal_(self.rel.weight, std=0.1)
 
-    def forward(self, edge_attr: Tensor) -> Tensor:
-        """edge_attr: [E, 3] -> edge_emb: [E, out_dim]"""
-        return self.net(edge_attr)
+    def forward(self, edge_attr: Tensor, rel_dir: Tensor) -> Tensor:
+        e = self.mlp(edge_attr)
+        if self.use_relations:
+            e = e + self.rel(rel_dir)
+        return e
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 2. ConfidenceScoreHead
-# ─────────────────────────────────────────────────────────────────────────────
-class ConfidenceScoreHead(nn.Module):
-    """
-    Produces a scalar attention score per edge in [0, 1] via sigmoid.
-    Pre-computed before the message passing loop for efficiency.
-    """
+class TemporalImportance(nn.Module):
+    """tau(dt) = exp(-lambda * relu(dt - delta)), dt in hours; lambda>0 and delta>=0 learned."""
 
-    def __init__(self, edge_emb_dim: int = 64, hidden_dim: int = 32):
+    def __init__(self, lambda_init: float = 1e-3, offset_init_hours: float = 0.0, learn: bool = True):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(edge_emb_dim, hidden_dim),
-            nn.GELU(),
-            nn.Linear(hidden_dim, 1),
-            nn.Sigmoid(),
-        )
+        self.log_lambda = nn.Parameter(torch.tensor(math.log(lambda_init)), requires_grad=learn)
+        # softplus^-1(offset) ; offset_init 0 -> small positive start
+        raw = math.log(math.expm1(offset_init_hours)) if offset_init_hours > 0 else -10.0
+        self.raw_offset = nn.Parameter(torch.tensor(raw), requires_grad=learn)
 
-    def forward(self, edge_emb: Tensor) -> Tensor:
-        """edge_emb: [E, edge_emb_dim] -> attention_scores: [E, 1]"""
-        return self.net(edge_emb)
+    @property
+    def lam(self) -> Tensor:
+        return self.log_lambda.exp()
+
+    @property
+    def offset(self) -> Tensor:
+        return F.softplus(self.raw_offset)
+
+    def forward(self, dt_hours: Tensor) -> Tensor:
+        return torch.exp(-self.lam * F.relu(dt_hours - self.offset))
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 3. TemporalImportanceEncoder
-# ─────────────────────────────────────────────────────────────────────────────
-class TemporalImportanceEncoder(nn.Module):
-    """
-    Computes temporal importance: exp(-lambda * delta_t).
-    Mirrors Phase 1 effective_confidence decay formula exactly.
-    A learnable time_offset parameter allows the model to adjust
-    its effective time horizon during training.
-    """
+class CompositeWeight(nn.Module):
+    """w = c_nlp * a(edge) * tau(dt) * threshold_weight, all per edge, in [0,1]."""
 
-    def __init__(self, lambda_decay: float = LAMBDA_DECAY):
+    def __init__(self, edge_emb_dim: int = 64, lambda_init: float = 1e-3, use_temporal: bool = True):
         super().__init__()
-        self.lambda_decay = lambda_decay
-        self.time_offset  = nn.Parameter(torch.zeros(1))
+        self.attn = nn.Sequential(nn.Linear(edge_emb_dim, 32), nn.GELU(), nn.Linear(32, 1))
+        self.temporal = TemporalImportance(lambda_init)
+        self.use_temporal = use_temporal
 
-    def forward(self, delta_t_hours: Tensor) -> Tensor:
-        """
-        delta_t_hours: [E] or [E, 1] -> temporal_importance: [E, 1] in (0, 1]
-        """
-        if delta_t_hours.dim() == 1:
-            delta_t_hours = delta_t_hours.unsqueeze(-1)
-        offset = F.softplus(self.time_offset)   # strictly positive
-        decay  = torch.exp(-self.lambda_decay * (delta_t_hours + offset))
-        return decay.clamp(min=1e-6, max=1.0)
+    def forward(self, edge_attr: Tensor, edge_emb: Tensor, threshold_weight: Tensor,
+                dt_hours: Tensor) -> Dict[str, Tensor]:
+        c = edge_attr[:, COL_C_NLP]
+        a = torch.sigmoid(self.attn(edge_emb)).squeeze(-1)
+        tau = self.temporal(dt_hours) if self.use_temporal else torch.ones_like(c)
+        w = c * a * tau * threshold_weight
+        return {"w": w, "c_nlp": c, "a": a, "tau": tau, "w_thr": threshold_weight}
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 4. ConfidenceWeightedMessageAggregator
-#
-#    Core Phase 2A formula:
-#      composite_weight = c_nlp x attention_score x temporal_importance
-#                          x threshold_weight (Phase 1 policy gate)
-# ─────────────────────────────────────────────────────────────────────────────
-class ConfidenceWeightedMessageAggregator(nn.Module):
-    """
-    Computes per-edge composite weights for message modulation.
+class ConfidenceWeightedConv(MessagePassing):
+    """Multi-head attention conv where the composite weight scales the whole message.
 
-    threshold_weight (1.0/c/0.3) is a hard structural gate from Phase 1:
-      - ACCEPTED c>=0.90: weight = 1.0
-      - ACCEPTED 0.70-0.90: weight = c
-      - FLAGGED 0.50-0.70: weight = 0.3  (penalized regardless of attention)
-    This preserves TKG's UQ semantics in Phase 2.
+        alpha_ij = softmax_j( q_i . (k_j + e_ij) / sqrt(C) )
+        m_ij     = w_ij * alpha_ij * (v_j + e_ij)
+        out_i    = W_skip x_i + sum_j m_ij
     """
 
-    def __init__(self,
-                 edge_feat_dim: int = EDGE_FEAT_DIM,
-                 edge_emb_dim:  int = 64,
-                 lambda_decay:  float = LAMBDA_DECAY):
+    def __init__(self, dim: int = 128, heads: int = 4, edge_dim: int = 64, dropout: float = 0.1):
+        super().__init__(aggr="add", node_dim=0)
+        assert dim % heads == 0
+        self.H, self.C = heads, dim // heads
+        self.q = nn.Linear(dim, dim)
+        self.k = nn.Linear(dim, dim)
+        self.v = nn.Linear(dim, dim)
+        self.e = nn.Linear(edge_dim, dim, bias=False)
+        self.skip = nn.Linear(dim, dim)
+        self.dropout = dropout
+
+    def forward(self, x: Tensor, edge_index: Tensor, edge_emb: Tensor, w: Tensor) -> Tensor:
+        H, C = self.H, self.C
+        q = self.q(x).view(-1, H, C)
+        k = self.k(x).view(-1, H, C)
+        v = self.v(x).view(-1, H, C)
+        e = self.e(edge_emb).view(-1, H, C)
+        out = self.propagate(edge_index, q=q, k=k, v=v, e=e, w=w, size=None)
+        return out.view(-1, H * C) + self.skip(x)
+
+    def message(self, q_i, k_j, v_j, e, w, index, ptr, size_i):
+        alpha = ((q_i * (k_j + e)).sum(-1) / math.sqrt(self.C))           # [E,H]
+        alpha = pyg_softmax(alpha, index, ptr, size_i)
+        alpha = F.dropout(alpha, p=self.dropout, training=self.training)
+        return (v_j + e) * (alpha * w.view(-1, 1)).unsqueeze(-1)           # [E,H,C]
+
+
+class RelationalDecoder(nn.Module):
+    """Relation-aware Hadamard + relation MLP decoder.
+
+        query(h, r)  = h * r_vec  +  MLP([h ; r_vec])          (r_vec: relation vector,
+                                                                 separate vectors for
+                                                                 tail and head prediction)
+        score(h,r,t) = <query(h, r), t> / sqrt(d)
+
+    Scoring every candidate is one matrix product, so training can use every node
+    as a negative (filtered 1-vs-all softmax) and evaluation ranks against all nodes.
+    """
+
+    def __init__(self, num_relations: int, dim: int = 128, use_relations: bool = True):
         super().__init__()
-        self.edge_encoder     = ConfidenceEdgeEncoder(edge_feat_dim, 64, edge_emb_dim)
-        self.attention_head   = ConfidenceScoreHead(edge_emb_dim, 32)
-        self.temporal_encoder = TemporalImportanceEncoder(lambda_decay)
+        self.R = num_relations
+        self.use_relations = use_relations
+        n = num_relations if use_relations else 1
+        self.rel = nn.Parameter(torch.ones(2 * n, dim) + 0.1 * torch.randn(2 * n, dim))
+        self.mlp = nn.Sequential(nn.Linear(2 * dim, dim), nn.GELU(), nn.Linear(dim, dim))
+        self.scale = 1.0 / math.sqrt(dim)
 
-    def forward(self,
-                edge_attr:        Tensor,
-                threshold_weight: Tensor,
-                delta_t_hours:    Optional[Tensor] = None
-                ) -> Tuple[Tensor, Tensor]:
-        """
-        Args:
-            edge_attr:         [E, 3]  — Phase 1 PyG edge features
-            threshold_weight:  [E]    — Phase 1 policy gate (1.0 / c / 0.3)
-            delta_t_hours:     [E]    — edge age in hours; None -> assume fresh
+    def _rvec(self, r: Tensor, direction: str) -> Tensor:
+        n = self.R if self.use_relations else 1
+        r = r if self.use_relations else torch.zeros_like(r)
+        return self.rel[r + (n if direction == "head" else 0)]
 
-        Returns:
-            composite_weight:  [E, 1]
-            edge_emb:          [E, edge_emb_dim]
-        """
-        edge_emb   = self.edge_encoder(edge_attr)            # [E, edge_emb_dim]
-        attn_score = self.attention_head(edge_emb)           # [E, 1]
-        c_nlp      = edge_attr[:, COL_C_NLP:COL_C_NLP + 1]  # [E, 1]
+    def query(self, hq: Tensor, r: Tensor, direction: str = "tail") -> Tensor:
+        rv = self._rvec(r, direction)
+        return hq * rv + self.mlp(torch.cat([hq, rv], dim=-1))
 
-        if delta_t_hours is None:
-            delta_t_hours = torch.zeros(edge_attr.size(0), device=edge_attr.device)
-        temporal_imp = self.temporal_encoder(delta_t_hours)  # [E, 1]
+    def forward(self, h: Tensor, r: Tensor, t: Tensor) -> Tensor:
+        """score of (h, r, t) via tail prediction: [B]"""
+        return (self.query(h, r, "tail") * t).sum(-1) * self.scale
 
-        if threshold_weight.dim() == 1:
-            threshold_weight = threshold_weight.unsqueeze(-1)
-        threshold_weight = threshold_weight.to(edge_attr.device)
-
-        composite_weight = (c_nlp * attn_score * temporal_imp * threshold_weight)
-        return composite_weight, edge_emb
+    def score_all(self, hq: Tensor, r: Tensor, cand: Tensor, direction: str = "tail") -> Tensor:
+        """hq: [B,d] (head for tail prediction, tail for head prediction); cand [M,d] -> [B,M]"""
+        return self.query(hq, r, direction) @ cand.T * self.scale
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# 5. LinkPredictor
-# ─────────────────────────────────────────────────────────────────────────────
-class LinkPredictor(nn.Module):
-    """
-    Scores (src, dst, relation) triples for future link prediction.
-    Combines Hadamard product of node embeddings with relation conditioning.
-    """
-
-    def __init__(self, node_dim: int, relation_dim: int, hidden_dim: int):
-        super().__init__()
-        self.hadamard_proj = nn.Linear(node_dim, relation_dim)
-        self.mlp = nn.Sequential(
-            nn.Linear(node_dim + relation_dim, hidden_dim),
-            nn.GELU(),
-            nn.Dropout(0.1),
-            nn.Linear(hidden_dim, hidden_dim // 2),
-            nn.GELU(),
-            nn.Linear(hidden_dim // 2, 1),
-        )
-
-    def forward(self, h_src: Tensor, h_dst: Tensor, r_emb: Tensor) -> Tensor:
-        """
-        h_src, h_dst: [B, node_dim]; r_emb: [B, relation_dim] -> logits: [B]
-        """
-        hadamard      = h_src * h_dst                       # [B, node_dim]
-        hadamard_proj = self.hadamard_proj(hadamard)        # [B, relation_dim]
-        rel_cond      = hadamard_proj * r_emb               # [B, relation_dim]
-        logits = self.mlp(torch.cat([hadamard, rel_cond], dim=-1))  # [B, 1]
-        return logits.squeeze(-1)                           # [B]
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# 6. ConfidenceWeightedTGN  (Main Model)
-# ─────────────────────────────────────────────────────────────────────────────
 class ConfidenceWeightedTGN(nn.Module):
-    """
-    Phase 2A TGN with Attention-Guided Confidence-Weighted Message Aggregation.
-
-    Args:
-        num_nodes:     Total TKG nodes (9,417 from Phase 1 snapshot).
-        edge_feat_dim: 3 (c_nlp, source_rep, norm_corrob).
-        hidden_dim:    Node embedding dimension.
-        edge_emb_dim:  Edge embedding dimension.
-        num_heads:     TransformerConv attention heads.
-        num_layers:    Stacked TransformerConv layers.
-        dropout:       Dropout rate.
-        num_relations: 16 (from models/label_map.json).
-    """
-
-    def __init__(self,
-                 num_nodes:     int,
-                 edge_feat_dim: int   = EDGE_FEAT_DIM,
-                 hidden_dim:    int   = 128,
-                 edge_emb_dim:  int   = 64,
-                 num_heads:     int   = 4,
-                 num_layers:    int   = 2,
-                 dropout:       float = 0.1,
-                 num_relations: int   = 16):
+    def __init__(self, node_feat_dim: int, num_relations: int, hidden_dim: int = 128,
+                 edge_emb_dim: int = 64, num_heads: int = 4, num_layers: int = 2,
+                 dropout: float = 0.1, lambda_init: float = 1e-3,
+                 use_relations: bool = True, use_temporal: bool = True):
         super().__init__()
+        self.config = dict(node_feat_dim=node_feat_dim, num_relations=num_relations,
+                           hidden_dim=hidden_dim, edge_emb_dim=edge_emb_dim, num_heads=num_heads,
+                           num_layers=num_layers, dropout=dropout, lambda_init=lambda_init,
+                           use_relations=use_relations, use_temporal=use_temporal)
+        self.num_relations = num_relations
+        self.node_in = nn.Sequential(nn.Linear(node_feat_dim, hidden_dim), nn.LayerNorm(hidden_dim),
+                                     nn.GELU(), nn.Linear(hidden_dim, hidden_dim))
+        # structural input computed from the encoding graph at encode time (inductive):
+        # log1p(out-degree), log1p(in-degree) over forward edges
+        self.deg_in = nn.Linear(2, hidden_dim)
+        self.edge_enc = ConfidenceEdgeEncoder(2 * num_relations, edge_emb_dim, use_relations)
+        self.weight = CompositeWeight(edge_emb_dim, lambda_init, use_temporal)
+        self.convs = nn.ModuleList([ConfidenceWeightedConv(hidden_dim, num_heads, edge_emb_dim, dropout)
+                                    for _ in range(num_layers)])
+        self.norms = nn.ModuleList([nn.LayerNorm(hidden_dim) for _ in range(num_layers)])
+        self.drop = nn.Dropout(dropout)
+        self.decoder = RelationalDecoder(num_relations, hidden_dim, use_relations)
 
-        if not _PYG_AVAILABLE:
-            raise ImportError("torch_geometric required. pip install torch-geometric")
+    def edge_terms(self, g: EncGraph) -> Dict[str, Tensor]:
+        rel = g.rel_dir if self.config["use_relations"] else torch.zeros_like(g.rel_dir)
+        e = self.edge_enc(g.edge_attr, rel)
+        terms = self.weight(g.edge_attr, e, g.threshold_weight, g.dt_hours)
+        terms["edge_emb"] = e
+        return terms
 
-        self.num_nodes    = num_nodes
-        self.hidden_dim   = hidden_dim
-        self.edge_emb_dim = edge_emb_dim
+    def degree_features(self, n: int, g: EncGraph) -> Tensor:
+        fwd = g.rel_dir < self.num_relations
+        ei = g.edge_index[:, fwd]
+        out_d = torch.bincount(ei[0], minlength=n).float()
+        in_d = torch.bincount(ei[1], minlength=n).float()
+        return torch.log1p(torch.stack([out_d, in_d], 1))
 
-        # Learned node embeddings (no pre-computed node features in Phase 1)
-        self.node_emb     = nn.Embedding(num_nodes, hidden_dim)
-        nn.init.xavier_uniform_(self.node_emb.weight)
-
-        # Relation type embeddings (16 classes from label_map.json)
-        self.relation_emb = nn.Embedding(num_relations, hidden_dim)
-
-        # Phase 2A core aggregator
-        self.aggregator = ConfidenceWeightedMessageAggregator(
-            edge_feat_dim=edge_feat_dim,
-            edge_emb_dim=edge_emb_dim,
-        )
-
-        # TransformerConv layers conditioned on weighted edge embeddings
-        self.convs = nn.ModuleList()
-        self.norms = nn.ModuleList()
-        in_dim = hidden_dim
-        for _ in range(num_layers):
-            out_dim = hidden_dim
-            self.convs.append(
-                TransformerConv(
-                    in_channels=in_dim,
-                    out_channels=out_dim // num_heads,
-                    heads=num_heads,
-                    concat=True,
-                    beta=True,              # Learnable skip connection weight
-                    dropout=dropout,
-                    edge_dim=edge_emb_dim,  # Inject weighted edge embedding
-                )
-            )
-            self.norms.append(nn.LayerNorm(out_dim))
-            in_dim = out_dim
-
-        self.dropout = nn.Dropout(dropout)
-        self.link_predictor = LinkPredictor(hidden_dim, hidden_dim, hidden_dim // 2)
-
-    def encode(self,
-               edge_index:        Tensor,
-               edge_attr:         Tensor,
-               threshold_weight:  Tensor,
-               delta_t_hours:     Optional[Tensor] = None,
-               node_ids:          Optional[Tensor] = None) -> Tensor:
-        """
-        Compute node embeddings via confidence-weighted message passing.
-        Returns h: [N, hidden_dim]
-        """
-        if node_ids is None:
-            node_ids = torch.arange(self.num_nodes, device=edge_attr.device)
-
-        h = self.node_emb(node_ids)                          # [N, hidden_dim]
-
-        composite_weight, edge_emb = self.aggregator(
-            edge_attr, threshold_weight, delta_t_hours
-        )                                                    # [E,1], [E, edge_emb_dim]
-
-        # Scale edge embedding by composite weight
-        weighted_edge_attr = edge_emb * composite_weight    # [E, edge_emb_dim]
-
+    def encode(self, x: Tensor, g: EncGraph) -> Tensor:
+        """x: [N, node_feat_dim] content features; returns h: [N, hidden_dim]."""
+        h = self.node_in(x) + self.deg_in(self.degree_features(x.shape[0], g))
+        t = self.edge_terms(g)
         for conv, norm in zip(self.convs, self.norms):
-            h_new = conv(h, edge_index, weighted_edge_attr)
-            h_new = norm(h_new)
-            h_new = F.gelu(h_new)
-            h_new = self.dropout(h_new)
-            h     = h + h_new                               # Residual
-
+            h = h + self.drop(F.gelu(norm(conv(h, g.edge_index, t["edge_emb"], t["w"]))))
         return h
 
-    def forward(self,
-                edge_index:        Tensor,
-                edge_attr:         Tensor,
-                threshold_weight:  Tensor,
-                src_nodes:         Tensor,
-                dst_nodes:         Tensor,
-                relation_ids:      Tensor,
-                delta_t_hours:     Optional[Tensor] = None,
-                node_ids:          Optional[Tensor] = None) -> Tensor:
-        """
-        Full forward: encode graph -> predict link scores. Returns logits [B].
-        """
-        h         = self.encode(edge_index, edge_attr, threshold_weight,
-                                delta_t_hours, node_ids)
-        h_src     = h[src_nodes]
-        h_dst     = h[dst_nodes]
-        r_emb     = self.relation_emb(relation_ids)
-        return self.link_predictor(h_src, h_dst, r_emb)
-
-    def get_node_embeddings(self,
-                            edge_index:       Tensor,
-                            edge_attr:        Tensor,
-                            threshold_weight: Tensor,
-                            delta_t_hours:    Optional[Tensor] = None) -> Tensor:
-        """
-        Public API for Phase 2B zero-day OOD cosine-similarity detection.
-        Returns final node embeddings [N, hidden_dim].
-        """
-        return self.encode(edge_index, edge_attr, threshold_weight, delta_t_hours)
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Factory
-# ─────────────────────────────────────────────────────────────────────────────
-def build_tgn_from_pyg_snapshot(snapshot_path: str,
-                                 hidden_dim:    int   = 128,
-                                 edge_emb_dim:  int   = 64,
-                                 num_heads:     int   = 4,
-                                 num_layers:    int   = 2,
-                                 dropout:       float = 0.1
-                                 ) -> ConfidenceWeightedTGN:
-    """
-    Instantiate ConfidenceWeightedTGN from the Phase 1 PyG snapshot.
-    Reads num_nodes directly so the model always matches the TKG graph.
-    """
-    data      = torch.load(snapshot_path, map_location="cpu", weights_only=False)
-    num_nodes = data.num_nodes
-    print(f"[build_tgn] Snapshot: {num_nodes} nodes, "
-          f"{data.edge_index.shape[1]} edges, "
-          f"edge_attr shape={data.edge_attr.shape}")
-
-    model = ConfidenceWeightedTGN(
-        num_nodes=num_nodes,
-        edge_feat_dim=EDGE_FEAT_DIM,
-        hidden_dim=hidden_dim,
-        edge_emb_dim=edge_emb_dim,
-        num_heads=num_heads,
-        num_layers=num_layers,
-        dropout=dropout,
-        num_relations=16,
-    )
-    params = sum(p.numel() for p in model.parameters() if p.requires_grad)
-    print(f"[build_tgn] Trainable parameters: {params:,}")
-    return model
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Quick self-test
-# ─────────────────────────────────────────────────────────────────────────────
-if __name__ == "__main__":
-    if not _PYG_AVAILABLE:
-        print("Install: pip install torch-geometric")
-        raise SystemExit(1)
-
-    print("=" * 60)
-    print("  Phase 2A: ConfidenceWeightedTGN — Shape Verification")
-    print("=" * 60)
-
-    N, E, B = 100, 500, 32
-    edge_index = torch.randint(0, N, (2, E))
-    edge_attr  = torch.rand(E, 3)
-    edge_attr[:, 0] = edge_attr[:, 0] * 0.5 + 0.5  # c_nlp in [0.5, 1.0]
-    edge_attr[:, 1] = edge_attr[:, 1] * 0.3 + 0.7  # source_rep in [0.7, 1.0]
-    edge_attr[:, 2] = edge_attr[:, 2] * 0.8 + 0.2  # norm_corrob in [0.2, 1.0]
-
-    # 50 FLAGGED (w=0.3), rest ACCEPTED
-    threshold_weight          = torch.ones(E)
-    threshold_weight[:50]     = 0.3
-    delta_t_hours             = torch.rand(E) * 168
-
-    src_nodes    = torch.randint(0, N, (B,))
-    dst_nodes    = torch.randint(0, N, (B,))
-    relation_ids = torch.randint(0, 16, (B,))
-
-    model = ConfidenceWeightedTGN(num_nodes=N)
-    model.eval()
-
-    with torch.no_grad():
-        scores    = model(edge_index, edge_attr, threshold_weight,
-                          src_nodes, dst_nodes, relation_ids, delta_t_hours)
-        node_embs = model.get_node_embeddings(edge_index, edge_attr,
-                                              threshold_weight, delta_t_hours)
-        w, _      = model.aggregator(edge_attr, threshold_weight, delta_t_hours)
-
-    print(f"  Link scores shape:  {scores.shape}")       # [B]
-    print(f"  Node emb shape:     {node_embs.shape}")    # [N, 128]
-    print(f"  Score range:        [{scores.min():.4f}, {scores.max():.4f}]")
-
-    flagged_w  = w[:50].mean().item()
-    accepted_w = w[50:].mean().item()
-    print(f"  FLAGGED  composite weight mean:  {flagged_w:.4f}")
-    print(f"  ACCEPTED composite weight mean:  {accepted_w:.4f}")
-    assert flagged_w < accepted_w, \
-        "FAIL: FLAGGED must have lower weight than ACCEPTED"
-
-    print("\n  PASS All shape checks passed.")
-    print("  PASS FLAGGED edges carry lower composite weight than ACCEPTED.")
-    print("=" * 60)
+    def score(self, h: Tensor, heads: Tensor, rels: Tensor, tails: Tensor) -> Tensor:
+        return self.decoder(h[heads], rels, h[tails])

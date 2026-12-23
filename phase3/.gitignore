@@ -1,0 +1,7 @@
+__pycache__/
+.pytest_cache/
+
+# Run logs contain local absolute paths (as in phase1, logs are not committed).
+# Every reported number is in results/*.json; pytest.log is cited in results/README.md.
+runs/logs/*.log
+!runs/logs/pytest.log

@@ -1,0 +1,9 @@
+{
+  "frozen": {
+    "beta": 0.0,
+    "w_sw": 1.0,
+    "w_prior": 1.0
+  },
+  "key": "beta0.0_wsw1.0_wprior1.0",
+  "selected_on": "dev top-5, then MRR"
+}

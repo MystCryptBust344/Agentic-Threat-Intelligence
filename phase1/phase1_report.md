@@ -1,5 +1,7 @@
 # Phase 1 Audit Report: Agentic TI (Temporal Knowledge Graph & Uncertainty Quantification)
 
+> **Note (cleanup, 2026-12-05):** this is the report from before the Phase 1 cleanup. Its numbers are not the current ones; see `SLIDE_CORRECTIONS.md` for each corrected value and `CLEANUP_REPORT.md` for the changes. Four outdated scripts it lists were moved to `archive/` (see `archive/README.md`).
+
 ## 1. Repository Inventory
 
 ### Python Source Files in `phase1/`
@@ -11,7 +13,7 @@
 - **`test_phase1.py`**: Comprehensive 25-point automated verification test suite covering storage layers, extraction logic, pipeline ingestion, UQ distribution, NER stopword guard, split leakage regression, and calibration monotonicity.
 - **`inspect_pyg_features.py`**: Diagnostic tool to inspect and print summary statistics of the exported PyG `edge_attr` feature tensor.
 - **`check_entity_leakage.py`**: 4-way feature ablation diagnostic script evaluating Baseline vs. Masked Text vs. Entity Types Only vs. Pure Sentence Context using `lbfgs` + `Normalizer`.
-- **`check_leakage.py`**: Historical diagnostic script that identified the 97.2% instance-level train/val sentence leakage vector in v1 dataset splits.
+- **`archive/check_leakage.py`** (archived): Historical diagnostic script that identified the 97.2% instance-level train/val sentence leakage vector in v1 dataset splits.
 - **`check_production_tkg_determinism.py`**: Diagnostic script evaluating type-pair determinism across the 165,047 live edges ingested into the production TKG.
 - **`analyze_schema_ambiguity.py`**: Analysis script computing exact `(subject_type, object_type) -> relation` distribution and testing type-pair determinism in the DNRTI dataset.
 - **`verify_binary_gatekeeper.py`**: Diagnostic script evaluating the binary relation task (`has_relation` vs `noRelation`) and testing the contextual gatekeeper hypothesis.
@@ -622,11 +624,11 @@ Ingesting CTI reports… ---------------------------------------- 100.0% 0:02:13
 | **Constant Confidence Collapse** | Model outputting static $c_{\text{nlp}} = 0.85$ across all triplets. | Replaced hardcoded TIRE score with `predict_proba()` inference per triplet. | `test_varying_confidence` in `test_phase1.py` & `diagnostics.py` |
 | **BERT Model Collapse** | DistilBERT relation extractor collapsed to predicting majority class with low loss ($\text{val\_acc} = 19.58\%$). | Replaced neural pipeline with TF-IDF (1-3 ngrams) + Logistic Regression ($C=5.0$, `class_weight='balanced'`). Added hard collapse guard. | Collapse guard assertion in `train_relation_extractor.py` |
 | **NER Garbage-Token Tagging** | Heuristic NER tagged common stopwords (`"used"`, `"against"`, `"government"`) as Malware entities. | Added strict stopword/verb filter list to `extract_entities_heuristic`. | `test_ner_no_stopwords` in `test_phase1.py` |
-| **Instance-Level Train/Val Text Leakage** | 97.2% of validation sentences appeared in training set due to instance-level dataset split. | Replaced instance split with sentence-level group split (`load_tire_data_dedup`). | `test_no_leakage` in `test_phase1.py` & `check_leakage.py` |
+| **Instance-Level Train/Val Text Leakage** | 97.2% of validation sentences appeared in training set due to instance-level dataset split. | Replaced instance split with sentence-level group split (`load_tire_data_dedup`). | `test_no_leakage` in `test_phase1.py` & `archive/check_leakage.py` (historical; now `check_near_duplicates.py`) |
 | **Histogram Bucket-Label Mismatch** | Ingestion pipeline histogram binned weighted probabilities against raw threshold boundaries. | Re-binned histogram using raw $c_{\text{nlp}}$ scores against policy boundaries ($<0.50, 0.50\text{--}0.70, 0.70\text{--}0.90, \ge 0.90$). | `ingestion_pipeline.py` run output |
 | **Edge Deduplication Not Logged** | Duplicate $(u, v)$ relation writes silently merged without audit visibility. | Added `_dup_count` tracking to `InMemoryGraphStore` and exposed `Duplicate edges merged` metric in summary table. | Ingestion summary table in `ingestion_pipeline.py` |
 | **Double-Thresholding Bug** | Extractor multiplied $c_{\text{nlp}} \times \text{weight}$ before passing to `ingest_triplet`, which re-multiplied by weight. | Decoupled raw classifier score $c_{\text{nlp}}$ from policy multiplier `threshold_weight`. Stored both independently. | `test_db` in `test_phase1.py` |
-| **Entity-String Leakage** | Suspected shortcut learning where model memorizes entity names rather than relation context. | Ran `check_entity_leakage.py` masking entity spans with `__SUBJ__`/`__OBJ__`. Masked accuracy ($96.7\%$) matched baseline ($97.35\%$). | `check_entity_leakage.py` 4-way ablation |
+| **Entity-String Leakage** | Suspected shortcut learning where model memorizes entity names rather than relation context. | Ran `check_entity_leakage.py` masking entity spans with `__SUBJ__`/`__OBJ__`. Masked accuracy ($96.7\%$) matched baseline ($97.35\%$). *Current grouped split: all features 96.5%, masked 97.3%, type pair only 99.9%, context only 41.5% (= majority 41.6%).* | `check_entity_leakage.py` 4-way ablation |
 | **Type-Pair Schema Determinism** | Relation extraction accuracy was suspected to be driven by context, but analysis revealed STIX 2.0 type pairs strictly partition relations (100% determinism). | Evaluated 4-way ablation (`check_entity_leakage.py`) and binary gatekeeper (`verify_binary_gatekeeper.py`). Reframed $c_{\text{nlp}}$ as quantifying NER entity-typing certainty & schema adherence. | `analyze_schema_ambiguity.py` & `verify_binary_gatekeeper.py` |
 | **PyG Feature Redundancy / Collinearity** | Previous PyG export exported `[c_nlp, threat_reliability, source_reputation]` where col1 was a linear average $(0.5\cdot\text{col0} + 0.5\cdot\text{col2})$. | Replaced with 3 structurally orthogonal features: `[c_nlp, source_reputation, normalized_corroboration]`. Fixed TIRE reputation setting to `0.70`. | `inspect_pyg_features.py` & `test_phase1.py` |
 

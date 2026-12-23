@@ -1,0 +1,561 @@
+{
+  "rule": "word-boundary match of 'ransomware' or a curated family name; no substring 'hive'",
+  "families": [
+    "wannacry",
+    "wcry",
+    "notpetya",
+    "petya",
+    "ryuk",
+    "conti",
+    "revil",
+    "sodinokibi",
+    "gandcrab",
+    "darkside",
+    "blackmatter",
+    "blackcat",
+    "alphv",
+    "lockbit",
+    "cl0p",
+    "clop",
+    "maze",
+    "netwalker",
+    "locky",
+    "samsam",
+    "bitpaymer",
+    "babuk",
+    "egregor",
+    "ragnarlocker",
+    "akira",
+    "blackbyte",
+    "medusalocker",
+    "cerber",
+    "cryptolocker",
+    "teslacrypt",
+    "dharma",
+    "phobos",
+    "avaddon"
+  ],
+  "nodes": [
+    {
+      "index": 374,
+      "node_id": "Malware::malware--28d93902-30e7-4436-8885-6d312c51c9a3",
+      "label": "Malware",
+      "name": "Medusa Ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 445,
+      "node_id": "Malware::malware--42fdf9db-6005-4bb3-96f6-496b94ce519d",
+      "label": "Malware",
+      "name": "BlackByte 2.0 Ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 483,
+      "node_id": "Malware::malware--4d56e6e9-1a6d-46e3-896c-dfdf3cc96e62",
+      "label": "Malware",
+      "name": "SamSam",
+      "reason": "family 'samsam'"
+    },
+    {
+      "index": 485,
+      "node_id": "Malware::malware--4dea7d8e-af94-4bfb-afe4-7ff54f59308b",
+      "label": "Malware",
+      "name": "Conti",
+      "reason": "family 'conti'"
+    },
+    {
+      "index": 498,
+      "node_id": "Malware::malware--50c44c34-3abb-48ae-9433-a2337de5b0bc",
+      "label": "Malware",
+      "name": "BlackCat",
+      "reason": "family 'blackcat'"
+    },
+    {
+      "index": 526,
+      "node_id": "Malware::malware--5719af9d-6b16-46f9-9b28-fb019541ddbb",
+      "label": "Malware",
+      "name": "NotPetya",
+      "reason": "family 'notpetya'"
+    },
+    {
+      "index": 532,
+      "node_id": "Malware::malware--58c5a3a1-928f-4094-9e98-a5a4e56dd5f3",
+      "label": "Malware",
+      "name": "Avaddon",
+      "reason": "family 'avaddon'"
+    },
+    {
+      "index": 567,
+      "node_id": "Malware::malware--61c7a91a-0b83-461d-ad32-75d96eed4a09",
+      "label": "Malware",
+      "name": "Babuk",
+      "reason": "family 'babuk'"
+    },
+    {
+      "index": 602,
+      "node_id": "Malware::malware--6f6b2353-4b39-40ce-9d6d-d00b7a61e656",
+      "label": "Malware",
+      "name": "Akira",
+      "reason": "family 'akira'"
+    },
+    {
+      "index": 606,
+      "node_id": "Malware::malware--71fe9df1-1c6f-430c-ab9b-ff3c11074e52",
+      "label": "Malware",
+      "name": "LockBit 3.0",
+      "reason": "family 'lockbit'"
+    },
+    {
+      "index": 619,
+      "node_id": "Malware::malware--754effde-613c-4244-a83e-fb659b2a4d06",
+      "label": "Malware",
+      "name": "Netwalker",
+      "reason": "family 'netwalker'"
+    },
+    {
+      "index": 622,
+      "node_id": "Malware::malware--75ecdbf1-c2bb-4afc-a3f9-c8da4de8c661",
+      "label": "Malware",
+      "name": "WannaCry",
+      "reason": "family 'wannacry'"
+    },
+    {
+      "index": 701,
+      "node_id": "Malware::malware--929d0d4d-b7c6-4ee8-81eb-43c849294e27",
+      "label": "Malware",
+      "name": "Akira _v2",
+      "reason": "family 'akira'"
+    },
+    {
+      "index": 708,
+      "node_id": "Malware::malware--9454bb5d-3bdb-40f9-a878-b5fb446ded3d",
+      "label": "Malware",
+      "name": "BlackByte Ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 743,
+      "node_id": "Malware::malware--a020a61c-423f-4195-8c46-ba1d21abba37",
+      "label": "Malware",
+      "name": "Ryuk",
+      "reason": "family 'ryuk'"
+    },
+    {
+      "index": 753,
+      "node_id": "Malware::malware--a4578560-42cf-4075-9fa2-056f0058c881",
+      "label": "Malware",
+      "name": "LockBit 2.0",
+      "reason": "family 'lockbit'"
+    },
+    {
+      "index": 774,
+      "node_id": "Malware::malware--ac61f1f9-7bb1-465e-9b8a-c2ce8e88baf5",
+      "label": "Malware",
+      "name": "REvil",
+      "reason": "family 'revil'"
+    },
+    {
+      "index": 854,
+      "node_id": "Malware::malware--cad3ba95-8c89-4146-ab10-08daa813f9de",
+      "label": "Malware",
+      "name": "Clop",
+      "reason": "family 'clop'"
+    },
+    {
+      "index": 861,
+      "node_id": "Malware::malware--cc4c1287-9c86-4447-810c-744f3880ec37",
+      "label": "Malware",
+      "name": "Egregor",
+      "reason": "family 'egregor'"
+    },
+    {
+      "index": 891,
+      "node_id": "Malware::malware--d9f7383c-95ec-4080-bbce-121c9384457b",
+      "label": "Malware",
+      "name": "Maze",
+      "reason": "family 'maze'"
+    },
+    {
+      "index": 960,
+      "node_id": "Malware::malware--f25d4207-25b2-4bb0-a17a-403943c670ad",
+      "label": "Malware",
+      "name": "INC Ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 981,
+      "node_id": "Malware::malware--fa766a65-5136-4ff3-8429-36d08eaa0100",
+      "label": "Malware",
+      "name": "BitPaymer",
+      "reason": "family 'bitpaymer'"
+    },
+    {
+      "index": 2030,
+      "node_id": "Threat-Actor::intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d",
+      "label": "Threat-Actor",
+      "name": "Akira",
+      "reason": "family 'akira'"
+    },
+    {
+      "index": 2096,
+      "node_id": "Threat-Actor::intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a",
+      "label": "Threat-Actor",
+      "name": "BlackByte",
+      "reason": "family 'blackbyte'"
+    },
+    {
+      "index": 3139,
+      "node_id": "MAL::WannaCry malware",
+      "label": "MAL",
+      "name": "WannaCry malware",
+      "reason": "family 'wannacry'"
+    },
+    {
+      "index": 3140,
+      "node_id": "ACT::ransomware functionality",
+      "label": "ACT",
+      "name": "ransomware functionality",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 3144,
+      "node_id": "FILE::.WCRY",
+      "label": "FILE",
+      "name": ".WCRY",
+      "reason": "family 'wcry'"
+    },
+    {
+      "index": 3150,
+      "node_id": "ACT::ransomware campaign",
+      "label": "ACT",
+      "name": "ransomware campaign",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 3151,
+      "node_id": "ACT::WCry ransomware campaign",
+      "label": "ACT",
+      "name": "WCry ransomware campaign",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 3194,
+      "node_id": "ACT::ransomware campaigns WannaCry",
+      "label": "ACT",
+      "name": "ransomware campaigns WannaCry",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 3195,
+      "node_id": "MAL::Petya",
+      "label": "MAL",
+      "name": "Petya",
+      "reason": "family 'petya'"
+    },
+    {
+      "index": 5067,
+      "node_id": "MAL::WannaCry ransomware",
+      "label": "MAL",
+      "name": "WannaCry ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 5076,
+      "node_id": "ACT::WannaCry ransomware",
+      "label": "ACT",
+      "name": "WannaCry ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 5706,
+      "node_id": "ACT::deploy ransomware",
+      "label": "ACT",
+      "name": "deploy ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 5944,
+      "node_id": "MAL::Locky",
+      "label": "MAL",
+      "name": "Locky",
+      "reason": "family 'locky'"
+    },
+    {
+      "index": 6073,
+      "node_id": "ACT::WannaCry attacks",
+      "label": "ACT",
+      "name": "WannaCry attacks",
+      "reason": "family 'wannacry'"
+    },
+    {
+      "index": 6287,
+      "node_id": "MAL::Trojan ransomware",
+      "label": "MAL",
+      "name": "Trojan ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6298,
+      "node_id": "APT::WannaCry",
+      "label": "APT",
+      "name": "WannaCry",
+      "reason": "family 'wannacry'"
+    },
+    {
+      "index": 6300,
+      "node_id": "FILE::.WCRY extension",
+      "label": "FILE",
+      "name": ".WCRY extension",
+      "reason": "family 'wcry'"
+    },
+    {
+      "index": 6323,
+      "node_id": "MAL::Locky ransomware",
+      "label": "MAL",
+      "name": "Locky ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6399,
+      "node_id": "ACT::WannaCry ransomware campaign",
+      "label": "ACT",
+      "name": "WannaCry ransomware campaign",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6814,
+      "node_id": "MAL::SamSam ransomware",
+      "label": "MAL",
+      "name": "SamSam ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6826,
+      "node_id": "MAL::Hermes ransomware",
+      "label": "MAL",
+      "name": "Hermes ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6832,
+      "node_id": "MAL::BitPaymer ransomware",
+      "label": "MAL",
+      "name": "BitPaymer ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6840,
+      "node_id": "ACT::ransomware operations",
+      "label": "ACT",
+      "name": "ransomware operations",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6868,
+      "node_id": "MAL::GandCrab",
+      "label": "MAL",
+      "name": "GandCrab",
+      "reason": "family 'gandcrab'"
+    },
+    {
+      "index": 6869,
+      "node_id": "MAL::GandCrab ransomware",
+      "label": "MAL",
+      "name": "GandCrab ransomware",
+      "reason": "word 'ransomware'"
+    },
+    {
+      "index": 6874,
+      "node_id": "APT::GandCrab",
+      "label": "APT",
+      "name": "GandCrab",
+      "reason": "family 'gandcrab'"
+    },
+    {
+      "index": 7907,
+      "node_id": "ACT::WannaCry",
+      "label": "ACT",
+      "name": "WannaCry",
+      "reason": "family 'wannacry'"
+    }
+  ],
+  "old_substring_rule_matched": 50,
+  "old_rule_only (now excluded)": [
+    {
+      "index": 1096,
+      "label": "Attack-Pattern",
+      "name": "Archive via Utility"
+    },
+    {
+      "index": 1169,
+      "label": "Attack-Pattern",
+      "name": "Archive via Custom Method"
+    },
+    {
+      "index": 1335,
+      "label": "Attack-Pattern",
+      "name": "Archive via Library"
+    },
+    {
+      "index": 1395,
+      "label": "Attack-Pattern",
+      "name": "Archive Collected Data"
+    },
+    {
+      "index": 3204,
+      "label": "FILE",
+      "name": "ZIP archive"
+    },
+    {
+      "index": 3253,
+      "label": "ACT",
+      "name": "continued access"
+    },
+    {
+      "index": 3943,
+      "label": "FILE",
+      "name": "ZIP archive attachments"
+    },
+    {
+      "index": 5087,
+      "label": "TOOL",
+      "name": "archives"
+    },
+    {
+      "index": 5341,
+      "label": "TOOL",
+      "name": "EDB'S HIVE"
+    },
+    {
+      "index": 5360,
+      "label": "TOOL",
+      "name": "HIVE"
+    },
+    {
+      "index": 5800,
+      "label": "FILE",
+      "name": "RAR archive"
+    },
+    {
+      "index": 5858,
+      "label": "FILE",
+      "name": "archive"
+    },
+    {
+      "index": 7339,
+      "label": "TOOL",
+      "name": "PowerArchiver 2019"
+    },
+    {
+      "index": 7797,
+      "label": "TOOL",
+      "name": "self-extracting archive"
+    },
+    {
+      "index": 8596,
+      "label": "ACT",
+      "name": "exfiltrate the archive parts"
+    }
+  ],
+  "new_rule_only": [
+    {
+      "index": 483,
+      "node_id": "Malware::malware--4d56e6e9-1a6d-46e3-896c-dfdf3cc96e62",
+      "label": "Malware",
+      "name": "SamSam",
+      "reason": "family 'samsam'"
+    },
+    {
+      "index": 532,
+      "node_id": "Malware::malware--58c5a3a1-928f-4094-9e98-a5a4e56dd5f3",
+      "label": "Malware",
+      "name": "Avaddon",
+      "reason": "family 'avaddon'"
+    },
+    {
+      "index": 567,
+      "node_id": "Malware::malware--61c7a91a-0b83-461d-ad32-75d96eed4a09",
+      "label": "Malware",
+      "name": "Babuk",
+      "reason": "family 'babuk'"
+    },
+    {
+      "index": 602,
+      "node_id": "Malware::malware--6f6b2353-4b39-40ce-9d6d-d00b7a61e656",
+      "label": "Malware",
+      "name": "Akira",
+      "reason": "family 'akira'"
+    },
+    {
+      "index": 701,
+      "node_id": "Malware::malware--929d0d4d-b7c6-4ee8-81eb-43c849294e27",
+      "label": "Malware",
+      "name": "Akira _v2",
+      "reason": "family 'akira'"
+    },
+    {
+      "index": 854,
+      "node_id": "Malware::malware--cad3ba95-8c89-4146-ab10-08daa813f9de",
+      "label": "Malware",
+      "name": "Clop",
+      "reason": "family 'clop'"
+    },
+    {
+      "index": 861,
+      "node_id": "Malware::malware--cc4c1287-9c86-4447-810c-744f3880ec37",
+      "label": "Malware",
+      "name": "Egregor",
+      "reason": "family 'egregor'"
+    },
+    {
+      "index": 981,
+      "node_id": "Malware::malware--fa766a65-5136-4ff3-8429-36d08eaa0100",
+      "label": "Malware",
+      "name": "BitPaymer",
+      "reason": "family 'bitpaymer'"
+    },
+    {
+      "index": 2030,
+      "node_id": "Threat-Actor::intrusion-set--46bb06cb-f2d9-4b37-8c92-a27e224ad90d",
+      "label": "Threat-Actor",
+      "name": "Akira",
+      "reason": "family 'akira'"
+    },
+    {
+      "index": 2096,
+      "node_id": "Threat-Actor::intrusion-set--02b16bd6-ae88-417a-8a3f-02c5e166175a",
+      "label": "Threat-Actor",
+      "name": "BlackByte",
+      "reason": "family 'blackbyte'"
+    },
+    {
+      "index": 3144,
+      "node_id": "FILE::.WCRY",
+      "label": "FILE",
+      "name": ".WCRY",
+      "reason": "family 'wcry'"
+    },
+    {
+      "index": 3195,
+      "node_id": "MAL::Petya",
+      "label": "MAL",
+      "name": "Petya",
+      "reason": "family 'petya'"
+    },
+    {
+      "index": 5944,
+      "node_id": "MAL::Locky",
+      "label": "MAL",
+      "name": "Locky",
+      "reason": "family 'locky'"
+    },
+    {
+      "index": 6300,
+      "node_id": "FILE::.WCRY extension",
+      "label": "FILE",
+      "name": ".WCRY extension",
+      "reason": "family 'wcry'"
+    }
+  ]
+}

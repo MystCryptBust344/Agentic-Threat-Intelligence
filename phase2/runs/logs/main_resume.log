@@ -1,0 +1,27 @@
+[data] snapshot 8599 nodes, 40357 edges, 18 relations, sha256 0e862f1f9fc4
+[data] threshold_weight {'accepted_full_w1': 38516, 'accepted_partial_wc': 1587, 'flagged_w0_3': 254}
+[main seed 0] resume: using finished run /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase2/runs/main/seed0/metrics.json
+[main seed 1] resume: using finished run /Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase2/runs/main/seed1/metrics.json
+[main seed 2] train edges 34304, val 6053 (select 1000, report 5053)
+[main s2] epoch   1 loss 25.6670 lr 3.50e-04 sel MRR 0.0027 H@1 0.0000 H@10 0.0050 (50.2s) *
+[main s2] epoch   2 loss 8.0077 lr 6.90e-04 sel MRR 0.0153 H@1 0.0040 H@10 0.0360 (47.2s) *
+[main s2] epoch   3 loss 6.7684 lr 1.00e-03 sel MRR 0.0200 H@1 0.0070 H@10 0.0405 (50.2s) *
+[main s2] epoch   4 loss 6.4701 lr 9.95e-04 sel MRR 0.0227 H@1 0.0060 H@10 0.0520 (47.5s) *
+[main s2] epoch   5 loss 6.2074 lr 9.81e-04 sel MRR 0.0268 H@1 0.0065 H@10 0.0630 (47.5s) *
+[main s2] epoch   6 loss 5.9666 lr 9.58e-04 sel MRR 0.0320 H@1 0.0130 H@10 0.0665 (48.7s) *
+[main s2] epoch   7 loss 5.7525 lr 9.28e-04 sel MRR 0.0361 H@1 0.0145 H@10 0.0740 (50.1s) *
+[main s2] epoch   8 loss 5.5553 lr 8.89e-04 sel MRR 0.0366 H@1 0.0130 H@10 0.0775 (50.8s) *
+[main s2] epoch   9 loss 5.3846 lr 8.44e-04 sel MRR 0.0429 H@1 0.0175 H@10 0.0880 (47.7s) *
+[main s2] epoch  10 loss 5.2550 lr 7.92e-04 sel MRR 0.0416 H@1 0.0185 H@10 0.0795 (47.4s)
+[main s2] epoch  11 loss 5.1207 lr 7.36e-04 sel MRR 0.0405 H@1 0.0150 H@10 0.0870 (47.6s)
+[main s2] epoch  12 loss 5.0212 lr 6.75e-04 sel MRR 0.0373 H@1 0.0140 H@10 0.0820 (47.2s)
+[main s2] epoch  13 loss 4.9254 lr 6.12e-04 sel MRR 0.0463 H@1 0.0205 H@10 0.0985 (45.2s) *
+[main s2] epoch  14 loss 4.8434 lr 5.47e-04 sel MRR 0.0413 H@1 0.0175 H@10 0.0900 (46.2s)
+[main s2] epoch  15 loss 4.7669 lr 4.82e-04 sel MRR 0.0398 H@1 0.0165 H@10 0.0815 (47.1s)
+[main s2] epoch  16 loss 4.7033 lr 4.17e-04 sel MRR 0.0394 H@1 0.0150 H@10 0.0785 (47.1s)
+[main s2] epoch  17 loss 4.6174 lr 3.55e-04 sel MRR 0.0426 H@1 0.0175 H@10 0.0890 (47.7s)
+[main s2] epoch  18 loss 4.5699 lr 2.95e-04 sel MRR 0.0418 H@1 0.0180 H@10 0.0900 (46.4s)
+[main s2] epoch  19 loss 4.5229 lr 2.40e-04 sel MRR 0.0441 H@1 0.0195 H@10 0.0910 (46.3s)
+[main s2] early stop at epoch 19 (no select-MRR gain for 6 epochs)
+[main seed 2] report MRR 0.0476 H@1 0.0199 H@5 0.0647 H@10 0.1008 | random H@10 0.0012 | popularity H@10 0.0906
+[main] 3 seeds: report MRR 0.0462±0.0012 H@10 0.0971±0.0032

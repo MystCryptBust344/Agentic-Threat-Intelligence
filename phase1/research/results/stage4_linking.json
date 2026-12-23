@@ -1,0 +1,1896 @@
+{
+  "system": "phase1 entity_linking.EntityLinker, ATT&CK 19.1",
+  "configs": {
+    "exact": {
+      "dev": {
+        "overall": {
+          "precision": 0.9504950495049505,
+          "recall": 0.24806201550387597,
+          "f1": 0.39344262295081966,
+          "precision_links_inside_annoctr_kb": 0.964824120603015,
+          "precision_parent_level": 0.9504950495049505,
+          "recall_parent_level": 0.24806201550387597,
+          "nil_accuracy": 0.9224137931034483,
+          "mentions": 890,
+          "gold_attack": 774,
+          "linked": 202,
+          "correct_parent_level": 192,
+          "correct": 192,
+          "gold_nil": 116,
+          "nil_correct": 107,
+          "linked_outside_annoctr_kb": 3
+        },
+        "by_type": {
+          "GROUP": {
+            "precision": 0.9672131147540983,
+            "recall": 0.921875,
+            "f1": 0.944,
+            "precision_links_inside_annoctr_kb": 0.9672131147540983,
+            "precision_parent_level": 0.9672131147540983,
+            "recall_parent_level": 0.921875,
+            "nil_accuracy": 0.9428571428571428,
+            "mentions": 99,
+            "gold_attack": 64,
+            "linked": 61,
+            "correct_parent_level": 59,
+            "correct": 59,
+            "gold_nil": 35,
+            "nil_correct": 33
+          },
+          "MALWARE": {
+            "precision": 0.9354838709677419,
+            "recall": 0.7891156462585034,
+            "f1": 0.8560885608856088,
+            "precision_links_inside_annoctr_kb": 0.9586776859504132,
+            "precision_parent_level": 0.9354838709677419,
+            "recall_parent_level": 0.7891156462585034,
+            "nil_accuracy": 0.8955223880597015,
+            "mentions": 214,
+            "gold_attack": 147,
+            "linked": 124,
+            "correct_parent_level": 116,
+            "correct": 116,
+            "gold_nil": 67,
+            "nil_correct": 60,
+            "linked_outside_annoctr_kb": 3
+          },
+          "TACTIC": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "precision_links_inside_annoctr_kb": null,
+            "precision_parent_level": null,
+            "recall_parent_level": 0.0,
+            "nil_accuracy": null,
+            "mentions": 95,
+            "gold_attack": 95
+          },
+          "TECHNIQUE": {
+            "precision": 1.0,
+            "recall": 0.011086474501108648,
+            "f1": 0.02192982456140351,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 1.0,
+            "recall_parent_level": 0.011086474501108648,
+            "nil_accuracy": null,
+            "mentions": 451,
+            "gold_attack": 451,
+            "linked": 5,
+            "correct_parent_level": 5,
+            "correct": 5
+          },
+          "TOOL": {
+            "precision": 1.0,
+            "recall": 0.7058823529411765,
+            "f1": 0.8275862068965517,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 1.0,
+            "recall_parent_level": 0.7058823529411765,
+            "nil_accuracy": 1.0,
+            "mentions": 31,
+            "gold_attack": 17,
+            "gold_nil": 14,
+            "nil_correct": 14,
+            "linked": 12,
+            "correct_parent_level": 12,
+            "correct": 12
+          }
+        },
+        "by_tier": {
+          "exact": 37,
+          "dictionary": 0,
+          "fuzzy": 0
+        },
+        "error_examples": [
+          {
+            "mention": "APT27",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0027"
+          },
+          {
+            "mention": "Mimikatz",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0002"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "APT40",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0065"
+          },
+          {
+            "mention": "Dridex",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0384"
+          },
+          {
+            "mention": "TrickBot",
+            "type": "MALWARE",
+            "gold": [
+              "S0183"
+            ],
+            "pred": "S0266"
+          },
+          {
+            "mention": "Mimikatz",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0002"
+          },
+          {
+            "mention": "Qbot",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0650"
+          }
+        ],
+        "documents": 16
+      },
+      "test": {
+        "overall": {
+          "precision": 0.7536656891495601,
+          "recall": 0.16841415465268678,
+          "f1": 0.275307980717729,
+          "precision_links_inside_annoctr_kb": 0.9448529411764706,
+          "precision_parent_level": 0.7800586510263929,
+          "recall_parent_level": 0.1743119266055046,
+          "nil_accuracy": 0.8112244897959183,
+          "mentions": 1918,
+          "gold_nil": 392,
+          "nil_correct": 318,
+          "gold_attack": 1526,
+          "linked": 341,
+          "correct_parent_level": 266,
+          "correct": 257,
+          "linked_outside_annoctr_kb": 69
+        },
+        "by_type": {
+          "GROUP": {
+            "precision": 0.875,
+            "recall": 0.5384615384615384,
+            "f1": 0.6666666666666667,
+            "precision_links_inside_annoctr_kb": 0.875,
+            "precision_parent_level": 0.875,
+            "recall_parent_level": 0.5384615384615384,
+            "nil_accuracy": 0.9751552795031055,
+            "mentions": 213,
+            "gold_attack": 52,
+            "linked": 32,
+            "correct_parent_level": 28,
+            "correct": 28,
+            "gold_nil": 161,
+            "nil_correct": 157
+          },
+          "MALWARE": {
+            "precision": 0.7657992565055762,
+            "recall": 0.824,
+            "f1": 0.7938342967244703,
+            "precision_links_inside_annoctr_kb": 0.9951690821256038,
+            "precision_parent_level": 0.7657992565055762,
+            "recall_parent_level": 0.824,
+            "nil_accuracy": 0.631578947368421,
+            "mentions": 421,
+            "gold_nil": 171,
+            "nil_correct": 108,
+            "gold_attack": 250,
+            "linked": 269,
+            "correct_parent_level": 206,
+            "correct": 206,
+            "linked_outside_annoctr_kb": 62
+          },
+          "TACTIC": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "precision_links_inside_annoctr_kb": null,
+            "precision_parent_level": null,
+            "recall_parent_level": 0.0,
+            "nil_accuracy": 1.0,
+            "mentions": 255,
+            "gold_attack": 236,
+            "gold_nil": 19,
+            "nil_correct": 19
+          },
+          "TECHNIQUE": {
+            "precision": 0.5454545454545454,
+            "recall": 0.012282497441146366,
+            "f1": 0.024024024024024024,
+            "precision_links_inside_annoctr_kb": 0.5454545454545454,
+            "precision_parent_level": 0.9545454545454546,
+            "recall_parent_level": 0.021494370522006142,
+            "nil_accuracy": null,
+            "mentions": 977,
+            "gold_attack": 977,
+            "linked": 22,
+            "correct_parent_level": 21,
+            "correct": 12
+          },
+          "TOOL": {
+            "precision": 0.6111111111111112,
+            "recall": 1.0,
+            "f1": 0.7586206896551725,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 0.6111111111111112,
+            "recall_parent_level": 1.0,
+            "nil_accuracy": 0.8292682926829268,
+            "mentions": 52,
+            "gold_nil": 41,
+            "nil_correct": 34,
+            "gold_attack": 11,
+            "linked": 18,
+            "correct_parent_level": 11,
+            "correct": 11,
+            "linked_outside_annoctr_kb": 7
+          }
+        },
+        "by_tier": {
+          "exact": 72,
+          "dictionary": 0,
+          "fuzzy": 0
+        },
+        "error_examples": [
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "Zebrocy",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0251"
+          },
+          {
+            "mention": "Xenotime",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0088"
+          },
+          {
+            "mention": "Berserk Bear",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0035"
+          },
+          {
+            "mention": "Berserk Bear",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0035"
+          },
+          {
+            "mention": "Javascript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "javascript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "keylogging",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1056"
+            ],
+            "pred": "T1056.001"
+          },
+          {
+            "mention": "Webshell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1505.003"
+          },
+          {
+            "mention": "CloudAtlas",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0100"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          }
+        ],
+        "documents": 34
+      }
+    },
+    "exact+dictionary": {
+      "dev": {
+        "overall": {
+          "precision": 0.9615384615384616,
+          "recall": 0.355297157622739,
+          "f1": 0.5188679245283019,
+          "precision_links_inside_annoctr_kb": 0.9717314487632509,
+          "precision_parent_level": 0.9615384615384616,
+          "recall_parent_level": 0.355297157622739,
+          "nil_accuracy": 0.9224137931034483,
+          "mentions": 890,
+          "gold_attack": 774,
+          "linked": 286,
+          "correct_parent_level": 275,
+          "correct": 275,
+          "gold_nil": 116,
+          "nil_correct": 107,
+          "linked_outside_annoctr_kb": 3
+        },
+        "by_type": {
+          "GROUP": {
+            "precision": 0.9682539682539683,
+            "recall": 0.953125,
+            "f1": 0.9606299212598425,
+            "precision_links_inside_annoctr_kb": 0.9682539682539683,
+            "precision_parent_level": 0.9682539682539683,
+            "recall_parent_level": 0.953125,
+            "nil_accuracy": 0.9428571428571428,
+            "mentions": 99,
+            "gold_attack": 64,
+            "linked": 63,
+            "correct_parent_level": 61,
+            "correct": 61,
+            "gold_nil": 35,
+            "nil_correct": 33
+          },
+          "MALWARE": {
+            "precision": 0.937984496124031,
+            "recall": 0.8231292517006803,
+            "f1": 0.8768115942028984,
+            "precision_links_inside_annoctr_kb": 0.9603174603174603,
+            "precision_parent_level": 0.937984496124031,
+            "recall_parent_level": 0.8231292517006803,
+            "nil_accuracy": 0.8955223880597015,
+            "mentions": 214,
+            "gold_attack": 147,
+            "linked": 129,
+            "correct_parent_level": 121,
+            "correct": 121,
+            "gold_nil": 67,
+            "nil_correct": 60,
+            "linked_outside_annoctr_kb": 3
+          },
+          "TACTIC": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "precision_links_inside_annoctr_kb": null,
+            "precision_parent_level": null,
+            "recall_parent_level": 0.0,
+            "nil_accuracy": null,
+            "mentions": 95,
+            "gold_attack": 95
+          },
+          "TECHNIQUE": {
+            "precision": 0.9878048780487805,
+            "recall": 0.17960088691796008,
+            "f1": 0.3039399624765478,
+            "precision_links_inside_annoctr_kb": 0.9878048780487805,
+            "precision_parent_level": 0.9878048780487805,
+            "recall_parent_level": 0.17960088691796008,
+            "nil_accuracy": null,
+            "mentions": 451,
+            "gold_attack": 451,
+            "linked": 82,
+            "correct_parent_level": 81,
+            "correct": 81
+          },
+          "TOOL": {
+            "precision": 1.0,
+            "recall": 0.7058823529411765,
+            "f1": 0.8275862068965517,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 1.0,
+            "recall_parent_level": 0.7058823529411765,
+            "nil_accuracy": 1.0,
+            "mentions": 31,
+            "gold_attack": 17,
+            "gold_nil": 14,
+            "nil_correct": 14,
+            "linked": 12,
+            "correct_parent_level": 12,
+            "correct": 12
+          }
+        },
+        "by_tier": {
+          "exact": 37,
+          "dictionary": 27,
+          "fuzzy": 0
+        },
+        "error_examples": [
+          {
+            "mention": "APT27",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0027"
+          },
+          {
+            "mention": "Mimikatz",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0002"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Credential phishing",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1056"
+            ],
+            "pred": "T1566"
+          },
+          {
+            "mention": "APT40",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0065"
+          },
+          {
+            "mention": "Dridex",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0384"
+          },
+          {
+            "mention": "TrickBot",
+            "type": "MALWARE",
+            "gold": [
+              "S0183"
+            ],
+            "pred": "S0266"
+          },
+          {
+            "mention": "Mimikatz",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0002"
+          },
+          {
+            "mention": "Qbot",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0650"
+          }
+        ],
+        "documents": 16
+      },
+      "test": {
+        "overall": {
+          "precision": 0.8326848249027238,
+          "recall": 0.2804718217562254,
+          "f1": 0.41960784313725497,
+          "precision_links_inside_annoctr_kb": 0.9617977528089887,
+          "precision_parent_level": 0.8501945525291829,
+          "recall_parent_level": 0.28636959370904325,
+          "nil_accuracy": 0.8112244897959183,
+          "mentions": 1918,
+          "gold_nil": 392,
+          "nil_correct": 318,
+          "gold_attack": 1526,
+          "linked": 514,
+          "correct_parent_level": 437,
+          "correct": 428,
+          "linked_outside_annoctr_kb": 69
+        },
+        "by_type": {
+          "GROUP": {
+            "precision": 0.8823529411764706,
+            "recall": 0.5769230769230769,
+            "f1": 0.6976744186046512,
+            "precision_links_inside_annoctr_kb": 0.8823529411764706,
+            "precision_parent_level": 0.8823529411764706,
+            "recall_parent_level": 0.5769230769230769,
+            "nil_accuracy": 0.9751552795031055,
+            "mentions": 213,
+            "gold_attack": 52,
+            "linked": 34,
+            "correct_parent_level": 30,
+            "correct": 30,
+            "gold_nil": 161,
+            "nil_correct": 157
+          },
+          "MALWARE": {
+            "precision": 0.7789473684210526,
+            "recall": 0.888,
+            "f1": 0.8299065420560747,
+            "precision_links_inside_annoctr_kb": 0.9955156950672646,
+            "precision_parent_level": 0.7789473684210526,
+            "recall_parent_level": 0.888,
+            "nil_accuracy": 0.631578947368421,
+            "mentions": 421,
+            "gold_nil": 171,
+            "nil_correct": 108,
+            "gold_attack": 250,
+            "linked": 285,
+            "correct_parent_level": 222,
+            "correct": 222,
+            "linked_outside_annoctr_kb": 62
+          },
+          "TACTIC": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "precision_links_inside_annoctr_kb": null,
+            "precision_parent_level": null,
+            "recall_parent_level": 0.0,
+            "nil_accuracy": 1.0,
+            "mentions": 255,
+            "gold_attack": 236,
+            "gold_nil": 19,
+            "nil_correct": 19
+          },
+          "TECHNIQUE": {
+            "precision": 0.9322033898305084,
+            "recall": 0.16888433981576254,
+            "f1": 0.28596187175043325,
+            "precision_links_inside_annoctr_kb": 0.9322033898305084,
+            "precision_parent_level": 0.9830508474576272,
+            "recall_parent_level": 0.1780962128966223,
+            "nil_accuracy": null,
+            "mentions": 977,
+            "gold_attack": 977,
+            "linked": 177,
+            "correct_parent_level": 174,
+            "correct": 165
+          },
+          "TOOL": {
+            "precision": 0.6111111111111112,
+            "recall": 1.0,
+            "f1": 0.7586206896551725,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 0.6111111111111112,
+            "recall_parent_level": 1.0,
+            "nil_accuracy": 0.8292682926829268,
+            "mentions": 52,
+            "gold_nil": 41,
+            "nil_correct": 34,
+            "gold_attack": 11,
+            "linked": 18,
+            "correct_parent_level": 11,
+            "correct": 11,
+            "linked_outside_annoctr_kb": 7
+          }
+        },
+        "by_tier": {
+          "exact": 72,
+          "dictionary": 42,
+          "fuzzy": 0
+        },
+        "error_examples": [
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "Zebrocy",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0251"
+          },
+          {
+            "mention": "Xenotime",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0088"
+          },
+          {
+            "mention": "Berserk Bear",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0035"
+          },
+          {
+            "mention": "Berserk Bear",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0035"
+          },
+          {
+            "mention": "Javascript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "javascript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "keylogging",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1056"
+            ],
+            "pred": "T1056.001"
+          },
+          {
+            "mention": "T1113: Screen Capture]",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1185"
+            ],
+            "pred": "T1113"
+          },
+          {
+            "mention": "Webshell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1505.003"
+          },
+          {
+            "mention": "Powershell script",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1105"
+            ],
+            "pred": "T1059"
+          },
+          {
+            "mention": "CloudAtlas",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0100"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          },
+          {
+            "mention": "Squirrelwaffle",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1030"
+          }
+        ],
+        "documents": 34
+      }
+    },
+    "exact+dictionary+fuzzy": {
+      "dev": {
+        "overall": {
+          "precision": 0.9621451104100947,
+          "recall": 0.39405684754521964,
+          "f1": 0.5591200733272228,
+          "precision_links_inside_annoctr_kb": 0.9713375796178344,
+          "precision_parent_level": 0.9621451104100947,
+          "recall_parent_level": 0.39405684754521964,
+          "nil_accuracy": 0.9224137931034483,
+          "mentions": 890,
+          "gold_attack": 774,
+          "linked": 317,
+          "correct_parent_level": 305,
+          "correct": 305,
+          "gold_nil": 116,
+          "nil_correct": 107,
+          "linked_outside_annoctr_kb": 3
+        },
+        "by_type": {
+          "GROUP": {
+            "precision": 0.9692307692307692,
+            "recall": 0.984375,
+            "f1": 0.9767441860465116,
+            "precision_links_inside_annoctr_kb": 0.9692307692307692,
+            "precision_parent_level": 0.9692307692307692,
+            "recall_parent_level": 0.984375,
+            "nil_accuracy": 0.9428571428571428,
+            "mentions": 99,
+            "gold_attack": 64,
+            "linked": 65,
+            "correct_parent_level": 63,
+            "correct": 63,
+            "gold_nil": 35,
+            "nil_correct": 33
+          },
+          "MALWARE": {
+            "precision": 0.948051948051948,
+            "recall": 0.9931972789115646,
+            "f1": 0.9700996677740864,
+            "precision_links_inside_annoctr_kb": 0.9668874172185431,
+            "precision_parent_level": 0.948051948051948,
+            "recall_parent_level": 0.9931972789115646,
+            "nil_accuracy": 0.8955223880597015,
+            "mentions": 214,
+            "gold_attack": 147,
+            "linked": 154,
+            "correct_parent_level": 146,
+            "correct": 146,
+            "gold_nil": 67,
+            "nil_correct": 60,
+            "linked_outside_annoctr_kb": 3
+          },
+          "TACTIC": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "precision_links_inside_annoctr_kb": null,
+            "precision_parent_level": null,
+            "recall_parent_level": 0.0,
+            "nil_accuracy": null,
+            "mentions": 95,
+            "gold_attack": 95
+          },
+          "TECHNIQUE": {
+            "precision": 0.9767441860465116,
+            "recall": 0.18625277161862527,
+            "f1": 0.3128491620111732,
+            "precision_links_inside_annoctr_kb": 0.9767441860465116,
+            "precision_parent_level": 0.9767441860465116,
+            "recall_parent_level": 0.18625277161862527,
+            "nil_accuracy": null,
+            "mentions": 451,
+            "gold_attack": 451,
+            "linked": 86,
+            "correct_parent_level": 84,
+            "correct": 84
+          },
+          "TOOL": {
+            "precision": 1.0,
+            "recall": 0.7058823529411765,
+            "f1": 0.8275862068965517,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 1.0,
+            "recall_parent_level": 0.7058823529411765,
+            "nil_accuracy": 1.0,
+            "mentions": 31,
+            "gold_attack": 17,
+            "gold_nil": 14,
+            "nil_correct": 14,
+            "linked": 12,
+            "correct_parent_level": 12,
+            "correct": 12
+          }
+        },
+        "by_tier": {
+          "exact": 37,
+          "dictionary": 27,
+          "fuzzy": 9
+        },
+        "error_examples": [
+          {
+            "mention": "APT27",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0027"
+          },
+          {
+            "mention": "Mimikatz",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0002"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Raccoon stealer",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S1148"
+          },
+          {
+            "mention": "Credential phishing",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1056"
+            ],
+            "pred": "T1566"
+          },
+          {
+            "mention": "APT40",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0065"
+          },
+          {
+            "mention": "Dridex",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0384"
+          },
+          {
+            "mention": "TrickBot",
+            "type": "MALWARE",
+            "gold": [
+              "S0183"
+            ],
+            "pred": "S0266"
+          },
+          {
+            "mention": "Mimikatz",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0002"
+          },
+          {
+            "mention": "Qbot",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0650"
+          },
+          {
+            "mention": "malicious .docm file",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1204.002"
+          }
+        ],
+        "documents": 16
+      },
+      "test": {
+        "overall": {
+          "precision": 0.8184818481848185,
+          "recall": 0.32503276539973786,
+          "f1": 0.4652908067542213,
+          "precision_links_inside_annoctr_kb": 0.9271028037383178,
+          "precision_parent_level": 0.8646864686468647,
+          "recall_parent_level": 0.34338138925294887,
+          "nil_accuracy": 0.8112244897959183,
+          "mentions": 1918,
+          "gold_nil": 392,
+          "nil_correct": 318,
+          "gold_attack": 1526,
+          "linked": 606,
+          "correct_parent_level": 524,
+          "correct": 496,
+          "linked_outside_annoctr_kb": 71
+        },
+        "by_type": {
+          "GROUP": {
+            "precision": 0.8857142857142857,
+            "recall": 0.5961538461538461,
+            "f1": 0.7126436781609196,
+            "precision_links_inside_annoctr_kb": 0.8857142857142857,
+            "precision_parent_level": 0.8857142857142857,
+            "recall_parent_level": 0.5961538461538461,
+            "nil_accuracy": 0.9751552795031055,
+            "mentions": 213,
+            "gold_attack": 52,
+            "linked": 35,
+            "correct_parent_level": 31,
+            "correct": 31,
+            "gold_nil": 161,
+            "nil_correct": 157
+          },
+          "MALWARE": {
+            "precision": 0.7878787878787878,
+            "recall": 0.936,
+            "f1": 0.8555758683729433,
+            "precision_links_inside_annoctr_kb": 0.9957446808510638,
+            "precision_parent_level": 0.7878787878787878,
+            "recall_parent_level": 0.936,
+            "nil_accuracy": 0.631578947368421,
+            "mentions": 421,
+            "gold_nil": 171,
+            "nil_correct": 108,
+            "gold_attack": 250,
+            "linked": 297,
+            "correct_parent_level": 234,
+            "correct": 234,
+            "linked_outside_annoctr_kb": 62
+          },
+          "TACTIC": {
+            "precision": null,
+            "recall": 0.0,
+            "f1": null,
+            "precision_links_inside_annoctr_kb": null,
+            "precision_parent_level": null,
+            "recall_parent_level": 0.0,
+            "nil_accuracy": 1.0,
+            "mentions": 255,
+            "gold_attack": 236,
+            "gold_nil": 19,
+            "nil_correct": 19
+          },
+          "TECHNIQUE": {
+            "precision": 0.859375,
+            "recall": 0.22517911975435004,
+            "f1": 0.356853203568532,
+            "precision_links_inside_annoctr_kb": 0.8661417322834646,
+            "precision_parent_level": 0.96875,
+            "recall_parent_level": 0.2538382804503582,
+            "nil_accuracy": null,
+            "mentions": 977,
+            "gold_attack": 977,
+            "linked": 256,
+            "correct_parent_level": 248,
+            "correct": 220,
+            "linked_outside_annoctr_kb": 2
+          },
+          "TOOL": {
+            "precision": 0.6111111111111112,
+            "recall": 1.0,
+            "f1": 0.7586206896551725,
+            "precision_links_inside_annoctr_kb": 1.0,
+            "precision_parent_level": 0.6111111111111112,
+            "recall_parent_level": 1.0,
+            "nil_accuracy": 0.8292682926829268,
+            "mentions": 52,
+            "gold_nil": 41,
+            "nil_correct": 34,
+            "gold_attack": 11,
+            "linked": 18,
+            "correct_parent_level": 11,
+            "correct": 11,
+            "linked_outside_annoctr_kb": 7
+          }
+        },
+        "by_tier": {
+          "exact": 72,
+          "dictionary": 42,
+          "fuzzy": 78
+        },
+        "error_examples": [
+          {
+            "mention": "steal credentials",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1589"
+            ],
+            "pred": "T1589.001"
+          },
+          {
+            "mention": "NPM JavaScript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "Windows Shell commands",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.003"
+          },
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "rundll32[.]exe",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1218"
+            ],
+            "pred": "T1218.011"
+          },
+          {
+            "mention": "Elliptic Curve Cryptography (ECC) for asymmetric encryption,",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1573"
+            ],
+            "pred": "T1573.002"
+          },
+          {
+            "mention": "PowerShell",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.001"
+          },
+          {
+            "mention": "`Regsvr32[.]exe -s",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1218"
+            ],
+            "pred": "T1218.010"
+          },
+          {
+            "mention": "compromised remote desktop protocol",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1021"
+            ],
+            "pred": "T1021.001"
+          },
+          {
+            "mention": "| T1518 | Security Software Discovery |",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1518"
+            ],
+            "pred": "T1518.001"
+          },
+          {
+            "mention": "| T1547 | LSASS Driver |",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1547"
+            ],
+            "pred": "T1547.008"
+          },
+          {
+            "mention": "T1218 | Rundll32 |",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1218"
+            ],
+            "pred": "T1218.011"
+          },
+          {
+            "mention": "| T1562 | Disable or Modify Tools |",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1562"
+            ],
+            "pred": "T1685"
+          },
+          {
+            "mention": "T1564 | Hidden Files and Directories",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1564"
+            ],
+            "pred": "T1564.001"
+          },
+          {
+            "mention": "Zebrocy",
+            "type": "MALWARE",
+            "gold": "NIL",
+            "pred": "S0251"
+          },
+          {
+            "mention": "Xenotime",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0088"
+          },
+          {
+            "mention": "Berserk Bear",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0035"
+          },
+          {
+            "mention": "Berserk Bear",
+            "type": "GROUP",
+            "gold": "NIL",
+            "pred": "G0035"
+          },
+          {
+            "mention": "javascript functions",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "javascript files",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "Javascript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "javascript",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "javascript files",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1059.007"
+          },
+          {
+            "mention": "Malicious Office file",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1059"
+            ],
+            "pred": "T1204.002"
+          },
+          {
+            "mention": "keylogging",
+            "type": "TECHNIQUE",
+            "gold": [
+              "T1056"
+            ],
+            "pred": "T1056.001"
+          }
+        ],
+        "documents": 34
+      }
+    }
+  },
+  "fuzzy_selection_dev": {
+    "0.5": {
+      "precision": 0.8029925187032418,
+      "recall": 0.4160206718346253,
+      "f1": 0.5480851063829787,
+      "precision_links_inside_annoctr_kb": 0.9019607843137255,
+      "precision_parent_level": 0.827930174563591,
+      "recall_parent_level": 0.4289405684754522,
+      "nil_accuracy": 0.5775862068965517,
+      "mentions": 890,
+      "gold_attack": 774,
+      "linked": 401,
+      "correct_parent_level": 332,
+      "correct": 322,
+      "gold_nil": 116,
+      "nil_correct": 67,
+      "linked_outside_annoctr_kb": 44
+    },
+    "0.6": {
+      "precision": 0.8917378917378918,
+      "recall": 0.4043927648578811,
+      "f1": 0.5564444444444444,
+      "precision_links_inside_annoctr_kb": 0.9260355029585798,
+      "precision_parent_level": 0.9145299145299145,
+      "recall_parent_level": 0.41472868217054265,
+      "nil_accuracy": 0.8275862068965517,
+      "mentions": 890,
+      "gold_attack": 774,
+      "linked": 351,
+      "correct_parent_level": 321,
+      "correct": 313,
+      "gold_nil": 116,
+      "nil_correct": 96,
+      "linked_outside_annoctr_kb": 13
+    },
+    "0.7": {
+      "precision": 0.9035087719298246,
+      "recall": 0.3992248062015504,
+      "f1": 0.5537634408602151,
+      "precision_links_inside_annoctr_kb": 0.939209726443769,
+      "precision_parent_level": 0.9210526315789473,
+      "recall_parent_level": 0.4069767441860465,
+      "nil_accuracy": 0.8362068965517241,
+      "mentions": 890,
+      "gold_attack": 774,
+      "linked": 342,
+      "correct_parent_level": 315,
+      "correct": 309,
+      "gold_nil": 116,
+      "nil_correct": 97,
+      "linked_outside_annoctr_kb": 13
+    },
+    "0.8": {
+      "precision": 0.9621451104100947,
+      "recall": 0.39405684754521964,
+      "f1": 0.5591200733272228,
+      "precision_links_inside_annoctr_kb": 0.9713375796178344,
+      "precision_parent_level": 0.9621451104100947,
+      "recall_parent_level": 0.39405684754521964,
+      "nil_accuracy": 0.9224137931034483,
+      "mentions": 890,
+      "gold_attack": 774,
+      "linked": 317,
+      "correct_parent_level": 305,
+      "correct": 305,
+      "gold_nil": 116,
+      "nil_correct": 107,
+      "linked_outside_annoctr_kb": 3
+    },
+    "0.9": {
+      "precision": 0.9584775086505191,
+      "recall": 0.3578811369509044,
+      "f1": 0.5211665098777045,
+      "precision_links_inside_annoctr_kb": 0.9685314685314685,
+      "precision_parent_level": 0.9584775086505191,
+      "recall_parent_level": 0.3578811369509044,
+      "nil_accuracy": 0.9224137931034483,
+      "mentions": 890,
+      "gold_attack": 774,
+      "linked": 289,
+      "correct_parent_level": 277,
+      "correct": 277,
+      "gold_nil": 116,
+      "nil_correct": 107,
+      "linked_outside_annoctr_kb": 3
+    }
+  },
+  "fuzzy_threshold_chosen_on_dev": 0.8,
+  "splits": {
+    "dev": {
+      "overall": {
+        "precision": 0.9504950495049505,
+        "recall": 0.24806201550387597,
+        "f1": 0.39344262295081966,
+        "precision_links_inside_annoctr_kb": 0.964824120603015,
+        "precision_parent_level": 0.9504950495049505,
+        "recall_parent_level": 0.24806201550387597,
+        "nil_accuracy": 0.9224137931034483,
+        "mentions": 890,
+        "gold_attack": 774,
+        "linked": 202,
+        "correct_parent_level": 192,
+        "correct": 192,
+        "gold_nil": 116,
+        "nil_correct": 107,
+        "linked_outside_annoctr_kb": 3
+      },
+      "by_type": {
+        "GROUP": {
+          "precision": 0.9672131147540983,
+          "recall": 0.921875,
+          "f1": 0.944,
+          "precision_links_inside_annoctr_kb": 0.9672131147540983,
+          "precision_parent_level": 0.9672131147540983,
+          "recall_parent_level": 0.921875,
+          "nil_accuracy": 0.9428571428571428,
+          "mentions": 99,
+          "gold_attack": 64,
+          "linked": 61,
+          "correct_parent_level": 59,
+          "correct": 59,
+          "gold_nil": 35,
+          "nil_correct": 33
+        },
+        "MALWARE": {
+          "precision": 0.9354838709677419,
+          "recall": 0.7891156462585034,
+          "f1": 0.8560885608856088,
+          "precision_links_inside_annoctr_kb": 0.9586776859504132,
+          "precision_parent_level": 0.9354838709677419,
+          "recall_parent_level": 0.7891156462585034,
+          "nil_accuracy": 0.8955223880597015,
+          "mentions": 214,
+          "gold_attack": 147,
+          "linked": 124,
+          "correct_parent_level": 116,
+          "correct": 116,
+          "gold_nil": 67,
+          "nil_correct": 60,
+          "linked_outside_annoctr_kb": 3
+        },
+        "TACTIC": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "precision_links_inside_annoctr_kb": null,
+          "precision_parent_level": null,
+          "recall_parent_level": 0.0,
+          "nil_accuracy": null,
+          "mentions": 95,
+          "gold_attack": 95
+        },
+        "TECHNIQUE": {
+          "precision": 1.0,
+          "recall": 0.011086474501108648,
+          "f1": 0.02192982456140351,
+          "precision_links_inside_annoctr_kb": 1.0,
+          "precision_parent_level": 1.0,
+          "recall_parent_level": 0.011086474501108648,
+          "nil_accuracy": null,
+          "mentions": 451,
+          "gold_attack": 451,
+          "linked": 5,
+          "correct_parent_level": 5,
+          "correct": 5
+        },
+        "TOOL": {
+          "precision": 1.0,
+          "recall": 0.7058823529411765,
+          "f1": 0.8275862068965517,
+          "precision_links_inside_annoctr_kb": 1.0,
+          "precision_parent_level": 1.0,
+          "recall_parent_level": 0.7058823529411765,
+          "nil_accuracy": 1.0,
+          "mentions": 31,
+          "gold_attack": 17,
+          "gold_nil": 14,
+          "nil_correct": 14,
+          "linked": 12,
+          "correct_parent_level": 12,
+          "correct": 12
+        }
+      },
+      "by_tier": {
+        "exact": 37,
+        "dictionary": 0,
+        "fuzzy": 0
+      },
+      "error_examples": [
+        {
+          "mention": "APT27",
+          "type": "GROUP",
+          "gold": "NIL",
+          "pred": "G0027"
+        },
+        {
+          "mention": "Mimikatz",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S0002"
+        },
+        {
+          "mention": "Raccoon stealer",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1148"
+        },
+        {
+          "mention": "Raccoon stealer",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1148"
+        },
+        {
+          "mention": "Raccoon stealer",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1148"
+        },
+        {
+          "mention": "APT40",
+          "type": "GROUP",
+          "gold": "NIL",
+          "pred": "G0065"
+        },
+        {
+          "mention": "Dridex",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S0384"
+        },
+        {
+          "mention": "TrickBot",
+          "type": "MALWARE",
+          "gold": [
+            "S0183"
+          ],
+          "pred": "S0266"
+        },
+        {
+          "mention": "Mimikatz",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S0002"
+        },
+        {
+          "mention": "Qbot",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S0650"
+        }
+      ],
+      "documents": 16
+    },
+    "test": {
+      "overall": {
+        "precision": 0.7536656891495601,
+        "recall": 0.16841415465268678,
+        "f1": 0.275307980717729,
+        "precision_links_inside_annoctr_kb": 0.9448529411764706,
+        "precision_parent_level": 0.7800586510263929,
+        "recall_parent_level": 0.1743119266055046,
+        "nil_accuracy": 0.8112244897959183,
+        "mentions": 1918,
+        "gold_nil": 392,
+        "nil_correct": 318,
+        "gold_attack": 1526,
+        "linked": 341,
+        "correct_parent_level": 266,
+        "correct": 257,
+        "linked_outside_annoctr_kb": 69
+      },
+      "by_type": {
+        "GROUP": {
+          "precision": 0.875,
+          "recall": 0.5384615384615384,
+          "f1": 0.6666666666666667,
+          "precision_links_inside_annoctr_kb": 0.875,
+          "precision_parent_level": 0.875,
+          "recall_parent_level": 0.5384615384615384,
+          "nil_accuracy": 0.9751552795031055,
+          "mentions": 213,
+          "gold_attack": 52,
+          "linked": 32,
+          "correct_parent_level": 28,
+          "correct": 28,
+          "gold_nil": 161,
+          "nil_correct": 157
+        },
+        "MALWARE": {
+          "precision": 0.7657992565055762,
+          "recall": 0.824,
+          "f1": 0.7938342967244703,
+          "precision_links_inside_annoctr_kb": 0.9951690821256038,
+          "precision_parent_level": 0.7657992565055762,
+          "recall_parent_level": 0.824,
+          "nil_accuracy": 0.631578947368421,
+          "mentions": 421,
+          "gold_nil": 171,
+          "nil_correct": 108,
+          "gold_attack": 250,
+          "linked": 269,
+          "correct_parent_level": 206,
+          "correct": 206,
+          "linked_outside_annoctr_kb": 62
+        },
+        "TACTIC": {
+          "precision": null,
+          "recall": 0.0,
+          "f1": null,
+          "precision_links_inside_annoctr_kb": null,
+          "precision_parent_level": null,
+          "recall_parent_level": 0.0,
+          "nil_accuracy": 1.0,
+          "mentions": 255,
+          "gold_attack": 236,
+          "gold_nil": 19,
+          "nil_correct": 19
+        },
+        "TECHNIQUE": {
+          "precision": 0.5454545454545454,
+          "recall": 0.012282497441146366,
+          "f1": 0.024024024024024024,
+          "precision_links_inside_annoctr_kb": 0.5454545454545454,
+          "precision_parent_level": 0.9545454545454546,
+          "recall_parent_level": 0.021494370522006142,
+          "nil_accuracy": null,
+          "mentions": 977,
+          "gold_attack": 977,
+          "linked": 22,
+          "correct_parent_level": 21,
+          "correct": 12
+        },
+        "TOOL": {
+          "precision": 0.6111111111111112,
+          "recall": 1.0,
+          "f1": 0.7586206896551725,
+          "precision_links_inside_annoctr_kb": 1.0,
+          "precision_parent_level": 0.6111111111111112,
+          "recall_parent_level": 1.0,
+          "nil_accuracy": 0.8292682926829268,
+          "mentions": 52,
+          "gold_nil": 41,
+          "nil_correct": 34,
+          "gold_attack": 11,
+          "linked": 18,
+          "correct_parent_level": 11,
+          "correct": 11,
+          "linked_outside_annoctr_kb": 7
+        }
+      },
+      "by_tier": {
+        "exact": 72,
+        "dictionary": 0,
+        "fuzzy": 0
+      },
+      "error_examples": [
+        {
+          "mention": "PowerShell",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1059"
+          ],
+          "pred": "T1059.001"
+        },
+        {
+          "mention": "PowerShell",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1059"
+          ],
+          "pred": "T1059.001"
+        },
+        {
+          "mention": "Zebrocy",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S0251"
+        },
+        {
+          "mention": "Xenotime",
+          "type": "GROUP",
+          "gold": "NIL",
+          "pred": "G0088"
+        },
+        {
+          "mention": "Berserk Bear",
+          "type": "GROUP",
+          "gold": "NIL",
+          "pred": "G0035"
+        },
+        {
+          "mention": "Berserk Bear",
+          "type": "GROUP",
+          "gold": "NIL",
+          "pred": "G0035"
+        },
+        {
+          "mention": "Javascript",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1059"
+          ],
+          "pred": "T1059.007"
+        },
+        {
+          "mention": "javascript",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1059"
+          ],
+          "pred": "T1059.007"
+        },
+        {
+          "mention": "keylogging",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1056"
+          ],
+          "pred": "T1056.001"
+        },
+        {
+          "mention": "Webshell",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1059"
+          ],
+          "pred": "T1505.003"
+        },
+        {
+          "mention": "CloudAtlas",
+          "type": "GROUP",
+          "gold": "NIL",
+          "pred": "G0100"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        },
+        {
+          "mention": "PowerShell",
+          "type": "TECHNIQUE",
+          "gold": [
+            "T1059"
+          ],
+          "pred": "T1059.001"
+        },
+        {
+          "mention": "Squirrelwaffle",
+          "type": "MALWARE",
+          "gold": "NIL",
+          "pred": "S1030"
+        }
+      ],
+      "documents": 34
+    }
+  }
+}

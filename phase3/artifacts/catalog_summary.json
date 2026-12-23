@@ -1,0 +1,85 @@
+{
+  "techniques": 697,
+  "mitigations": 42,
+  "actors": 151,
+  "train_actors": 121,
+  "heldout_actors": 30,
+  "mitigates_edges": 1357,
+  "techniques_with_a_mitigation": 496,
+  "profile_size": {
+    "min": 5,
+    "median": 22.0,
+    "max": 130
+  },
+  "tactics": [
+    "reconnaissance",
+    "resource-development",
+    "initial-access",
+    "execution",
+    "persistence",
+    "privilege-escalation",
+    "stealth",
+    "defense-impairment",
+    "credential-access",
+    "discovery",
+    "lateral-movement",
+    "collection",
+    "command-and-control",
+    "exfiltration",
+    "impact"
+  ],
+  "emb_dim": 128,
+  "meta": {
+    "catalog_config": {
+      "min_profile_techniques": 5,
+      "heldout_fraction": 0.2,
+      "split_seed": 0
+    },
+    "attack_version": "19.1",
+    "snapshot_sha256": "0e862f1f9fc4e9e920e28dcc8dfea5de1f144f8301b8ee070315bb391f7eba93",
+    "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+    "node_index_sha256": "4b6251879c8c246959884a59ff1993440f326f499075775061a023fab57cf8ac",
+    "embeddings": {
+      "path": "..\\phase2\\runs\\main\\phase3_node_embeddings.pt",
+      "sha256": "863699c8bcf4fe79647c77c6d7ce792b08f60ed1ecbb42e429152dc2021d7ee8",
+      "checkpoint": "runs/main/seed0/model.pt",
+      "dim": 128
+    },
+    "heldout_actor_names": [
+      "GALLIUM",
+      "Patchwork",
+      "Dragonfly",
+      "ZIRCONIUM",
+      "APT39",
+      "Tropic Trooper",
+      "Sea Turtle",
+      "APT1",
+      "Leviathan",
+      "Winter Vivern",
+      "Turla",
+      "Poseidon Group",
+      "TA505",
+      "Cleaver",
+      "BackdoorDiplomacy",
+      "Deep Panda",
+      "Ember Bear",
+      "Windshift",
+      "Whitefly",
+      "Agrius",
+      "Malteiro",
+      "Fox Kitten",
+      "APT-C-36",
+      "GOLD SOUTHFIELD",
+      "INC Ransom",
+      "Transparent Tribe",
+      "Play",
+      "Ajax Security Team",
+      "APT33",
+      "APT19"
+    ],
+    "profile_edges_by_weight": {
+      "full_1.0": 4546,
+      "partial_or_flagged": 0
+    }
+  }
+}

@@ -1,0 +1,28 @@
+..............................................................sssssss... [ 65%]
+............F.........................                                   [100%]
+=================================== FAILURES ===================================
+____________________ test_real_tagger_finds_typed_entities _____________________
+
+    @pytest.mark.skipif(not has_tagger, reason="tagger not trained (train_ner_tagger.py)")
+    def test_real_tagger_finds_typed_entities():
+        from triplet_extractor import TransformerNER
+>       ner = TransformerNER()
+              ^^^^^^^^^^^^^^^^
+
+tests/test_ner_backend.py:64: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <triplet_extractor.TransformerNER object at 0x1437f6150>
+model_dir = '/Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/models/ner_cysecbert'
+max_len = 256
+
+    def __init__(self, model_dir: str = NER_MODEL_DIR, max_len: int = 256):
+        import torch
+>       from transformers import AutoModelForTokenClassification, AutoTokenizer
+E       ModuleNotFoundError: No module named 'transformers'
+
+triplet_extractor.py:224: ModuleNotFoundError
+=========================== short test summary info ============================
+FAILED tests/test_ner_backend.py::test_real_tagger_finds_typed_entities - Mod...
+1 failed, 102 passed, 7 skipped in 107.38s (0:01:47)
+EXIT 1

@@ -1,0 +1,719 @@
+{
+  "meta": {
+    "name": "DNRTI-JE",
+    "files": [
+      "D:\\FYP-B9\\datasets_1\\Final_project\\phase1\\research\\data\\tijere\\dnrti-je.json"
+    ],
+    "sha256": "d6fb735cfa81979634c3eb1b3a3cce36a165e05562655e85215b2bb0046895ce",
+    "source": "https://github.com/imouiche/TIJERE (commit d32c93d)",
+    "license": "none stated (no LICENSE file; paper says the dataset is publicly available on GitHub)",
+    "published_split": "authors' notebook: random 75/12.5/12.5 by sample, seed 42 (4,934/822/823)",
+    "has_negatives": true
+  },
+  "n_samples": 6579,
+  "unique_texts": 4601,
+  "unique_texts_normalised": 4575,
+  "split_sizes": {
+    "train": 4934,
+    "test": 823,
+    "val": 822
+  },
+  "notebook_printed_sizes": {
+    "train": 4934,
+    "val": 822,
+    "test": 823
+  },
+  "entity_types": {
+    "HackOrg": 3653,
+    "Org": 2913,
+    "Tool": 3162,
+    "Area": 2497,
+    "Time": 1667,
+    "Way": 1033,
+    "OffAct": 1663,
+    "SamFile": 1607,
+    "Features": 1022,
+    "SecTeam": 1327,
+    "Exp": 1311,
+    "Purp": 921
+  },
+  "labels": {
+    "noRelation": 17424,
+    "targets": 6260,
+    "uses": 4975,
+    "usedBy": 2563,
+    "locatedAt": 1526,
+    "hasAttackTime": 1361,
+    "monitors": 1277,
+    "targetedBy": 1239,
+    "hasCharacteristics": 1204,
+    "motivatedBy": 1108,
+    "associatedWith": 738,
+    "discovers": 678,
+    "motivates": 176,
+    "analyses": 171,
+    "discoveredBy": 167,
+    "monitoredBy": 98
+  },
+  "ambiguity_all": {
+    "n_instances": 40965,
+    "n_type_pairs": 143,
+    "n_ambiguous_type_pairs": 0,
+    "share_instances_in_ambiguous_pairs": 0.0,
+    "type_pair_ceiling_acc": 1.0,
+    "H_label_bits": 2.819628614277186,
+    "H_label_given_type_pair_bits": 0.0,
+    "share_of_label_entropy_left": 0.0
+  },
+  "baselines_test": {
+    "n_train_docs": 4934,
+    "n_test_docs": 823,
+    "n_train": 31166,
+    "n_test": 5025,
+    "train_label_counts": {
+      "noRelation": 13314,
+      "targets": 4691,
+      "uses": 3829,
+      "usedBy": 2006,
+      "locatedAt": 1178,
+      "hasAttackTime": 958,
+      "targetedBy": 946,
+      "hasCharacteristics": 942,
+      "monitors": 941,
+      "motivatedBy": 839,
+      "associatedWith": 552,
+      "discovers": 510,
+      "motivates": 135,
+      "analyses": 130,
+      "discoveredBy": 120,
+      "monitoredBy": 75
+    },
+    "test_label_counts": {
+      "noRelation": 2128,
+      "targets": 913,
+      "uses": 508,
+      "usedBy": 294,
+      "hasAttackTime": 203,
+      "monitors": 179,
+      "locatedAt": 175,
+      "targetedBy": 139,
+      "hasCharacteristics": 136,
+      "motivatedBy": 110,
+      "discovers": 85,
+      "associatedWith": 83,
+      "analyses": 22,
+      "discoveredBy": 21,
+      "motivates": 17,
+      "monitoredBy": 12
+    },
+    "majority": {
+      "acc": 0.4234825870646766,
+      "acc_positive_only": 0.0,
+      "macro_f1": 0.03718719418425835,
+      "macro_f1_positive_labels": 0.0,
+      "n": 5025,
+      "n_positive": 2897
+    },
+    "type_pair": {
+      "acc": 1.0,
+      "acc_positive_only": 1.0,
+      "macro_f1": 1.0,
+      "macro_f1_positive_labels": 1.0,
+      "n": 5025,
+      "n_positive": 2897
+    },
+    "type_pair_acc_ci95_doc_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "type_pair_macro_f1_ci95_doc_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "mcnemar_type_pair_vs_majority": {
+      "a_right_b_wrong": 2897,
+      "a_wrong_b_right": 0,
+      "p_value": 0.0
+    },
+    "type_pair_per_class": {
+      "analyses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 22,
+        "train_count": 130
+      },
+      "associatedWith": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 83,
+        "train_count": 552
+      },
+      "discoveredBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 21,
+        "train_count": 120
+      },
+      "discovers": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 85,
+        "train_count": 510
+      },
+      "hasAttackTime": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 203,
+        "train_count": 958
+      },
+      "hasCharacteristics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 136,
+        "train_count": 942
+      },
+      "locatedAt": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 175,
+        "train_count": 1178
+      },
+      "monitoredBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12,
+        "train_count": 75
+      },
+      "monitors": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 179,
+        "train_count": 941
+      },
+      "motivatedBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 110,
+        "train_count": 839
+      },
+      "motivates": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 17,
+        "train_count": 135
+      },
+      "noRelation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 2128,
+        "train_count": 13314
+      },
+      "targetedBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 139,
+        "train_count": 946
+      },
+      "targets": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 913,
+        "train_count": 4691
+      },
+      "usedBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 294,
+        "train_count": 2006
+      },
+      "uses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 508,
+        "train_count": 3829
+      }
+    },
+    "test_type_pairs_unseen_in_train": 0,
+    "hard_subset_size": 0,
+    "type_pair_on_hard_subset": {
+      "acc": null,
+      "acc_positive_only": null,
+      "macro_f1": null,
+      "macro_f1_positive_labels": null,
+      "n": 0,
+      "n_positive": 0
+    }
+  },
+  "baselines_val": {
+    "n_train_docs": 4934,
+    "n_test_docs": 822,
+    "n_train": 31166,
+    "n_test": 4774,
+    "train_label_counts": {
+      "noRelation": 13314,
+      "targets": 4691,
+      "uses": 3829,
+      "usedBy": 2006,
+      "locatedAt": 1178,
+      "hasAttackTime": 958,
+      "targetedBy": 946,
+      "hasCharacteristics": 942,
+      "monitors": 941,
+      "motivatedBy": 839,
+      "associatedWith": 552,
+      "discovers": 510,
+      "motivates": 135,
+      "analyses": 130,
+      "discoveredBy": 120,
+      "monitoredBy": 75
+    },
+    "test_label_counts": {
+      "noRelation": 1982,
+      "targets": 656,
+      "uses": 638,
+      "usedBy": 263,
+      "hasAttackTime": 200,
+      "locatedAt": 173,
+      "motivatedBy": 159,
+      "monitors": 157,
+      "targetedBy": 154,
+      "hasCharacteristics": 126,
+      "associatedWith": 103,
+      "discovers": 83,
+      "discoveredBy": 26,
+      "motivates": 24,
+      "analyses": 19,
+      "monitoredBy": 11
+    },
+    "majority": {
+      "acc": 0.4151654796816087,
+      "acc_positive_only": 0.0,
+      "macro_f1": 0.03667110716400237,
+      "macro_f1_positive_labels": 0.0,
+      "n": 4774,
+      "n_positive": 2792
+    },
+    "type_pair": {
+      "acc": 1.0,
+      "acc_positive_only": 1.0,
+      "macro_f1": 1.0,
+      "macro_f1_positive_labels": 1.0,
+      "n": 4774,
+      "n_positive": 2792
+    },
+    "type_pair_acc_ci95_doc_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "type_pair_macro_f1_ci95_doc_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "mcnemar_type_pair_vs_majority": {
+      "a_right_b_wrong": 2792,
+      "a_wrong_b_right": 0,
+      "p_value": 0.0
+    },
+    "type_pair_per_class": {
+      "analyses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 19,
+        "train_count": 130
+      },
+      "associatedWith": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 103,
+        "train_count": 552
+      },
+      "discoveredBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 26,
+        "train_count": 120
+      },
+      "discovers": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 83,
+        "train_count": 510
+      },
+      "hasAttackTime": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 200,
+        "train_count": 958
+      },
+      "hasCharacteristics": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 126,
+        "train_count": 942
+      },
+      "locatedAt": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 173,
+        "train_count": 1178
+      },
+      "monitoredBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11,
+        "train_count": 75
+      },
+      "monitors": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 157,
+        "train_count": 941
+      },
+      "motivatedBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 159,
+        "train_count": 839
+      },
+      "motivates": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 24,
+        "train_count": 135
+      },
+      "noRelation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 1982,
+        "train_count": 13314
+      },
+      "targetedBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 154,
+        "train_count": 946
+      },
+      "targets": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 656,
+        "train_count": 4691
+      },
+      "usedBy": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 263,
+        "train_count": 2006
+      },
+      "uses": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 638,
+        "train_count": 3829
+      }
+    },
+    "test_type_pairs_unseen_in_train": 0,
+    "hard_subset_size": 0,
+    "type_pair_on_hard_subset": {
+      "acc": null,
+      "acc_positive_only": null,
+      "macro_f1": null,
+      "macro_f1_positive_labels": null,
+      "n": 0,
+      "n_positive": 0
+    }
+  },
+  "construction": {
+    "completeness": {
+      "samples": 6579,
+      "samples_with_every_entity_pair_annotated_once": 6579,
+      "relation_tuples": 40965,
+      "tuples_with_head_before_tail": 40965,
+      "duplicate_pair_annotations": 0
+    },
+    "type_pair_partition": {
+      "type_pairs": 143,
+      "positive_only": 89,
+      "noRelation_only": 54,
+      "mixed": 0,
+      "noRelation_only_examples": [
+        [
+          "Area->Area",
+          3309
+        ],
+        [
+          "Org->Org",
+          3066
+        ],
+        [
+          "Tool->Tool",
+          1661
+        ],
+        [
+          "Area->Org",
+          1137
+        ],
+        [
+          "Features->Features",
+          873
+        ],
+        [
+          "Time->Org",
+          743
+        ],
+        [
+          "Time->Area",
+          579
+        ],
+        [
+          "SamFile->SamFile",
+          439
+        ],
+        [
+          "Time->Tool",
+          337
+        ],
+        [
+          "OffAct->OffAct",
+          330
+        ],
+        [
+          "Exp->Exp",
+          329
+        ],
+        [
+          "Time->SecTeam",
+          301
+        ],
+        [
+          "Time->Time",
+          292
+        ],
+        [
+          "Time->OffAct",
+          291
+        ],
+        [
+          "SecTeam->Time",
+          288
+        ]
+      ]
+    },
+    "reverse_type_pairs": {
+      "n": 65,
+      "label_pairs": {
+        "noRelation / noRelation": 14,
+        "uses / usedBy": 7,
+        "targetedBy / targets": 5,
+        "usedBy / hasCharacteristics": 5,
+        "noRelation / targets": 4,
+        "usedBy / uses": 4,
+        "targets / targetedBy": 3,
+        "uses / uses": 3,
+        "noRelation / locatedAt": 2,
+        "noRelation / usedBy": 2,
+        "motivatedBy / motivates": 2,
+        "monitoredBy / monitors": 2,
+        "noRelation / motivatedBy": 2,
+        "noRelation / hasAttackTime": 1,
+        "hasAttackTime / hasAttackTime": 1,
+        "monitors / usedBy": 1,
+        "hasAttackTime / noRelation": 1,
+        "discoveredBy / discovers": 1,
+        "motivatedBy / noRelation": 1,
+        "motivates / motivatedBy": 1,
+        "targets / monitors": 1,
+        "noRelation / monitors": 1,
+        "noRelation / analyses": 1
+      }
+    },
+    "label_vs_token_distance": {
+      "median_gap_positive": 9.0,
+      "median_gap_noRelation": 7.0,
+      "by_gap": {
+        "0-2": {
+          "instances": 7704,
+          "positive_rate": 0.421079958463136,
+          "positive_rate_within_positive_type_pairs": 1.0
+        },
+        "3-5": {
+          "instances": 7373,
+          "positive_rate": 0.5474026854740268,
+          "positive_rate_within_positive_type_pairs": 1.0
+        },
+        "6-10": {
+          "instances": 9393,
+          "positive_rate": 0.5976791227509848,
+          "positive_rate_within_positive_type_pairs": 1.0
+        },
+        "11-20": {
+          "instances": 10999,
+          "positive_rate": 0.6492408400763706,
+          "positive_rate_within_positive_type_pairs": 1.0
+        },
+        "21-40": {
+          "instances": 5200,
+          "positive_rate": 0.635576923076923,
+          "positive_rate_within_positive_type_pairs": 1.0
+        },
+        "41-max": {
+          "instances": 296,
+          "positive_rate": 0.6790540540540541,
+          "positive_rate_within_positive_type_pairs": 1.0
+        }
+      }
+    },
+    "same_entity_strings_conflicting_labels": 73,
+    "entity_string_pairs": 22138
+  },
+  "overlap_test": {
+    "test_docs": 823,
+    "exact_text_in_train": 339,
+    "near_dup_raw_jaccard_ge_0.8": 378,
+    "near_dup_masked_jaccard_ge_0.8": 373,
+    "any_duplicate_docs": 381,
+    "share_test_docs_with_duplicate": 0.4629404617253949,
+    "share_test_instances_in_duplicate_docs": 0.5693532338308458,
+    "median_max_raw_jaccard": 0.3499999940395355
+  },
+  "overlap_val": {
+    "test_docs": 822,
+    "exact_text_in_train": 368,
+    "near_dup_raw_jaccard_ge_0.8": 391,
+    "near_dup_masked_jaccard_ge_0.8": 389,
+    "any_duplicate_docs": 398,
+    "share_test_docs_with_duplicate": 0.48418491484184917,
+    "share_test_instances_in_duplicate_docs": 0.6175115207373272,
+    "median_max_raw_jaccard": 0.4615384638309479
+  },
+  "type_pair_by_duplicate_status_test": {
+    "with_duplicate": {
+      "docs": 381,
+      "type_pair": {
+        "acc": 1.0,
+        "acc_positive_only": 1.0,
+        "macro_f1": 1.0,
+        "macro_f1_positive_labels": 1.0,
+        "n": 2861,
+        "n_positive": 1665
+      }
+    },
+    "without_duplicate": {
+      "docs": 442,
+      "type_pair": {
+        "acc": 1.0,
+        "acc_positive_only": 1.0,
+        "macro_f1": 1.0,
+        "macro_f1_positive_labels": 1.0,
+        "n": 2164,
+        "n_positive": 1232
+      }
+    }
+  },
+  "tfidf": {
+    "types+text": {
+      "converged": true,
+      "val": {
+        "acc": 0.9868035190615836,
+        "acc_positive_only": 0.9996418338108882,
+        "macro_f1": 0.9784038851385177,
+        "macro_f1_positive_labels": 0.9780402394590512,
+        "n": 4774,
+        "n_positive": 2792
+      },
+      "test": {
+        "acc": 0.9894527363184079,
+        "acc_positive_only": 0.9993096306523991,
+        "macro_f1": 0.9769355891532756,
+        "macro_f1_positive_labels": 0.9762221811326494,
+        "n": 5025,
+        "n_positive": 2897
+      },
+      "mcnemar_vs_type_pair": {
+        "a_right_b_wrong": 0,
+        "a_wrong_b_right": 53,
+        "p_value": 2.220446049250313e-16
+      }
+    },
+    "text": {
+      "converged": true,
+      "val": {
+        "acc": 0.8098031001256808,
+        "acc_positive_only": 0.8427650429799427,
+        "macro_f1": 0.7473982037424831,
+        "macro_f1_positive_labels": 0.74198561228698,
+        "n": 4774,
+        "n_positive": 2792
+      },
+      "test": {
+        "acc": 0.8125373134328359,
+        "acc_positive_only": 0.8305143251639627,
+        "macro_f1": 0.7294287219234654,
+        "macro_f1_positive_labels": 0.7215783945696724,
+        "n": 5025,
+        "n_positive": 2897
+      },
+      "mcnemar_vs_type_pair": {
+        "a_right_b_wrong": 0,
+        "a_wrong_b_right": 942,
+        "p_value": 5.379898476197808e-284
+      }
+    },
+    "types": {
+      "converged": true,
+      "val": {
+        "acc": 1.0,
+        "acc_positive_only": 1.0,
+        "macro_f1": 1.0,
+        "macro_f1_positive_labels": 1.0,
+        "n": 4774,
+        "n_positive": 2792
+      },
+      "test": {
+        "acc": 1.0,
+        "acc_positive_only": 1.0,
+        "macro_f1": 1.0,
+        "macro_f1_positive_labels": 1.0,
+        "n": 5025,
+        "n_positive": 2897
+      },
+      "mcnemar_vs_type_pair": {
+        "a_right_b_wrong": 0,
+        "a_wrong_b_right": 0,
+        "p_value": 1.0
+      }
+    }
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "cyberner": {
+    "n_gold": 55424,
+    "n_pred": 8574,
+    "per_tier": {
+      "tier1": {
+        "pred": 7819,
+        "tp_typed": 5030,
+        "tp_untyped": 5438
+      },
+      "tier2": {
+        "pred": 755,
+        "tp_typed": 425,
+        "tp_untyped": 544
+      }
+    },
+    "per_type": {
+      "Attack-Pattern": {
+        "gold": 5242,
+        "pred": 1547,
+        "recall": 0.07611598626478443,
+        "tp_typed": 399
+      },
+      "Candidate-Entity": {
+        "gold": 0,
+        "pred": 755,
+        "recall": null,
+        "tp_typed": 0
+      },
+      "Domain": {
+        "gold": 460,
+        "pred": 583,
+        "recall": 0.6086956521739131,
+        "tp_typed": 280
+      },
+      "Identity": {
+        "gold": 10334,
+        "pred": 407,
+        "recall": 0.028062705631894717,
+        "tp_typed": 290
+      },
+      "Malware": {
+        "gold": 14160,
+        "pred": 864,
+        "recall": 0.05614406779661017,
+        "tp_typed": 795
+      },
+      "OTHER:Campaign": {
+        "gold": 226,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Course-of-Action": {
+        "gold": 266,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Email-Addr": {
+        "gold": 34,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:File": {
+        "gold": 2110,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:IPv4-Addr": {
+        "gold": 212,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Indicator": {
+        "gold": 1894,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Infrastructure": {
+        "gold": 407,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Location": {
+        "gold": 5409,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Malware-Analysis": {
+        "gold": 1161,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Network-Traffic": {
+        "gold": 306,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Observed-Data": {
+        "gold": 333,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:Software": {
+        "gold": 1464,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "Security-Team": {
+        "gold": 0,
+        "pred": 90,
+        "recall": null,
+        "tp_typed": 0
+      },
+      "Threat-Actor": {
+        "gold": 8883,
+        "pred": 3104,
+        "recall": 0.28289992119779356,
+        "tp_typed": 2513
+      },
+      "Vulnerability": {
+        "gold": 2523,
+        "pred": 1224,
+        "recall": 0.46690447879508523,
+        "tp_typed": 1178
+      }
+    },
+    "typed": {
+      "f1": 0.17047407731491607,
+      "precision": 0.6362257989269886,
+      "recall": 0.09842306581986143,
+      "tp": 5455
+    },
+    "untyped": {
+      "f1": 0.18694334197943688,
+      "precision": 0.6976906927921623,
+      "recall": 0.1079315819861432,
+      "tp": 5982
+    }
+  },
+  "matching": "exact normalised string per sentence; typed and untyped",
+  "tire_test": {
+    "n_gold": 3062,
+    "n_pred": 477,
+    "per_tier": {
+      "tier1": {
+        "pred": 444,
+        "tp_typed": 300,
+        "tp_untyped": 311
+      },
+      "tier2": {
+        "pred": 33,
+        "tp_typed": 28,
+        "tp_untyped": 30
+      }
+    },
+    "per_type": {
+      "Attack-Pattern": {
+        "gold": 430,
+        "pred": 70,
+        "recall": 0.03953488372093023,
+        "tp_typed": 17
+      },
+      "Candidate-Entity": {
+        "gold": 0,
+        "pred": 33,
+        "recall": null,
+        "tp_typed": 0
+      },
+      "Domain": {
+        "gold": 37,
+        "pred": 31,
+        "recall": 0.5405405405405406,
+        "tp_typed": 20
+      },
+      "Identity": {
+        "gold": 314,
+        "pred": 21,
+        "recall": 0.06050955414012739,
+        "tp_typed": 19
+      },
+      "Malware": {
+        "gold": 668,
+        "pred": 56,
+        "recall": 0.08233532934131736,
+        "tp_typed": 55
+      },
+      "OTHER:EMAIL": {
+        "gold": 3,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:ENCR": {
+        "gold": 10,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:FILE": {
+        "gold": 112,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:HASH": {
+        "gold": 77,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:IP": {
+        "gold": 16,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:LOC": {
+        "gold": 287,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:OS": {
+        "gold": 43,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:PROT": {
+        "gold": 55,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "OTHER:TIME": {
+        "gold": 233,
+        "pred": 0,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "Security-Team": {
+        "gold": 171,
+        "pred": 4,
+        "recall": 0.0,
+        "tp_typed": 0
+      },
+      "Threat-Actor": {
+        "gold": 545,
+        "pred": 224,
+        "recall": 0.3357798165137615,
+        "tp_typed": 183
+      },
+      "Vulnerability": {
+        "gold": 61,
+        "pred": 38,
+        "recall": 0.5573770491803278,
+        "tp_typed": 34
+      }
+    },
+    "typed": {
+      "f1": 0.1853630969200339,
+      "precision": 0.6876310272536688,
+      "recall": 0.10711952971913782,
+      "tp": 328
+    },
+    "untyped": {
+      "f1": 0.1927098050296694,
+      "precision": 0.7148846960167715,
+      "recall": 0.11136512083605486,
+      "tp": 341
+    }
+  }
+}

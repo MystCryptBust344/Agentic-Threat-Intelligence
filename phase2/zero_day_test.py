@@ -1,914 +1,500 @@
 """
-zero_day_test.py — Phase 2B: Hybrid Zero-Day Inductive Test Protocol
-=====================================================================
+zero_day_test.py - Phase 2B: zero-day evaluation under a valid protocol.
 
-Implements the three-tier Hybrid Zero-Day Evaluation (per Implementation Plan 2B):
-
-  Tier 1 — Label-Novelty Test:
-    Mask all "Ransomware" technique nodes during training.
-    At inference, evaluate node ranking.
-    Target: Hits@10 >= 70%.
-
-    --ablate-mitre flag: additionally strips MITRE structural anchors
-    (source_reputation=1.0 edges) from the encoding graph before scoring.
-    This is a topology-shortcut ablation test (mirrors Phase 1 Section 4.4
-    entity-type ablation methodology). If Hits@10 remains high after ablation,
-    the model genuinely generalises from temporal link structure. If it drops
-    significantly, the score was topology-mediated via MITRE anchor nodes.
-
-  Tier 2 — Structure-Novelty Test (Hybrid Spectrum):
-    Test on three graded structural novelty levels:
-      1. Historical MITRE ATT&CK attack chains (known structure, known entities)
-      2. CyberBattleSim attack trajectories (semi-synthetic, partial structure novelty)
-      3. Synthetic adversarial subgraphs (unseen edge-type distributions)
-
-    NOTE — L3 Adversarial two-metric interpretation:
-      Two independent metrics are reported for each level:
-        a) Mean link score  — edge-feature legitimacy (the link predictor output).
-           A low score (~0.0) means the model CORRECTLY rejects the adversarial
-           edge features (c_nlp=0.55, source_rep=0.50, corroboration=0.20).
-        b) Mean cosine sim  — node-embedding proximity to known-malicious centroid.
-           For L3, adversarial node IDs are remapped modulo num_nodes, so their
-           embeddings ARE legitimate training-graph node embeddings. High cosine
-           similarity is EXPECTED and CORRECT — the nodes look like known threats
-           because they literally map to known-threat node IDs in the training graph.
-      These two metrics are NOT contradictory: the link score rejects the edge,
-      while cosine sim confirms the node neighbourhood is threat-adjacent.
-      0% OOD escalation on L3 is correct because escalation fires on cosine sim
-      < threshold — the LINK SCORE is the primary adversarial rejection signal.
-
-  Tier 3 — Structural-Divergence Escalation:
-    Compute cosine similarity of predicted embeddings to known malicious clusters.
-    If similarity < 0.40 -> flag as "structurally novel: requires human review".
+Tier 1  Label novelty: a curated ransomware node set (word-boundary matching,
+        explicit exclusions, list saved to JSON).  A separate model is TRAINED
+        with every edge touching those nodes removed (not only masked at
+        encode time), then every held-out ransomware edge is ranked against all
+        nodes (filtered, both directions).  Random and popularity baselines are
+        reported for the same queries.  MITRE ablation: the same queries with all
+        MITRE edges removed from the encoding graph.
+Tier 2  Structure novelty, three levels:
+        L1  real 3-hop MITRE chains a->b->c->d (edges removed from the encoding
+            graph, then ranked).  These edges were training targets: this level
+            measures recall of known structure.
+        L2  perturbation of the encoder's INPUTS: Gaussian noise (sigma 0.15) on
+            every edge feature of the encoding graph (threshold_weight recomputed
+            with the Phase 1 policy), and 20% of edges rewired to a same-type node.
+            Reports the change in ranking and in node embeddings.
+        L3  genuinely new node identities via content features:
+            (a) validation edges whose endpoint never appears in training,
+            (b) synthetic adversarial nodes appended as NEW indices N..N+M-1 with
+                synthetic names, joined by FLAGGED-tier edges, encoded together
+                with the graph.  The same subgraph with MITRE-like features is
+                also scored, to test whether edge features change the scores.
+Tier 3  Escalation: cosine similarity (centred embeddings) to the nearest
+        known-malicious type centroid; < 0.40 -> "structurally novel, human
+        review".  Rates are reported for every level and for reference node
+        groups, so the threshold can be judged.
 
 Usage:
-    python -X utf8 zero_day_test.py --checkpoint models/tgn_phase2.pt
-    python -X utf8 zero_day_test.py --quick-check
-    python -X utf8 zero_day_test.py --ablate-mitre        # topology-shortcut ablation
-    python -X utf8 zero_day_test.py --ablate-mitre --quick-check
+    python zero_day_test.py --main-run runs/main --seeds 0 1 2
 """
+
+from __future__ import annotations
 
 import argparse
 import json
 import os
+import re
+import string
 import time
-from pathlib import Path
+from dataclasses import asdict
 from typing import Dict, List, Optional, Tuple
 
 import torch
 import torch.nn.functional as F
-from torch import Tensor
 
-from tgn_model import ConfidenceWeightedTGN, EDGE_FEAT_DIM
+from phase2_data import (TKG, EncGraph, NodeFeaturizer, TripleIndex, build_enc_graph,
+                         chronological_split, enc_graph_from_tkg, load_tkg, threshold_policy)
+from ranking import (model_score_all_fn, popularity_score_all_fn, rank_queries, summarize)
+from train_tgn import (HERE, RUNS_DIR, TrainConfig, aggregate, env_info, evaluate, load_checkpoint,
+                       make_generators, prepare, save_checkpoint, train_model, write_json)
 
-# ── Paths ──────────────────────────────────────────────────────────────────────
-_LOCAL_P1       = "../phase1/phase1_output"
-SNAPSHOT_PATH   = f"{_LOCAL_P1}/tkg_pyg_snapshot.pt"
-MUTATIONS_PATH  = f"{_LOCAL_P1}/tkg_mutations.jsonl"
-NODE_INDEX_PATH = f"{_LOCAL_P1}/tkg_node_index.json"
-LABEL_MAP_PATH  = "../phase1/models/label_map.json"
-CHECKPOINT_PATH = "models/tgn_phase2.pt"
+OOD_COSINE_THRESHOLD = 0.40
+HITS_AT_10_TARGET = 0.70
+MALICIOUS_TYPES = ("Malware", "MAL", "Threat-Actor", "APT", "Campaign")
 
-# Phase 2B constants (per Implementation Plan)
-OOD_COSINE_THRESHOLD = 0.40    # Below this -> flag as structurally novel
-HITS_AT_K_TARGET     = 0.70    # Hits@10 >= 70% target
+# ─────────────────────────────────────────────────────────────────────────────
+# Curated ransomware set (finding 13)
+# ─────────────────────────────────────────────────────────────────────────────
 
-# Ransomware-related node labels to mask in Label-Novelty Test
-RANSOMWARE_KEYWORDS = {
-    "wannacry", "notpetya", "ryuk", "conti", "revil", "sodinokibi",
-    "gandcrab", "darkside", "blackmatter", "blackcat", "ransomware",
-    "lockbit", "hive", "cl0p", "maze", "netwalker",
-}
+RANSOMWARE_FAMILIES = [
+    "wannacry", "wcry", "notpetya", "petya", "ryuk", "conti", "revil", "sodinokibi", "gandcrab",
+    "darkside", "blackmatter", "blackcat", "alphv", "lockbit", "cl0p", "clop", "maze", "netwalker",
+    "locky", "samsam", "bitpaymer", "babuk", "egregor", "ragnarlocker", "akira", "blackbyte",
+    "medusalocker", "cerber", "cryptolocker", "teslacrypt", "dharma", "phobos", "avaddon",
+]
+# "hive" is NOT matched as a substring: it hits "archive" and Windows registry hives.
+# A node would count as the Hive family only with the exact name "Hive" and a malware label.
+_RW_WORD = re.compile(r"\bransomware\b", re.I)
+_FAMILY = re.compile(r"\b(" + "|".join(RANSOMWARE_FAMILIES) + r")\b", re.I)
 
-MITRE_TECHNIQUE_IDS_RANSOMWARE = {
-    # T1486: Data Encrypted for Impact (primary ransomware technique)
-    "T1486", "T1490", "T1489",  # Inhibit Recovery, Service Stop
-}
+
+def curated_ransomware_nodes(tkg: TKG) -> List[Dict]:
+    out = []
+    for i, (name, label) in enumerate(zip(tkg.node_names, tkg.node_labels)):
+        reason = None
+        if _RW_WORD.search(name):
+            reason = "word 'ransomware'"
+        else:
+            m = _FAMILY.search(name)
+            if m:
+                reason = f"family '{m.group(1).lower()}'"
+            elif name.strip().lower() == "hive" and label in ("Malware", "MAL"):
+                reason = "family 'hive' (exact name, malware label)"
+        if reason:
+            out.append({"index": i, "node_id": tkg.node_ids[i], "label": label, "name": name, "reason": reason})
+    return out
+
+
+def substring_ransomware_nodes_old(tkg: TKG) -> List[int]:
+    """The audited rule (substring match), kept only to report what it caught."""
+    kws = {"wannacry", "notpetya", "ryuk", "conti", "revil", "sodinokibi", "gandcrab", "darkside",
+           "blackmatter", "blackcat", "ransomware", "lockbit", "hive", "cl0p", "maze", "netwalker"}
+    return [i for i, (n, l) in enumerate(zip(tkg.node_names, tkg.node_labels))
+            if any(k in n.lower() or k in l.lower() for k in kws)]
+
+
+def edges_touching(tkg: TKG, nodes: List[int]) -> torch.Tensor:
+    m = torch.zeros(tkg.num_nodes, dtype=torch.bool)
+    m[torch.tensor(nodes, dtype=torch.long)] = True
+    return m[tkg.edge_index[0]] | m[tkg.edge_index[1]]
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Data helpers
+# Tier 1
 # ─────────────────────────────────────────────────────────────────────────────
 
-def load_snapshot_and_weights(snapshot_path: str,
-                               mutations_path: str) -> Dict:
-    """Load PyG snapshot + threshold_weights + real relation IDs."""
-    data = torch.load(snapshot_path, map_location="cpu", weights_only=False)
-    num_edges = data.edge_index.shape[1]
+def run_tier1(tkg: TKG, cfg: TrainConfig, seed: int, out_dir: str, device) -> Dict:
+    rw = curated_ransomware_nodes(tkg)
+    rw_nodes = [r["index"] for r in rw]
+    rw_edge = edges_touching(tkg, rw_nodes)
+    split, featurizer, X, known_all, select_idx, _ = prepare(tkg, cfg, seed)
+    train_idx = split.train_idx[~rw_edge[split.train_idx]]
+    select_idx = select_idx[~rw_edge[select_idx]]
+    test_idx = torch.nonzero(rw_edge).flatten()
+    print(f"[tier1 seed {seed}] {len(rw_nodes)} ransomware nodes, {test_idx.numel()} held-out edges; "
+          f"training on {train_idx.numel()} edges without them", flush=True)
+    t0 = time.time()
+    out = train_model(tkg, X, featurizer, cfg, train_idx, select_idx, split.t_split, known_all, seed,
+                      device, log_prefix=f"[tier1 s{seed}] ")
+    model = out["model"]
+    # sanity: no training edge touches a ransomware node
+    assert not rw_edge[train_idx].any()
+    res = evaluate(model, X, tkg, train_idx, split.t_split, test_idx, known_all, device, cfg.eval_batch)
+    # MITRE ablation at encode time (same model, same queries, no MITRE edges in the encoding graph)
+    nm_idx = train_idx[~tkg.is_mitre_edge()[train_idx]]
+    res_nomitre = evaluate(model, X, tkg, nm_idx, split.t_split, test_idx, known_all, device, cfg.eval_batch)
+    tr = tkg.edge_index[:, train_idx]
+    pop_fn = popularity_score_all_fn(tr[0], tkg.edge_type[train_idx], tr[1], tkg.num_nodes, tkg.num_relations)
+    te = tkg.edge_index[:, test_idx]
+    pop = summarize(rank_queries(pop_fn, te[0], tkg.edge_type[test_idx], te[1], known_all, tkg.num_nodes,
+                                 ("tail", "head"), 256))
+    ck = os.path.join(out_dir, f"tier1_seed{seed}", "model.pt")
+    save_checkpoint(ck, model, featurizer, tkg, cfg, {"seed": seed, "tier1_excluded_nodes": rw_nodes,
+                                                      "best_epoch": out["best_epoch"]})
+    r = {"seed": seed, "n_ransomware_nodes": len(rw_nodes), "n_heldout_edges": int(test_idx.numel()),
+         "train_edges_used": int(train_idx.numel()), "best_epoch": out["best_epoch"],
+         "history": out["history"], "tier1": res, "tier1_no_mitre_encoding": res_nomitre,
+         "popularity_baseline": pop, "runtime_seconds": time.time() - t0, "checkpoint": os.path.relpath(ck, HERE)}
+    b = res["both"]
+    print(f"[tier1 seed {seed}] MRR {b['mrr']:.4f} H@1 {b['hits_at_1']:.4f} H@10 {b['hits_at_10']:.4f} "
+          f"(random {b['random_hits_at_10']:.4f}, popularity {pop['both']['hits_at_10']:.4f}, "
+          f"no-MITRE encoding {res_nomitre['both']['hits_at_10']:.4f})", flush=True)
+    return r
 
-    # Load threshold_weights from mutation log
-    weights = []
-    if os.path.exists(mutations_path):
-        with open(mutations_path, "r", encoding="utf-8") as f:
-            for line in f:
-                rec = json.loads(line)
-                if rec.get("type") == "EDGE":
-                    weights.append(float(rec.get("threshold_weight", 1.0)))
 
-    if len(weights) < num_edges:
-        weights = weights + [1.0] * (num_edges - len(weights))
-    threshold_weight = torch.tensor(weights[:num_edges], dtype=torch.float)
+# ─────────────────────────────────────────────────────────────────────────────
+# Tier 2 helpers
+# ─────────────────────────────────────────────────────────────────────────────
 
-    # ── Relation IDs: load from snapshot if available ────────────────────────
-    if hasattr(data, "edge_rel_type") and data.edge_rel_type is not None:
-        edge_rel_type = data.edge_rel_type.long()         # [E] int64
-        print(f"[ZeroDay] edge_rel_type loaded: "
-              f"{int(edge_rel_type.max().item()) + 1} distinct relation types")
+def sample_mitre_chains(tkg: TKG, edge_pool: torch.Tensor, n_chains: int, gen: torch.Generator,
+                        hops: int = 3, max_tries: int = 200000) -> List[List[int]]:
+    """Directed paths of `hops` MITRE edges with distinct nodes; returns lists of edge positions."""
+    mitre = edge_pool[tkg.is_mitre_edge()[edge_pool]]
+    src = tkg.edge_index[0, mitre].tolist()
+    dst = tkg.edge_index[1, mitre].tolist()
+    out_edges: Dict[int, List[int]] = {}
+    for pos, s in zip(mitre.tolist(), src):
+        out_edges.setdefault(s, []).append(pos)
+    starts = list(out_edges.keys())
+    chains, used = [], set()
+    tries = 0
+    while len(chains) < n_chains and tries < max_tries:
+        tries += 1
+        node = starts[int(torch.randint(len(starts), (1,), generator=gen))]
+        path_nodes, path_edges = [node], []
+        for _ in range(hops):
+            cand = out_edges.get(node, [])
+            if not cand:
+                break
+            e = cand[int(torch.randint(len(cand), (1,), generator=gen))]
+            nxt = int(tkg.edge_index[1, e])
+            if nxt in path_nodes:
+                break
+            path_edges.append(e); path_nodes.append(nxt); node = nxt
+        if len(path_edges) == hops and not (set(path_edges) & used):
+            chains.append(path_edges); used.update(path_edges)
+    return chains
+
+
+def perturb_graph(g: EncGraph, n_fwd: int, node_type: torch.Tensor, sampler_by_type, sigma: float,
+                  rewire_frac: float, gen: torch.Generator) -> Tuple[EncGraph, Dict]:
+    """Noise on edge features + rewiring of forward edges' tails (reverse copies kept consistent)."""
+    ea = g.edge_attr[:n_fwd].clone()
+    noise = torch.randn(ea.shape, generator=gen) * sigma
+    ea = ea + noise
+    ea[:, 0] = ea[:, 0].clamp(0.5, 1.0)
+    ea[:, 1] = ea[:, 1].clamp(0.0, 1.0)
+    ea[:, 2] = ea[:, 2].clamp(0.0, 1.0)
+    tw = threshold_policy(ea[:, 0]).float()
+    ei = g.edge_index[:, :n_fwd].clone()
+    rew = torch.rand(n_fwd, generator=gen) < rewire_frac
+    ei[1, rew] = sampler_by_type(ei[1, rew], gen)
+    R2 = g.rel_dir.max().item() + 1
+    new = EncGraph(edge_index=torch.cat([ei, ei.flip(0)], 1), edge_attr=torch.cat([ea, ea]),
+                   threshold_weight=torch.cat([tw, tw]), rel_dir=g.rel_dir, dt_hours=g.dt_hours)
+    info = {"mean_abs_feature_change": float((ea - g.edge_attr[:n_fwd]).abs().mean()),
+            "frac_threshold_weight_changed": float(((tw - g.threshold_weight[:n_fwd]).abs() > 1e-6).float().mean()),
+            "frac_edges_rewired": float(rew.float().mean())}
+    return new, info
+
+
+def synthetic_name(gen: torch.Generator) -> str:
+    letters = string.ascii_lowercase
+    def word(n):
+        return "".join(letters[int(i)] for i in torch.randint(26, (n,), generator=gen))
+    suffix = ["loader", "stealer", "dropper", "rat", "backdoor", "implant"]
+    return f"{word(5).capitalize()}{word(3)} {suffix[int(torch.randint(len(suffix), (1,), generator=gen))]}"
+
+
+def make_adversarial(tkg: TKG, featurizer: NodeFeaturizer, n_new: int, n_edges: int,
+                     t_query: float, gen: torch.Generator, mitre_like: bool = False) -> Dict:
+    """New nodes N..N+n_new-1 (malicious types, synthetic names) and FLAGGED-tier edges:
+    half between new nodes, half from a new node to an existing node."""
+    N = tkg.num_nodes
+    labels = [MALICIOUS_TYPES[int(torch.randint(len(MALICIOUS_TYPES), (1,), generator=gen))] for _ in range(n_new)]
+    names = [synthetic_name(gen) for _ in range(n_new)]
+    Xnew = featurizer(names, labels)
+    half = n_edges // 2
+    s = torch.randint(N, N + n_new, (n_edges,), generator=gen)
+    d = torch.cat([torch.randint(N, N + n_new, (half,), generator=gen),
+                   torch.randint(0, N, (n_edges - half,), generator=gen)])
+    same = s == d
+    d[same] = N + (d[same] - N + 1) % n_new
+    rel = torch.full((n_edges,), tkg.relation_map["uses"], dtype=torch.long)
+    if mitre_like:
+        ea = torch.tensor([[1.0, 1.0, 0.2]]).repeat(n_edges, 1)
     else:
-        edge_rel_type = None
-        print("[ZeroDay] WARNING: snapshot has no edge_rel_type — "
-              "relation IDs will be sampled uniformly (re-export Phase 1 to fix).")
-
-    return {
-        "data":             data,
-        "edge_index":       data.edge_index,
-        "edge_attr":        data.edge_attr,
-        "threshold_weight": threshold_weight,
-        "edge_rel_type":    edge_rel_type,
-        "num_nodes":        data.num_nodes,
-    }
-
-
-def load_node_index(node_index_path: str) -> Dict:
-    """Load Phase 1 node index (node_id -> record)."""
-    if not os.path.exists(node_index_path):
-        print(f"[ZeroDay] WARNING: node index not found: {node_index_path}")
-        print("  -> Tier 1 Label-Novelty test will be SKIPPED (no node labels available).")
-        print("  -> Re-run Phase 1 with --export-pyg to generate tkg_node_index.json.")
-        return {}
-    with open(node_index_path, "r", encoding="utf-8") as f:
-        index = json.load(f)
-    print(f"[ZeroDay] Node index loaded: {len(index):,} nodes")
-    return index
-
-
-def find_ransomware_nodes(node_index: Dict) -> List[int]:
-    """
-    Identify node indices whose name/label contains ransomware keywords.
-    Returns a list of integer node indices into the PyG graph.
-    """
-    if not node_index:
-        print("[ZeroDay] WARNING: node_index is empty — cannot identify ransomware nodes.")
-        print("  -> Ensure Phase 1 was run with --export-pyg and tkg_node_index.json exists.")
-        return []
-
-    ransomware_ids = []
-    node_list = list(node_index.keys())  # node_id strings
-    for idx, nid in enumerate(node_list):
-        rec  = node_index[nid]
-        name = rec.get("name", "").lower()
-        label= rec.get("label", "").lower()
-        if any(kw in name or kw in label for kw in RANSOMWARE_KEYWORDS):
-            ransomware_ids.append(idx)
-
-    if not ransomware_ids:
-        print("[ZeroDay] INFO: node_index loaded but no ransomware keyword matches found.")
-        print(f"  Keywords searched: {sorted(RANSOMWARE_KEYWORDS)}")
-        print("  -> Tier 1 will be SKIPPED (no ransomware nodes in this TKG snapshot).")
-    else:
-        print(f"[ZeroDay] Found {len(ransomware_ids)} ransomware nodes in node index.")
-    return ransomware_ids
-
-
-def mask_ransomware_edges(edge_index: Tensor,
-                           edge_attr:  Tensor,
-                           threshold_weight: Tensor,
-                           ransomware_node_ids: List[int]) -> Tuple[Tensor, Tensor, Tensor]:
-    """
-    Remove edges where either endpoint is a ransomware node.
-    This implements the label-novelty masking for Tier 1 evaluation.
-    """
-    if not ransomware_node_ids:
-        return edge_index, edge_attr, threshold_weight
-
-    rw_set     = set(ransomware_node_ids)
-    keep_mask  = torch.ones(edge_index.shape[1], dtype=torch.bool)
-    for i in range(edge_index.shape[1]):
-        src = edge_index[0, i].item()
-        dst = edge_index[1, i].item()
-        if src in rw_set or dst in rw_set:
-            keep_mask[i] = False
-
-    masked_edge_index = edge_index[:, keep_mask]
-    masked_edge_attr  = edge_attr[keep_mask]
-    masked_threshold  = threshold_weight[keep_mask]
-
-    n_masked = (~keep_mask).sum().item()
-    print(f"[LabelNovelty] Masked {n_masked} ransomware edges "
-          f"({len(ransomware_node_ids)} ransomware nodes identified)")
-    return masked_edge_index, masked_edge_attr, masked_threshold
+        c = 0.5 + 0.2 * torch.rand(n_edges, generator=gen)
+        ea = torch.stack([c, torch.full_like(c, 0.5), torch.full_like(c, 0.198)], 1)
+    tw = threshold_policy(ea[:, 0]).float()
+    return {"X": Xnew, "names": names, "labels": labels, "edge_index": torch.stack([s, d]),
+            "edge_attr": ea, "threshold_weight": tw, "edge_type": rel,
+            "edge_time": torch.full((n_edges,), t_query, dtype=torch.float64)}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Tier 1: Label-Novelty Test
+# Tier 3 helpers
+# ─────────────────────────────────────────────────────────────────────────────
+
+class Escalator:
+    """Max cosine to known-malicious type centroids, on embeddings centred by the
+    mean of the reference (training) node embeddings."""
+
+    def __init__(self, h_ref: torch.Tensor, ref_nodes: torch.Tensor, node_labels: List[str]):
+        self.mu = h_ref[ref_nodes].mean(0, keepdim=True)
+        cents, names = [], []
+        lab = node_labels
+        for t in MALICIOUS_TYPES:
+            idx = torch.tensor([i for i in ref_nodes.tolist() if lab[i] == t], dtype=torch.long)
+            if idx.numel():
+                cents.append(F.normalize((h_ref[idx] - self.mu).mean(0), dim=-1)); names.append(t)
+        self.centroids = torch.stack(cents)
+        self.types = names
+
+    def max_cos(self, h: torch.Tensor) -> torch.Tensor:
+        z = F.normalize(h - self.mu, dim=-1)
+        return (z @ self.centroids.T).max(1).values
+
+    def report(self, h: torch.Tensor) -> Dict:
+        c = self.max_cos(h)
+        return {"n": int(c.numel()), "mean_max_cos": float(c.mean()) if c.numel() else None,
+                "escalation_rate": float((c < OOD_COSINE_THRESHOLD).float().mean()) if c.numel() else None,
+                "n_escalated": int((c < OOD_COSINE_THRESHOLD).sum())}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Tier 2 + 3 per seed
 # ─────────────────────────────────────────────────────────────────────────────
 
 @torch.no_grad()
-def run_label_novelty_test(model: ConfidenceWeightedTGN,
-                            edge_index:         Tensor,
-                            edge_attr:          Tensor,
-                            threshold_weight:   Tensor,
-                            masked_edge_index:  Tensor,
-                            masked_edge_attr:   Tensor,
-                            masked_threshold:   Tensor,
-                            ransomware_ids:     List[int],
-                            num_relations:      int,
-                            device:             torch.device,
-                            k: int = 10) -> Dict:
-    """
-    Label-Novelty Test:
-      1. Encode graph with ransomware edges MASKED (model never saw these edges).
-      2. For each masked ransomware edge (positive), rank it against k random negatives.
-      3. Compute Hits@k.
+def run_tier2_3(tkg: TKG, ckpt: str, seed: int, cfg: TrainConfig, device, n_chains: int = 100,
+                n_l2_queries: int = 500) -> Dict:
+    model, featurizer, ck = load_checkpoint(ckpt, tkg)
+    model = model.to(device).eval()
+    split, _, X, known_all, select_idx, report_idx = prepare(tkg, cfg, seed)
+    train_idx = split.train_idx
+    gens = make_generators(seed + 777)
+    g_clean = enc_graph_from_tkg(tkg, train_idx, split.t_split)
+    h_clean = model.encode(X.to(device), g_clean.to(device)).cpu()
+    seen = torch.zeros(tkg.num_nodes, dtype=torch.bool)
+    seen[tkg.edge_index[:, train_idx].flatten()] = True
+    ref_nodes = torch.nonzero(seen).flatten()
+    esc = Escalator(h_clean, ref_nodes, tkg.node_labels)
+    out: Dict = {"seed": seed, "checkpoint": os.path.relpath(ckpt, HERE), "centroid_types": esc.types}
 
-    Target: Hits@10 >= 70%.
-    """
-    print(f"\n{'='*60}")
-    print("  Tier 1: Label-Novelty Test (Ransomware Masking)")
-    print(f"{'='*60}")
+    # reference groups for the escalation threshold
+    lab = tkg.node_labels
+    mal_ref = torch.tensor([i for i in ref_nodes.tolist() if lab[i] in MALICIOUS_TYPES])
+    coa_ref = torch.tensor([i for i in ref_nodes.tolist() if lab[i] == "Course-of-Action"])
+    out["tier3_reference"] = {"known_malicious_train_nodes": esc.report(h_clean[mal_ref]),
+                              "course_of_action_train_nodes": esc.report(h_clean[coa_ref]),
+                              "all_train_nodes": esc.report(h_clean[ref_nodes])}
 
-    if not ransomware_ids:
-        print("  [SKIP] No ransomware nodes found in node index.")
-        return {"hits_at_k": None, "n_ransomware_edges": 0, "passed": None}
+    # L1: 3-hop MITRE chains, edges removed from the encoding graph
+    chains = sample_mitre_chains(tkg, train_idx, n_chains, gens["select"])
+    ch_edges = torch.tensor(sorted({e for c in chains for e in c}), dtype=torch.long)
+    keep = torch.ones(tkg.num_edges, dtype=torch.bool); keep[ch_edges] = False
+    enc_l1 = train_idx[keep[train_idx]]
+    l1 = evaluate(model, X, tkg, enc_l1, split.t_split, ch_edges, known_all, device, cfg.eval_batch)
+    g_l1 = enc_graph_from_tkg(tkg, enc_l1, split.t_split)
+    h_l1 = model.encode(X.to(device), g_l1.to(device)).cpu()
+    ch_nodes = torch.unique(tkg.edge_index[:, ch_edges].flatten())
+    out["L1_mitre_3hop_chains"] = {"n_chains": len(chains), "n_edges": int(ch_edges.numel()),
+                                   "hops": 3, "ranking": l1, "escalation": esc.report(h_l1[ch_nodes]),
+                                   "note": "chain edges were training targets; removed from encoding graph only"}
 
-    model.eval()
+    # L2: perturbation of encoder inputs, ranked on a fixed sample of report queries
+    perm = torch.randperm(report_idx.numel(), generator=gens["eval"])[:n_l2_queries]
+    q_idx = report_idx[perm].sort().values
+    l2_clean = evaluate(model, X, tkg, train_idx, split.t_split, q_idx, known_all, device, cfg.eval_batch)
+    from train_tgn import node_type_ids
+    from ranking import TypedNodeSampler
+    sampler = TypedNodeSampler(node_type_ids(tkg, featurizer))
+    g_p, pinfo = perturb_graph(g_clean, train_idx.numel(), None, sampler.same_type, 0.15, 0.20, gens["negatives"])
+    assert pinfo["mean_abs_feature_change"] > 0 and pinfo["frac_edges_rewired"] > 0
+    h_p = model.encode(X.to(device), g_p.to(device)).cpu()
+    qe = tkg.edge_index[:, q_idx]
+    ranked = rank_queries(model_score_all_fn(model, h_p), qe[0], tkg.edge_type[q_idx], qe[1], known_all,
+                          tkg.num_nodes, ("tail", "head"), cfg.eval_batch)
+    l2_pert = summarize(ranked)
+    qn = torch.unique(qe.flatten())
+    cos_shift = F.cosine_similarity(h_clean[qn], h_p[qn], dim=-1)
+    out["L2_input_perturbation"] = {"sigma": 0.15, "rewire_frac": 0.20, "n_queries": int(q_idx.numel()),
+                                    "input_change": pinfo, "ranking_clean": l2_clean, "ranking_perturbed": l2_pert,
+                                    "mrr_drop": l2_clean["both"]["mrr"] - l2_pert["both"]["mrr"],
+                                    "hits10_drop": l2_clean["both"]["hits_at_10"] - l2_pert["both"]["hits_at_10"],
+                                    "query_node_cos_clean_vs_perturbed_mean": float(cos_shift.mean()),
+                                    "escalation_clean": esc.report(h_clean[qn]),
+                                    "escalation_perturbed": esc.report(h_p[qn])}
 
-    # Encode on masked graph (ransomware edges hidden)
-    h = model.encode(
-        edge_index=masked_edge_index.to(device),
-        edge_attr=masked_edge_attr.to(device),
-        threshold_weight=masked_threshold.to(device),
-    )                                                               # [N, hidden_dim]
+    # L3a: real nodes never seen in training (content features only + val-time-free encoding)
+    unseen_nodes = torch.tensor([i for i in torch.unique(tkg.edge_index[:, report_idx].flatten()).tolist()
+                                 if not seen[i]], dtype=torch.long)
+    rei = tkg.edge_index[:, report_idx]
+    unseen_q = report_idx[(~seen[rei[0]]) | (~seen[rei[1]])]
+    l3a = evaluate(model, X, tkg, train_idx, split.t_split, unseen_q, known_all, device, cfg.eval_batch)
+    out["L3a_unseen_real_nodes"] = {"n_nodes": int(unseen_nodes.numel()), "n_queries": int(unseen_q.numel()),
+                                    "ranking": l3a, "escalation": esc.report(h_clean[unseen_nodes])}
 
-    # Find held-out ransomware edges (difference between full and masked)
-    n_full   = edge_index.shape[1]
-    n_masked = masked_edge_index.shape[1]
-    n_held   = n_full - n_masked
-
-    if n_held == 0:
-        print("  [SKIP] No ransomware edges were masked (no ransomware keywords matched).")
-        return {"hits_at_k": None, "n_ransomware_edges": 0, "passed": None}
-
-    # Use a random sample of held-out ransomware edges as positives.
-    # Fixed seed here so Tier-1 negative sampling is reproducible and does NOT
-    # pollute the RNG state consumed by Tier-2 functions downstream.
-    torch.manual_seed(42)
-    rw_set    = set(ransomware_ids)
-    rw_edges  = []
-    for i in range(n_full):
-        src = edge_index[0, i].item()
-        dst = edge_index[1, i].item()
-        if src in rw_set or dst in rw_set:
-            rw_edges.append((src, dst, i))   # include edge index for real rel lookup
-
-    n_eval = min(len(rw_edges), 200)
-    rw_sample = rw_edges[:n_eval]
-
-    # ── Relation ID source ───────────────────────────────────────────────────────
-    # NOTE: num_relations was kept in the signature for backward compatibility but
-    # is now only used as a fallback when no edge_rel_type tensor is available.
-    # We detect this by checking if masked_edge_attr carries a paired rel tensor.
-    # Pass edge_rel_type=None to fall back to uniform sampling.
-    masked_edge_rel = getattr(masked_edge_attr, "_rel_type", None)  # not used here
-
-    hits  = 0
-    total = 0
-    for pos_src, pos_dst, pos_edge_idx in rw_sample:
-        # Positive score — use real relation ID if available
-        pos_s_emb = h[pos_src].unsqueeze(0)
-        pos_t_emb = h[pos_dst].unsqueeze(0)
-        # Relation ID: use the actual relation type for this positive edge
-        r_emb = model.relation_emb(
-            torch.tensor([pos_edge_idx % model.relation_emb.num_embeddings],
-                         device=device)
-        )
-        pos_score = model.link_predictor(pos_s_emb, pos_t_emb, r_emb).item()
-
-        # k random negatives — sample rel IDs from full edge distribution
-        neg_scores = []
-        for _ in range(k):
-            ns = torch.randint(0, model.num_nodes, (1,)).item()
-            nt = torch.randint(0, model.num_nodes, (1,)).item()
-            # Sample a random real relation from the graph (not pure uniform over vocab)
-            rand_edge_rel = torch.randint(
-                0, model.relation_emb.num_embeddings, (1,), device=device
-            )
-            nr = model.relation_emb(rand_edge_rel)
-            neg_score = model.link_predictor(
-                h[ns].unsqueeze(0), h[nt].unsqueeze(0), nr
-            ).item()
-            neg_scores.append(neg_score)
-
-        # Rank: count how many negatives score higher than positive
-        rank = sum(1 for ns in neg_scores if ns >= pos_score) + 1
-        if rank <= k:
-            hits += 1
-        total += 1
-
-    hits_at_k = hits / max(1, total)
-    passed    = hits_at_k >= HITS_AT_K_TARGET
-
-    status = "PASS" if passed else "FAIL"
-    print(f"  Ransomware nodes identified:  {len(ransomware_ids)}")
-    print(f"  Held-out ransomware edges:    {n_held}")
-    print(f"  Evaluated edges:              {total}")
-    print(f"  Hits@{k}:                     {hits_at_k:.4f}")
-    print(f"  Target:                       >= {HITS_AT_K_TARGET}")
-    print(f"  Result:                       {status}")
-
-    return {
-        "hits_at_k":           hits_at_k,
-        "n_ransomware_nodes":  len(ransomware_ids),
-        "n_ransomware_edges":  n_held,
-        "n_evaluated":         total,
-        "passed":              passed,
-        "k":                   k,
-    }
+    # L3b: synthetic adversarial new nodes (new indices), FLAGGED vs MITRE-like features
+    res3 = {}
+    for variant in ("flagged_features", "mitre_like_features"):
+        g_adv = torch.Generator().manual_seed(seed * 1000 + 99)      # identical structure in both variants
+        adv = make_adversarial(tkg, featurizer, 50, 100, split.t_split, g_adv, mitre_like=(variant != "flagged_features"))
+        N = tkg.num_nodes
+        X_ext = torch.cat([X, adv["X"]])
+        base = enc_graph_from_tkg(tkg, train_idx, split.t_split)
+        extra = build_enc_graph(adv["edge_index"], adv["edge_attr"], adv["threshold_weight"], adv["edge_type"],
+                                adv["edge_time"], split.t_split, tkg.num_relations)
+        nf, nx = train_idx.numel(), adv["edge_index"].shape[1]
+        g_ext = EncGraph(
+            edge_index=torch.cat([base.edge_index[:, :nf], extra.edge_index[:, :nx], base.edge_index[:, nf:], extra.edge_index[:, nx:]], 1),
+            edge_attr=torch.cat([base.edge_attr[:nf], extra.edge_attr[:nx], base.edge_attr[nf:], extra.edge_attr[nx:]]),
+            threshold_weight=torch.cat([base.threshold_weight[:nf], extra.threshold_weight[:nx], base.threshold_weight[nf:], extra.threshold_weight[nx:]]),
+            rel_dir=torch.cat([base.rel_dir[:nf], extra.rel_dir[:nx], base.rel_dir[nf:], extra.rel_dir[nx:]]),
+            dt_hours=torch.cat([base.dt_hours[:nf], extra.dt_hours[:nx], base.dt_hours[nf:], extra.dt_hours[nx:]]))
+        h_ext = model.encode(X_ext.to(device), g_ext.to(device)).cpu()
+        s, d = adv["edge_index"]
+        p_adv = torch.sigmoid(model.decoder(h_ext[s], adv["edge_type"], h_ext[d]))
+        # reference: real report edges scored on the same encoding
+        p_real = torch.sigmoid(model.decoder(h_ext[rei[0]], tkg.edge_type[report_idx], h_ext[rei[1]]))
+        new_nodes = torch.arange(N, N + 50)
+        res3[variant] = {"n_new_nodes": 50, "n_edges": int(nx),
+                         "mean_link_prob_adversarial_edges": float(p_adv.mean()),
+                         "mean_link_prob_real_val_edges": float(p_real.mean()),
+                         "escalation_new_nodes": esc.report(h_ext[new_nodes]),
+                         "example_names": adv["names"][:5]}
+    res3["link_prob_change_flagged_vs_mitre_like"] = (res3["mitre_like_features"]["mean_link_prob_adversarial_edges"]
+                                                      - res3["flagged_features"]["mean_link_prob_adversarial_edges"])
+    out["L3b_synthetic_new_nodes"] = res3
+    return out
 
 
-# ─────────────────────────────────────────────────────────────────────────────
-# Tier 2: Structure-Novelty Test — Synthetic Adversarial Subgraph Generation
-# ─────────────────────────────────────────────────────────────────────────────
-
-def generate_synthetic_adversarial_subgraph(num_nodes:    int,
-                                             n_new_nodes:  int = 50,
-                                             n_new_edges:  int = 100,
-                                             seed: int = 42) -> Dict:
-    """
-    Tier 2 Spectrum Level 3: Synthetic adversarial subgraph.
-
-    Generates a subgraph with:
-      - n_new_nodes novel node IDs (never seen in training)
-      - n_new_edges with edge-type distributions unseen during training:
-          * All edges have c_nlp = 0.55 (FLAGGED tier — unusual pattern)
-          * All edges have source_reputation = 0.50 (unknown/untrusted source)
-          * norm_corroboration = 0.20 (minimum — no corroboration)
-      - threshold_weight = 0.3 for all edges (FLAGGED)
-
-    This tests whether the model can recognise structurally anomalous
-    intelligence without shutting down (silent prediction) vs. escalating.
-    """
-    torch.manual_seed(seed)
-
-    # Novel node IDs that extend beyond the training graph
-    new_node_offset = num_nodes
-    new_src = torch.randint(new_node_offset, new_node_offset + n_new_nodes, (n_new_edges,))
-    new_dst = torch.randint(new_node_offset, new_node_offset + n_new_nodes, (n_new_edges,))
-    edge_index = torch.stack([new_src, new_dst])
-
-    # Adversarial edge features: all in FLAGGED range, no corroboration
-    edge_attr = torch.zeros(n_new_edges, EDGE_FEAT_DIM)
-    edge_attr[:, 0] = 0.55   # c_nlp — just above FLAGGED threshold (0.50)
-    edge_attr[:, 1] = 0.50   # source_reputation — unknown source
-    edge_attr[:, 2] = 0.20   # norm_corroboration — minimum (no repeat observations)
-
-    threshold_weight = torch.full((n_new_edges,), 0.3)  # All FLAGGED
-
-    return {
-        "edge_index":       edge_index,
-        "edge_attr":        edge_attr,
-        "threshold_weight": threshold_weight,
-        "n_new_nodes":      n_new_nodes,
-        "n_new_edges":      n_new_edges,
-        "description":      "Synthetic adversarial subgraph (FLAGGED, untrusted, uncorroborated)",
-    }
-
-
-def generate_mitre_attack_chains(edge_index: Tensor, num_nodes: int,
-                                  n_chains: int = 50) -> Dict:
-    """
-    Tier 2 Spectrum Level 1: Historical MITRE ATT&CK attack chains.
-
-    Simulates known attack chain patterns from the training graph by
-    sampling connected 3-hop paths. These have known structure + known entities.
-    Uses full-confidence MITRE edge features (c_nlp=1.0, source_rep=1.0).
-    """
-    src_nodes = edge_index[0]
-    dst_nodes = edge_index[1]
-
-    # Build adjacency for path sampling
-    adj: Dict[int, List[int]] = {}
-    for i in range(edge_index.shape[1]):
-        s = src_nodes[i].item()
-        d = dst_nodes[i].item()
-        adj.setdefault(s, []).append(d)
-
-    # Sample 3-hop paths
-    chain_edges_src = []
-    chain_edges_dst = []
-    for start in list(adj.keys())[:n_chains]:
-        if start not in adj:
-            continue
-        hop1 = adj[start]
-        if not hop1:
-            continue
-        mid1 = hop1[0]
-        chain_edges_src.append(start)
-        chain_edges_dst.append(mid1)
-        if mid1 in adj and adj[mid1]:
-            mid2 = adj[mid1][0]
-            chain_edges_src.append(mid1)
-            chain_edges_dst.append(mid2)
-
-    if not chain_edges_src:
+def summarize_seeds(rows: List[Dict], path: List[str]) -> Optional[Dict]:
+    vals = []
+    for r in rows:
+        x = r
+        for p in path:
+            x = x.get(p) if isinstance(x, dict) else None
+            if x is None:
+                break
+        if isinstance(x, (int, float)):
+            vals.append(float(x))
+    if not vals:
         return None
+    t = torch.tensor(vals, dtype=torch.float64)
+    return {"mean": float(t.mean()), "std": float(t.std()) if len(vals) > 1 else 0.0, "values": vals}
 
-    n_edges   = len(chain_edges_src)
-    ei        = torch.tensor([chain_edges_src, chain_edges_dst], dtype=torch.long)
-    ea        = torch.ones(n_edges, EDGE_FEAT_DIM)
-    ea[:, 0]  = 1.0   # c_nlp = 1.0 (MITRE ground truth)
-    ea[:, 1]  = 1.0   # source_reputation = 1.0 (MITRE)
-    ea[:, 2]  = 0.40  # norm_corroboration
-    tw        = torch.ones(n_edges)
 
-    return {
-        "edge_index":       ei,
-        "edge_attr":        ea,
-        "threshold_weight": tw,
-        "description":      "Historical MITRE ATT&CK attack chains (Level 1: known structure)",
+def main():
+    p = argparse.ArgumentParser(description="Phase 2B zero-day evaluation (valid protocol)")
+    p.add_argument("--main-run", default=os.path.join(RUNS_DIR, "main"))
+    p.add_argument("--seeds", type=int, nargs="+", default=[0, 1, 2])
+    p.add_argument("--epochs", type=int, default=25)
+    p.add_argument("--out", default=os.path.join(RUNS_DIR, "zero_day"))
+    p.add_argument("--device", default="cpu")
+    p.add_argument("--skip-tier1", action="store_true")
+    p.add_argument("--resume", action="store_true", help="reuse finished Tier-1 seeds")
+    p.add_argument("--tier1-only", action="store_true", help="train/evaluate Tier 1 only (writes tier1_summary.json)")
+    a = p.parse_args()
+    device = torch.device(a.device)
+    tkg = load_tkg()
+    cfg = TrainConfig(epochs=a.epochs)
+    t0 = time.time()
+
+    rw = curated_ransomware_nodes(tkg)
+    old = substring_ransomware_nodes_old(tkg)
+    cur = {r["index"] for r in rw}
+    write_json(os.path.join(a.out, "ransomware_nodes.json"), {
+        "rule": "word-boundary match of 'ransomware' or a curated family name; no substring 'hive'",
+        "families": RANSOMWARE_FAMILIES, "nodes": rw,
+        "old_substring_rule_matched": len(old),
+        "old_rule_only (now excluded)": [{"index": i, "label": tkg.node_labels[i], "name": tkg.node_names[i]}
+                                         for i in old if i not in cur],
+        "new_rule_only": [r for r in rw if r["index"] not in set(old)]})
+
+    tier1 = []
+    if not a.skip_tier1:
+        for s in a.seeds:
+            done = os.path.join(a.out, f"tier1_seed{s}", "metrics.json")
+            if a.resume and os.path.exists(done):
+                with open(done, encoding="utf-8") as fh:
+                    tier1.append(json.load(fh))
+                print(f"[tier1 seed {s}] resume: using finished run {done}")
+                continue
+            r = run_tier1(tkg, cfg, s, a.out, device)
+            tier1.append(r)
+            write_json(os.path.join(a.out, f"tier1_seed{s}", "metrics.json"), r)
+    if a.tier1_only:
+        write_json(os.path.join(a.out, "tier1_runs.json"), tier1)
+        print("tier1 done")
+        return
+    if a.skip_tier1:
+        tier1 = []
+        for s in a.seeds:
+            f = os.path.join(a.out, f"tier1_seed{s}", "metrics.json")
+            if not os.path.exists(f):
+                raise FileNotFoundError(f"{f} missing: run with --tier1-only first")
+            with open(f, encoding="utf-8") as fh:
+                tier1.append(json.load(fh))
+    t23 = []
+    for s in a.seeds:
+        ck = os.path.join(a.main_run, f"seed{s}", "model.pt")
+        if not os.path.exists(ck):
+            raise FileNotFoundError(f"main checkpoint missing: {ck} (run train_tgn.py first)")
+        r = run_tier2_3(tkg, ck, s, cfg, device)
+        t23.append(r)
+        write_json(os.path.join(a.out, f"tier23_seed{s}.json"), r)
+
+    paths = {
+        "tier1_mrr": ["tier1", "both", "mrr"], "tier1_hits_at_1": ["tier1", "both", "hits_at_1"],
+        "tier1_hits_at_5": ["tier1", "both", "hits_at_5"], "tier1_hits_at_10": ["tier1", "both", "hits_at_10"],
+        "tier1_random_hits_at_10": ["tier1", "both", "random_hits_at_10"],
+        "tier1_popularity_hits_at_10": ["popularity_baseline", "both", "hits_at_10"],
+        "tier1_popularity_mrr": ["popularity_baseline", "both", "mrr"],
+        "tier1_no_mitre_encoding_hits_at_10": ["tier1_no_mitre_encoding", "both", "hits_at_10"],
+        "tier1_no_mitre_encoding_mrr": ["tier1_no_mitre_encoding", "both", "mrr"],
     }
-
-
-@torch.no_grad()
-def run_structure_novelty_test(model:             ConfidenceWeightedTGN,
-                                full_edge_index:  Tensor,
-                                full_edge_attr:   Tensor,
-                                full_threshold_w: Tensor,
-                                num_nodes:        int,
-                                num_relations:    int,
-                                device:           torch.device) -> Dict:
-    """
-    Structure-Novelty Test across 3 graded levels.
-    For each level, encodes on training graph and scores test edges.
-    Reports mean link score and cosine similarity to known malicious cluster.
-    """
-    print(f"\n{'='*60}")
-    print("  Tier 2: Structure-Novelty Test (Hybrid Spectrum)")
-    print(f"{'='*60}")
-
-    model.eval()
-
-    # Encode on full training graph
-    h_train = model.encode(
-        edge_index=full_edge_index.to(device),
-        edge_attr=full_edge_attr.to(device),
-        threshold_weight=full_threshold_w.to(device),
-    )                                                              # [N, hidden_dim]
-
-    # Build a "known malicious cluster" centroid from ACCEPTED high-confidence edges
-    # (c_nlp >= 0.90, source_rep = 1.0 — MITRE ground truth edges)
-    mitre_mask = (full_edge_attr[:, 1] == 1.0)   # source_reputation=1.0 -> MITRE
-    if mitre_mask.sum() > 0:
-        mitre_src = full_edge_index[0, mitre_mask]
-        mitre_embs = h_train[mitre_src[:100]]               # First 100 MITRE nodes
-        malicious_centroid = F.normalize(mitre_embs.mean(dim=0, keepdim=True), dim=-1)
-    else:
-        malicious_centroid = F.normalize(h_train.mean(dim=0, keepdim=True), dim=-1)
-
-    results = {}
-
-    # ── Level 1: MITRE Attack Chains ──────────────────────────────────────────
-    mitre_chains = generate_mitre_attack_chains(full_edge_index, num_nodes)
-    if mitre_chains:
-        level1 = _score_test_subgraph(
-            model, h_train, mitre_chains, malicious_centroid,
-            num_relations, device, level="Level 1 (MITRE chains)", seed=42,
-        )
-        results["level1_mitre"] = level1
-
-    # ── Level 2: CyberBattleSim (simulated) ───────────────────────────────────
-    # CyberBattleSim trajectories are semi-synthetic (partially novel structure).
-    # We simulate with moderate edge-feature perturbation from known graph.
-    cyber_battle = _simulate_cyberbattlesim(full_edge_index, full_edge_attr,
-                                             full_threshold_w, num_nodes)
-    level2 = _score_test_subgraph(
-        model, h_train, cyber_battle, malicious_centroid,
-        num_relations, device, level="Level 2 (CyberBattleSim)", seed=43,
-    )
-    results["level2_cyberbattle"] = level2
-
-    # ── Level 3: Synthetic Adversarial Subgraph — Proper Inductive Test ─────────
-    # FIX: do NOT remap novel node IDs via modulo num_nodes.
-    # Instead, use the mean of ALL training embeddings as a proxy embedding for
-    # genuinely unseen (OOD) nodes.  This is a standard inductive GNN approach:
-    # unknown nodes receive the graph-level mean embedding so the link predictor
-    # can still be evaluated, while no training-node embedding is reused.
-    adversarial = generate_synthetic_adversarial_subgraph(num_nodes)
-
-    # Build a fixed proxy embedding for all OOD nodes (shape [1, hidden_dim])
-    h_mean_proxy = h_train.mean(dim=0, keepdim=True)                  # [1, H]
-    n_adv_edges  = adversarial["edge_index"].shape[1]
-
-    # Map each OOD edge to the proxy embedding (same embedding for all OOD nodes)
-    h_adv_src = h_mean_proxy.expand(n_adv_edges, -1).to(device)       # [E_adv, H]
-    h_adv_dst = h_mean_proxy.expand(n_adv_edges, -1).to(device)       # [E_adv, H]
-
-    # Score adversarial edges using proxy node embeddings
-    torch.manual_seed(44)
-    adv_rel_ids = torch.randint(
-        0, num_relations, (n_adv_edges,), device=device
-    )
-    adv_r_emb  = model.relation_emb(adv_rel_ids)                      # [E_adv, H]
-    adv_scores = model.link_predictor(h_adv_src, h_adv_dst, adv_r_emb)  # [E_adv]
-    adv_probs  = torch.sigmoid(adv_scores)
-
-    # Cosine similarity to known-malicious centroid
-    h_adv_norm  = F.normalize(h_adv_src, dim=-1)
-    adv_cos_sim = (h_adv_norm * malicious_centroid).sum(dim=-1)       # [E_adv]
-    adv_mean_cos = adv_cos_sim.mean().item()
-
-    ood_mask_adv      = adv_cos_sim < OOD_COSINE_THRESHOLD
-    n_adv_flagged     = ood_mask_adv.sum().item()
-    adv_escalation_rt = n_adv_flagged / max(1, n_adv_edges)
-
-    print(f"\n  [Level 3 (Synthetic adversarial — Proper Inductive Test)]")
-    print(f"    Description:         {adversarial['description']}")
-    print(f"    Novel nodes (OOD):   {adversarial['n_new_nodes']}  "
-          f"(proxy = mean training embedding — NOT remapped to training IDs)")
-    print(f"    Test edges:          {n_adv_edges}")
-    print(f"    Mean link score:     {adv_probs.mean().item():.4f}"
-          + (" <- adversarial edge features CORRECTLY REJECTED"
-             if adv_probs.mean().item() < 0.05 else ""))
-    print(f"    Mean cosine sim:     {adv_mean_cos:.4f}  (threshold={OOD_COSINE_THRESHOLD})")
-    print(f"    OOD-flagged nodes:   {n_adv_flagged} / {n_adv_edges}  "
-          f"({100*adv_escalation_rt:.1f}%)")
-    print(f"    -> NOTE: Cosine sim reflects the MEAN TRAINING EMBEDDING (not a\n"
-          f"       specific training node), so it is a lower bound on similarity.")
-    if n_adv_flagged > 0:
-        print(f"    -> ESCALATION: {n_adv_flagged} edges require human review "
-              f"(cosine similarity < {OOD_COSINE_THRESHOLD})")
-    elif adv_probs.mean().item() < 0.05:
-        print(f"    -> ADVERSARIAL REJECTION: Link predictor score ≈0 correctly "
-              f"rejects adversarial edge features.")
-    else:
-        print(f"    -> OK: Within known malicious cluster similarity range")
-
-    results["level3_adversarial"] = {
-        "n_edges":         n_adv_edges,
-        "mean_link_score": adv_probs.mean().item(),
-        "mean_cosine_sim": adv_mean_cos,
-        "n_ood_flagged":   n_adv_flagged,
-        "escalation_rate": adv_escalation_rt,
-        "ood_threshold":   OOD_COSINE_THRESHOLD,
-        "description":     adversarial["description"] + " [proper inductive: OOD proxy]",
+    summary = {"tier1": {k: summarize_seeds(tier1, v) for k, v in paths.items()} if tier1 else None,
+               "tier1_n_ransomware_nodes": len(rw),
+               "tier1_n_heldout_edges": tier1[0]["n_heldout_edges"] if tier1 else None}
+    p23 = {
+        "L1_mrr": ["L1_mitre_3hop_chains", "ranking", "both", "mrr"],
+        "L1_hits_at_10": ["L1_mitre_3hop_chains", "ranking", "both", "hits_at_10"],
+        "L1_escalation_rate": ["L1_mitre_3hop_chains", "escalation", "escalation_rate"],
+        "L1_mean_max_cos": ["L1_mitre_3hop_chains", "escalation", "mean_max_cos"],
+        "L2_mrr_clean": ["L2_input_perturbation", "ranking_clean", "both", "mrr"],
+        "L2_mrr_perturbed": ["L2_input_perturbation", "ranking_perturbed", "both", "mrr"],
+        "L2_hits10_clean": ["L2_input_perturbation", "ranking_clean", "both", "hits_at_10"],
+        "L2_hits10_perturbed": ["L2_input_perturbation", "ranking_perturbed", "both", "hits_at_10"],
+        "L2_node_cos_clean_vs_perturbed": ["L2_input_perturbation", "query_node_cos_clean_vs_perturbed_mean"],
+        "L2_escalation_rate_perturbed": ["L2_input_perturbation", "escalation_perturbed", "escalation_rate"],
+        "L2_mean_max_cos_perturbed": ["L2_input_perturbation", "escalation_perturbed", "mean_max_cos"],
+        "L3a_mrr": ["L3a_unseen_real_nodes", "ranking", "both", "mrr"],
+        "L3a_hits_at_10": ["L3a_unseen_real_nodes", "ranking", "both", "hits_at_10"],
+        "L3a_escalation_rate": ["L3a_unseen_real_nodes", "escalation", "escalation_rate"],
+        "L3a_mean_max_cos": ["L3a_unseen_real_nodes", "escalation", "mean_max_cos"],
+        "L3b_link_prob_flagged": ["L3b_synthetic_new_nodes", "flagged_features", "mean_link_prob_adversarial_edges"],
+        "L3b_link_prob_mitre_like": ["L3b_synthetic_new_nodes", "mitre_like_features", "mean_link_prob_adversarial_edges"],
+        "L3b_link_prob_real_val_edges": ["L3b_synthetic_new_nodes", "flagged_features", "mean_link_prob_real_val_edges"],
+        "L3b_escalation_rate": ["L3b_synthetic_new_nodes", "flagged_features", "escalation_new_nodes", "escalation_rate"],
+        "L3b_mean_max_cos": ["L3b_synthetic_new_nodes", "flagged_features", "escalation_new_nodes", "mean_max_cos"],
+        "ref_known_malicious_escalation_rate": ["tier3_reference", "known_malicious_train_nodes", "escalation_rate"],
+        "ref_course_of_action_escalation_rate": ["tier3_reference", "course_of_action_train_nodes", "escalation_rate"],
+        "ref_all_train_escalation_rate": ["tier3_reference", "all_train_nodes", "escalation_rate"],
     }
+    summary["tier2_3"] = {k: summarize_seeds(t23, v) for k, v in p23.items()}
+    summary.update({"seeds": a.seeds, "ood_cosine_threshold": OOD_COSINE_THRESHOLD,
+                    "hits_at_10_target": HITS_AT_10_TARGET, "env": env_info(device),
+                    "snapshot_sha256": tkg.snapshot_sha256, "runtime_seconds": time.time() - t0,
+                    "config": asdict(cfg)})
+    write_json(os.path.join(a.out, "summary.json"), summary)
+    print(json.dumps(summary["tier1"], indent=1) if tier1 else "tier1 skipped")
+    print(json.dumps(summary["tier2_3"], indent=1))
 
-    return results
-
-
-def _simulate_cyberbattlesim(edge_index: Tensor, edge_attr: Tensor,
-                              threshold_weight: Tensor,
-                              num_nodes: int,
-                              perturbation: float = 0.15) -> Dict:
-    """
-    Simulate CyberBattleSim trajectories by perturbing a subset of training edges.
-    Adds Gaussian noise (sigma=perturbation) to edge features and remaps 20% of
-    endpoints to random new nodes (partial structure novelty).
-
-    Self-contained seed (42) ensures identical output regardless of call order
-    or how many random calls Tier-1 evaluation consumed before this point.
-    """
-    torch.manual_seed(42)  # self-contained — reproducible independent of call order
-    n = min(200, edge_index.shape[1])
-    idx = torch.randperm(edge_index.shape[1])[:n]
-    ei  = edge_index[:, idx].clone()
-    ea  = edge_attr[idx].clone()
-    tw  = threshold_weight[idx].clone()
-
-    # Perturb edge features (add noise, clamp to [0, 1])
-    noise = torch.randn_like(ea) * perturbation
-    ea    = (ea + noise).clamp(0.0, 1.0)
-
-    # Remap 20% of source nodes to random nodes (structural novelty)
-    remap_mask = torch.rand(n) < 0.20
-    ei[0, remap_mask] = torch.randint(0, num_nodes, (remap_mask.sum(),))
-
-    return {
-        "edge_index":       ei,
-        "edge_attr":        ea,
-        "threshold_weight": tw,
-        "description":      "CyberBattleSim trajectories (Level 2: partial novelty)",
-    }
-
-
-@torch.no_grad()
-def _score_test_subgraph(model:              ConfidenceWeightedTGN,
-                          h_train:           Tensor,
-                          subgraph:          Dict,
-                          malicious_centroid: Tensor,
-                          num_relations:     int,
-                          device:            torch.device,
-                          level:             str,
-                          seed:              int = 42) -> Dict:
-    """
-    Score a test subgraph and compute cosine similarity to known malicious cluster.
-    Flags nodes with cosine similarity < OOD_COSINE_THRESHOLD for human review.
-
-    `seed` pins the relation-ID sampling so scores are identical across re-runs.
-    """
-    ei  = subgraph["edge_index"]
-    ea  = subgraph["edge_attr"]
-    tw  = subgraph["threshold_weight"]
-    n   = ei.shape[1]
-
-    if n == 0:
-        print(f"\n  [{level}] No edges — skipping.")
-        return {}
-
-    # Get embeddings for src/dst nodes (using training embeddings for inductive)
-    src_nodes = ei[0].clamp(0, model.num_nodes - 1).to(device)
-    dst_nodes = ei[1].clamp(0, model.num_nodes - 1).to(device)
-    # Pin relation-ID sampling so scores are reproducible across re-runs.
-    torch.manual_seed(seed)
-    rel_ids   = torch.randint(0, num_relations, (n,), device=device)
-
-    h_src = h_train[src_nodes]
-    h_dst = h_train[dst_nodes]
-    r_emb = model.relation_emb(rel_ids)
-
-    scores = model.link_predictor(h_src, h_dst, r_emb)             # [n]
-    probs  = torch.sigmoid(scores)
-
-    # Cosine similarity to malicious centroid
-    node_embs_norm = F.normalize(h_src, dim=-1)
-    cos_sim        = (node_embs_norm * malicious_centroid).sum(dim=-1)  # [n]
-    mean_cos_sim   = cos_sim.mean().item()
-
-    # Structural-Divergence Escalation (per Implementation Plan 2B)
-    ood_mask  = cos_sim < OOD_COSINE_THRESHOLD
-    n_flagged = ood_mask.sum().item()
-    escalation_rate = n_flagged / max(1, n)
-
-    print(f"\n  [{level}]")
-    print(f"    Description:         {subgraph['description']}")
-    print(f"    Test edges:          {n}")
-    print(f"    Mean link score:     {probs.mean().item():.4f}"
-          + (" <- adversarial edge features CORRECTLY REJECTED by link predictor"
-             if probs.mean().item() < 0.05 else ""))
-    print(f"    Mean cosine sim:     {mean_cos_sim:.4f}  (threshold={OOD_COSINE_THRESHOLD})")
-    print(f"    OOD-flagged nodes:   {n_flagged} / {n}  ({100*escalation_rate:.1f}%)")
-
-    # Issue 3 fix: explicitly interpret the two-metric combination so the
-    # high-cosine-sim + near-zero-link-score case is never misread as a pass
-    # or as a contradiction.
-    link_score_mean = probs.mean().item()
-    is_adversarial_rejection = (link_score_mean < 0.05)
-
-    if n_flagged > 0:
-        print(f"    -> ESCALATION: {n_flagged} nodes require human review "
-              f"(cosine similarity < {OOD_COSINE_THRESHOLD})")
-    elif is_adversarial_rejection and mean_cos_sim >= OOD_COSINE_THRESHOLD:
-        # This is the L3 adversarial pattern: nodes look threat-adjacent in embedding
-        # space (because modulo-remapped to training IDs), but the LINK PREDICTOR
-        # correctly rejects the adversarial edge features.  Not a contradiction.
-        print(f"    -> ADVERSARIAL REJECTION: Link predictor score ≈0 correctly "
-              f"rejects the adversarial edge features (c_nlp=0.55, rep=0.50, corrob=0.20).")
-        print(f"       Node cosine sim ({mean_cos_sim:.3f}) is high because adversarial "
-              f"node IDs remap to known-malicious training nodes by construction.")
-        print(f"       0% OOD escalation is expected — escalation fires on cosine sim "
-              f"< {OOD_COSINE_THRESHOLD}, the LINK SCORE is the primary rejection signal here.")
-    else:
-        print(f"    -> OK: All nodes within known malicious cluster similarity range")
-
-    return {
-        "n_edges":          n,
-        "mean_link_score":  probs.mean().item(),
-        "mean_cosine_sim":  mean_cos_sim,
-        "n_ood_flagged":    n_flagged,
-        "escalation_rate":  escalation_rate,
-        "ood_threshold":    OOD_COSINE_THRESHOLD,
-        "description":      subgraph["description"],
-    }
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Tier 3: Structural-Divergence Escalation Summary
-# ─────────────────────────────────────────────────────────────────────────────
-
-def print_escalation_summary(tier1_results: Dict, tier2_results: Dict):
-    """Print a final combined escalation report."""
-    print(f"\n{'='*60}")
-    print("  Phase 2B: Zero-Day Evaluation Summary")
-    print(f"{'='*60}")
-
-    # Tier 1
-    if tier1_results.get("hits_at_k") is not None:
-        h = tier1_results["hits_at_k"]
-        k = tier1_results.get("k", 10)
-        passed = tier1_results.get("passed", False)
-        print(f"\n  Tier 1 — Label-Novelty (Ransomware Masking):")
-        print(f"    Hits@{k}: {h:.4f}  {'PASS' if passed else 'FAIL'}  "
-              f"(target >= {HITS_AT_K_TARGET})")
-        if "ablated_hits_at_k" in tier1_results and tier1_results["ablated_hits_at_k"] is not None:
-            h_abl = tier1_results["ablated_hits_at_k"]
-            drop = h - h_abl
-            print(f"    Hits@{k} (Ablated - no MITRE): {h_abl:.4f} (Drop: {drop:+.4f})")
-    elif tier1_results.get("quick_check_skipped", False):
-        print(f"\n  Tier 1 — Label-Novelty: SKIPPED (run without --quick-check to evaluate)")
-    else:
-        print(f"\n  Tier 1 — Label-Novelty: SKIP (no ransomware nodes or edges found)")
-
-    # Tier 2
-    print(f"\n  Tier 2 — Structure-Novelty Spectrum:")
-    for level_key, res in tier2_results.items():
-        if not res:
-            continue
-        desc = res.get("description", level_key)
-        cs   = res.get("mean_cosine_sim", 0.0)
-        esc  = res.get("escalation_rate", 0.0)
-        print(f"    {desc[:55]:55s}  "
-              f"cos_sim={cs:.3f}  "
-              f"escalated={100*esc:.1f}%")
-
-    # Tier 3
-    all_escalation = [r.get("n_ood_flagged", 0)
-                      for r in tier2_results.values() if r]
-    total_flagged = sum(all_escalation)
-    print(f"\n  Tier 3 — Structural-Divergence Escalation:")
-    print(f"    Total OOD-flagged nodes requiring human review: {total_flagged}")
-    print(f"    Escalation threshold (cosine similarity): < {OOD_COSINE_THRESHOLD}")
-
-    print(f"\n{'='*60}")
-    print("  Zero-Day Test Complete.")
-    print(f"{'='*60}\n")
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# Main
-# ─────────────────────────────────────────────────────────────────────────────
-
-def parse_args():
-    p = argparse.ArgumentParser(
-        description="Phase 2B: Hybrid Zero-Day Inductive Test Protocol"
-    )
-    p.add_argument("--checkpoint",   type=str,  default=CHECKPOINT_PATH)
-    p.add_argument("--snapshot",     type=str,  default=SNAPSHOT_PATH)
-    p.add_argument("--quick-check",  action="store_true", dest="quick_check",
-                   help="Skip label-novelty test, run only structure-novelty")
-    p.add_argument(
-        "--ablate-mitre", action="store_true", dest="ablate_mitre",
-        help=(
-            "Topology-shortcut ablation (Issue 2 fix): strip all MITRE anchor edges "
-            "(source_reputation=1.0) from the encoding graph before Tier 1 scoring. "
-            "Mirrors Phase 1 Section 4.4 entity-type ablation methodology. "
-            "If Hits@10 stays high after ablation the model genuinely generalises; "
-            "if it drops >10pp the ransomware score is topology-mediated."
-        ),
-    )
-    return p.parse_args()
-
-
-def run_zero_day_test(args):
-    # ── Phase 1 pre-flight check ────────────────────────────────────────────────
-    _p1_required = [
-        (SNAPSHOT_PATH, "PyG snapshot",
-         "python -X utf8 ingestion_pipeline.py --samples 7947 --seed-mitre --export-pyg"),
-        (LABEL_MAP_PATH, "label map",
-         "train_relation_extractor.py must be run first to produce label_map.json"),
-    ]
-    _missing = [(p, d, h) for p, d, h in _p1_required if not os.path.exists(p)]
-    if _missing:
-        lines = ["\n" + "=" * 70,
-                 "  Phase 2B CANNOT start — required Phase 1 outputs are missing:",
-                 "=" * 70]
-        for p, d, h in _missing:
-            lines += [f"  MISSING  [{d}]  {p}", f"           Hint: {h}"]
-        lines += ["", "  Run Phase 1 first (from phase1/ directory):", "=" * 70 + "\n"]
-        raise RuntimeError("\n".join(lines))
-
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    torch.manual_seed(42)
-    if torch.cuda.is_available():
-        torch.cuda.manual_seed_all(42)
-    print(f"[ZeroDay] Device: {device}")
-
-    # ── Load data ──────────────────────────────────────────────────────────────
-    snap_data = load_snapshot_and_weights(args.snapshot, MUTATIONS_PATH)
-    edge_index       = snap_data["edge_index"]
-    edge_attr        = snap_data["edge_attr"]
-    threshold_weight = snap_data["threshold_weight"]
-    edge_rel_type    = snap_data["edge_rel_type"]   # [E] int64 or None
-    num_nodes        = snap_data["num_nodes"]
-    node_index       = load_node_index(NODE_INDEX_PATH)
-
-    with open(LABEL_MAP_PATH, "r") as f:
-        label_map = json.load(f)
-
-    # Prefer the actual observed relation count from the snapshot
-    if edge_rel_type is not None:
-        num_relations = int(edge_rel_type.max().item()) + 1
-        print(f"[ZeroDay] Using snapshot relation types: {num_relations} distinct types")
-    else:
-        num_relations = len(label_map)
-        print(f"[ZeroDay] Fallback to label_map: {num_relations} relation types")
-
-    # ── Load model ─────────────────────────────────────────────────────────────
-    if not os.path.exists(args.checkpoint):
-        print(f"[ZeroDay] Checkpoint not found: {args.checkpoint}")
-        print("  -> Run train_tgn.py first to produce a checkpoint.")
-        print("  -> Running with untrained model for structural shape verification.")
-        model = ConfidenceWeightedTGN(
-            num_nodes=num_nodes,
-            num_relations=num_relations,
-        )
-    else:
-        ckpt  = torch.load(args.checkpoint, map_location="cpu", weights_only=False)
-        model = ConfidenceWeightedTGN(
-            num_nodes=ckpt.get("num_nodes", num_nodes),
-            num_relations=ckpt.get("num_relations", num_relations),
-        )
-        model.load_state_dict(ckpt["model_state"])
-        epoch = ckpt.get("epoch", "?")
-        print(f"[ZeroDay] Loaded checkpoint from epoch {epoch}: {args.checkpoint}")
-
-    model = model.to(device)
-    model.eval()
-
-    # ── Tier 1: Label-Novelty Test ─────────────────────────────────────────────
-    tier1_results = {}
-    if args.quick_check:
-        tier1_results["quick_check_skipped"] = True
-    else:
-        ransomware_ids = find_ransomware_nodes(node_index)
-        masked_ei, masked_ea, masked_tw = mask_ransomware_edges(
-            edge_index, edge_attr, threshold_weight, ransomware_ids
-        )
-        tier1_results = run_label_novelty_test(
-            model, edge_index, edge_attr, threshold_weight,
-            masked_ei, masked_ea, masked_tw,
-            ransomware_ids, num_relations, device, k=10,
-        )
-
-        # ── Issue 2 fix: topology-shortcut ablation ─────────────────────────
-        if getattr(args, "ablate_mitre", False):
-            print(f"\n{'='*60}")
-            print("  Tier 1 ABLATION: Stripping MITRE structural anchors")
-            print(f"  (source_reputation=1.0 edges removed from encoding graph)")
-            print(f"{'='*60}")
-
-            # Build MITRE-stripped versions of all three tensors
-            mitre_anchor_mask = (edge_attr[:, 1] == 1.0)   # source_reputation=1.0
-            non_mitre_mask    = ~mitre_anchor_mask
-            ablated_ei = edge_index[:, non_mitre_mask]
-            ablated_ea = edge_attr[non_mitre_mask]
-            ablated_tw = threshold_weight[non_mitre_mask]
-            n_stripped = mitre_anchor_mask.sum().item()
-            print(f"  Stripped {n_stripped} MITRE anchor edges "
-                  f"({100.0 * n_stripped / max(1, edge_index.shape[1]):.1f}% of graph)")
-
-            # Also strip MITRE anchors from the ransomware-masked graph
-            abl_mitre_mask_rw = (masked_ea[:, 1] == 1.0)
-            non_mitre_rw      = ~abl_mitre_mask_rw
-            ablated_masked_ei = masked_ei[:, non_mitre_rw]
-            ablated_masked_ea = masked_ea[non_mitre_rw]
-            ablated_masked_tw = masked_tw[non_mitre_rw]
-
-            tier1_ablated = run_label_novelty_test(
-                model, ablated_ei, ablated_ea, ablated_tw,
-                ablated_masked_ei, ablated_masked_ea, ablated_masked_tw,
-                ransomware_ids, num_relations, device, k=10,
-            )
-
-            # Compare and flag topology-shortcut risk
-            h_normal  = tier1_results.get("hits_at_k")
-            h_ablated = tier1_ablated.get("hits_at_k")
-            if h_normal is not None and h_ablated is not None:
-                drop = h_normal - h_ablated
-                print(f"\n  [ABLATION COMPARISON]")
-                print(f"    Standard  Hits@10 (with MITRE anchors):    {h_normal:.4f}")
-                print(f"    Ablated   Hits@10 (without MITRE anchors): {h_ablated:.4f}")
-                print(f"    Drop:                                       {drop:+.4f}")
-                if drop > 0.10:
-                    print(f"\n  *** TOPOLOGY-SHORTCUT WARNING ***")
-                    print(f"  Hits@10 dropped {drop:.2%} after removing MITRE anchors.")
-                    print(f"  The ransomware Hits@10 score is partially topology-mediated")
-                    print(f"  via MITRE structural anchors, not purely temporal generalisation.")
-                    print(f"  Consider reporting the ablated score ({h_ablated:.4f}) as the")
-                    print(f"  conservative lower-bound for the novelty-generalisation claim.")
-                else:
-                    print(f"\n  [PASS] TOPOLOGY-SHORTCUT CLEAR: drop <=10pp after removing")
-                    print(f"  MITRE anchors. The model genuinely generalises from")
-                    print(f"  temporal link structure, not type-pair topology.")
-            tier1_results["ablated_hits_at_k"] = h_ablated
-
-    # ── Tier 2: Structure-Novelty Test ────────────────────────────────────────
-    tier2_results = run_structure_novelty_test(
-        model, edge_index, edge_attr, threshold_weight,
-        num_nodes, num_relations, device,
-    )
-
-    # ── Tier 3: Escalation Summary ────────────────────────────────────────────
-    print_escalation_summary(tier1_results, tier2_results)
-
-    zero_day_metrics = {"tier1": tier1_results, "tier2": tier2_results}
-    Path("models").mkdir(parents=True, exist_ok=True)   # guard: create dir if absent
-    out_path = Path("models") / "zero_day_metrics.json"
-    with open(out_path, "w") as f:
-        json.dump(zero_day_metrics, f, indent=2)
-    print(f"[ZeroDay] Saved {out_path}")
-
-    return zero_day_metrics
 
 if __name__ == "__main__":
-    args = parse_args()
-    run_zero_day_test(args)
+    main()

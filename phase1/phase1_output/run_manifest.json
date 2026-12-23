@@ -1,0 +1,96 @@
+{
+  "args": {
+    "export_pyg": true,
+    "link_mode": "fuzzy",
+    "neo4j_uri": null,
+    "ner": "rules",
+    "no_entity_linking": false,
+    "raw_text": null,
+    "reference_time": null,
+    "samples": 100000,
+    "seed_mitre": true
+  },
+  "attack_collection_modified": "2026-05-12T14:00:00.188Z",
+  "attack_version": "19.1",
+  "backup_of_previous_output": "/Users/joeljohn/Downloads/FYP-B9/datasets_1/Final_project/phase1/phase1_output_backups/phase1_output_20261211T111432Z",
+  "c_nlp_stats": {
+    "max": 0.9984170123623685,
+    "mean": 0.9415574076280916,
+    "min": 0.0020132871430502118,
+    "std": 0.11610060929750403,
+    "unique": 660
+  },
+  "code": {
+    "commit": "unknown",
+    "dirty": null,
+    "error": "Command '['git', 'rev-parse', 'HEAD']' returned non-zero exit status 128."
+  },
+  "counts": {
+    "accepted": 36172,
+    "dup_edges_merged": 16480,
+    "edges": 40357,
+    "flagged": 494,
+    "flagged_logged": 494,
+    "mitre_edges_in": 20171,
+    "mitre_edges_restated_by_other_sources": 135,
+    "mitre_nodes": 2196,
+    "mitre_values_kept_on_repeat": 313,
+    "nodes": 8599,
+    "pairs_with_multiple_relations": 13,
+    "rejected": 622,
+    "rejected_logged": 622,
+    "self_loops_skipped": 310,
+    "tire_samples": 7947,
+    "tire_triples_scored": 37288,
+    "weakly_connected_components": 590
+  },
+  "decay": {
+    "dt_unit": "hours",
+    "lambda_per_hour": 0.01,
+    "reference_time_epoch_s": 1780978200.0,
+    "reference_time_iso": "2026-06-09T04:10:00+00:00"
+  },
+  "entity_linking": {
+    "ambiguous_entities": 6,
+    "dictionary_sha256": "c5819b17ada38d2a14c98febf89816b24131cca2b49b782c279c0b6ce46f6d3b",
+    "fuzzy_threshold": 0.8,
+    "linked_by_tier": {
+      "dictionary": 26,
+      "exact": 535,
+      "fuzzy": 201
+    },
+    "linked_entities": 762,
+    "linked_mitre_nodes": 345,
+    "mode": "fuzzy"
+  },
+  "graph_digest": "a4a5e5c6bb6f6caba47eab3ca8a182a320c613a4e0e7e464962f5d6901fe4d6d",
+  "inputs": {
+    "mitre_json": {
+      "path": "../enterprise-attack.json",
+      "sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3"
+    },
+    "model_pkl": {
+      "path": "models/fast_extractor.pkl",
+      "sha256": "3eed3f5c067e0734de1cae05bd8c766b84479f023e9286c4c3d6151c5379dd02"
+    },
+    "oof_scores": {
+      "path": "models/tire_oof_scores.json",
+      "sha256": "1b7538192402c08149920b491047771e186bcae18a1eb7675f1e12051a35f802"
+    },
+    "raw_text": null,
+    "tire_json": {
+      "path": "../TIRE/dnrti_aug_stix2_je.json",
+      "sha256": "cff6d03d648309dce1ffe54fb32b4784a86af2fafc2d04148ebd7f84e6c47b69"
+    }
+  },
+  "ner": "gold entities (TIRE)",
+  "seed": 42,
+  "simulated_time": {
+    "documents_with_real_time": 0,
+    "documents_with_simulated_time": 7947,
+    "note": "Documents with a 'DATE:' header use their real publication time (edge_time_simulated=False); TIRE and undated raw text use simulated times (edge_time_simulated=True). MITRE edges use the STIX object's own modified time.",
+    "step_seconds": 300,
+    "tire_start": "2026-05-12T14:00:00+00:00"
+  },
+  "stream_source": "tire"
+}

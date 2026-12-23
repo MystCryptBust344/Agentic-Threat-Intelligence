@@ -18,3 +18,13 @@ ENV/
 *.log
 .DS_Store
 phase1_output/
+# Old pipeline outputs moved aside by ingestion_pipeline.prepare_fresh_output_dir
+phase1_output_backups/
+run_results/raw_text_output/
+
+# Research datasets downloaded from their sources (hashes in research/DATA_CARDS.md)
+research/data/
+
+# Fine-tuned NER tagger weights (train_ner_tagger.py); metrics json is kept
+models/ner_cysecbert/*
+!models/ner_cysecbert/ner_metrics.json

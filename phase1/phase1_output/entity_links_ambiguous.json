@@ -1,0 +1,122 @@
+[
+  {
+    "candidates": [
+      {
+        "matched_on": "Spearphishing Attachment",
+        "mitre_id": "Attack-Pattern::attack-pattern--2e34237d-8574-43f6-aace-ae2915de8597",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Spearphishing Attachment"
+      },
+      {
+        "matched_on": "Spearphishing Attachment",
+        "mitre_id": "Attack-Pattern::attack-pattern--8982a661-d84c-48c0-b4ec-1db29c6cf3bc",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Spearphishing Attachment"
+      }
+    ],
+    "entity": "ACT::spear-phishing attachment",
+    "normalised": "spearphishingattachment",
+    "status": "ambiguous"
+  },
+  {
+    "candidates": [
+      {
+        "matched_on": "DNSMessenger",
+        "mitre_id": "Malware::malware--17e919aa-4a49-445c-b103-dbb8df9e7351",
+        "mitre_label": "Malware",
+        "mitre_name": "POWERSOURCE"
+      },
+      {
+        "matched_on": "DNSMessenger",
+        "mitre_id": "Malware::malware--4f6aa78c-c3d4-4883-9840-96ca2f5d6d47",
+        "mitre_label": "Malware",
+        "mitre_name": "TEXTMATE"
+      }
+    ],
+    "entity": "MAL::DNSMessenger",
+    "normalised": "dnsmessenger",
+    "status": "ambiguous"
+  },
+  {
+    "candidates": [
+      {
+        "matched_on": "Server",
+        "mitre_id": "Attack-Pattern::attack-pattern--60c4b628-4807-4b0b-bbf5-fdac8643c337",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Server"
+      },
+      {
+        "matched_on": "Server",
+        "mitre_id": "Attack-Pattern::attack-pattern--e196b5c5-8118-4a1c-ab8a-936586ce3db5",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Server"
+      }
+    ],
+    "entity": "ACT::server",
+    "normalised": "server",
+    "status": "ambiguous"
+  },
+  {
+    "candidates": [
+      {
+        "matched_on": "Digital Certificates",
+        "mitre_id": "Attack-Pattern::attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Digital Certificates"
+      },
+      {
+        "matched_on": "Digital Certificates",
+        "mitre_id": "Attack-Pattern::attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Digital Certificates"
+      },
+      {
+        "matched_on": "Digital Certificates",
+        "mitre_id": "Attack-Pattern::attack-pattern--1cec9319-743b-4840-bb65-431547bce82a",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Digital Certificates"
+      }
+    ],
+    "entity": "ACT::digital certificates",
+    "normalised": "digitalcertificates",
+    "status": "ambiguous"
+  },
+  {
+    "candidates": [
+      {
+        "matched_on": "Exploits",
+        "mitre_id": "Attack-Pattern::attack-pattern--bbc3cba7-84ae-410d-b18b-16750731dfa2",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Exploits"
+      },
+      {
+        "matched_on": "Exploits",
+        "mitre_id": "Attack-Pattern::attack-pattern--f4b843c1-7e92-4701-8fed-ce82f8be2636",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Exploits"
+      }
+    ],
+    "entity": "ACT::exploits",
+    "normalised": "exploits",
+    "status": "ambiguous"
+  },
+  {
+    "candidates": [
+      {
+        "matched_on": "Malware",
+        "mitre_id": "Attack-Pattern::attack-pattern--212306d8-efa4-44c9-8c2d-ed3d2e224aa0",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Malware"
+      },
+      {
+        "matched_on": "Malware",
+        "mitre_id": "Attack-Pattern::attack-pattern--7807d3a4-a885-4639-a786-c1ed41484970",
+        "mitre_label": "Attack-Pattern",
+        "mitre_name": "Malware"
+      }
+    ],
+    "entity": "ACT::malware",
+    "normalised": "malware",
+    "status": "ambiguous"
+  }
+]

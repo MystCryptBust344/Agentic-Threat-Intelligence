@@ -1,0 +1,572 @@
+{
+  "preregistration": "PREREGISTRATION.md section 10 (E6), fixed 2026-12-22",
+  "attack_version": "19.1",
+  "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "grid": [
+    0.05,
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    0.85,
+    0.95
+  ],
+  "variants": {
+    "e5": {
+      "C1": false,
+      "C2": false,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C1": {
+      "C1": true,
+      "C2": false,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C2": {
+      "C1": false,
+      "C2": true,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C3": {
+      "C1": false,
+      "C2": false,
+      "C3": true,
+      "C4": false
+    },
+    "e5+C4": {
+      "C1": false,
+      "C2": false,
+      "C3": false,
+      "C4": true
+    },
+    "new": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": true
+    }
+  },
+  "n_half_match_pairs": 475,
+  "n": 21,
+  "hypotheses": [
+    151
+  ],
+  "chance_top5": 0.03311258278145694,
+  "rows": [
+    {
+      "campaign": "C0011",
+      "name": "C0011",
+      "true_groups": [
+        "Transparent Tribe"
+      ],
+      "n_techniques": 8,
+      "n_software": 1,
+      "in_profile": 6,
+      "software_in_group_list": 1,
+      "rank_e5": 7,
+      "rank_e5+C1": 7,
+      "rank_e5+C2": 14,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 6,
+      "rank_new": 1,
+      "rank_jaccard": 2,
+      "rank_largest_profile": 104,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0017",
+      "name": "C0017",
+      "true_groups": [
+        "APT41"
+      ],
+      "n_techniques": 29,
+      "n_software": 6,
+      "in_profile": 16,
+      "software_in_group_list": 5,
+      "rank_e5": 48,
+      "rank_e5+C1": 74,
+      "rank_e5+C2": 38,
+      "rank_e5+C3": 4,
+      "rank_e5+C4": 60,
+      "rank_new": 1,
+      "rank_jaccard": 22,
+      "rank_largest_profile": 4,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0022",
+      "name": "Operation Dream Job",
+      "true_groups": [
+        "Lazarus Group"
+      ],
+      "n_techniques": 55,
+      "n_software": 3,
+      "in_profile": 29,
+      "software_in_group_list": 1,
+      "rank_e5": 44,
+      "rank_e5+C1": 78,
+      "rank_e5+C2": 35,
+      "rank_e5+C3": 32,
+      "rank_e5+C4": 45,
+      "rank_new": 5,
+      "rank_jaccard": 8,
+      "rank_largest_profile": 3,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0023",
+      "name": "Operation Ghost",
+      "true_groups": [
+        "APT29"
+      ],
+      "n_techniques": 8,
+      "n_software": 5,
+      "in_profile": 2,
+      "software_in_group_list": 5,
+      "rank_e5": 40,
+      "rank_e5+C1": 40,
+      "rank_e5+C2": 28,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 14,
+      "rank_new": 1,
+      "rank_jaccard": 59,
+      "rank_largest_profile": 15,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0024",
+      "name": "SolarWinds Compromise",
+      "true_groups": [
+        "APT29"
+      ],
+      "n_techniques": 71,
+      "n_software": 11,
+      "in_profile": 22,
+      "software_in_group_list": 11,
+      "rank_e5": 21,
+      "rank_e5+C1": 3,
+      "rank_e5+C2": 15,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 8,
+      "rank_new": 1,
+      "rank_jaccard": 15,
+      "rank_largest_profile": 15,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0025",
+      "name": "2016 Ukraine Electric Power Attack",
+      "true_groups": [
+        "Sandworm Team"
+      ],
+      "n_techniques": 21,
+      "n_software": 1,
+      "in_profile": 9,
+      "software_in_group_list": 1,
+      "rank_e5": 25,
+      "rank_e5+C1": 39,
+      "rank_e5+C2": 19,
+      "rank_e5+C3": 10,
+      "rank_e5+C4": 26,
+      "rank_new": 1,
+      "rank_jaccard": 37,
+      "rank_largest_profile": 9,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0027",
+      "name": "C0027",
+      "true_groups": [
+        "Scattered Spider"
+      ],
+      "n_techniques": 28,
+      "n_software": 1,
+      "in_profile": 14,
+      "software_in_group_list": 0,
+      "rank_e5": 10,
+      "rank_e5+C1": 7,
+      "rank_e5+C2": 7,
+      "rank_e5+C3": 20,
+      "rank_e5+C4": 3,
+      "rank_new": 8,
+      "rank_jaccard": 2,
+      "rank_largest_profile": 17,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0028",
+      "name": "2015 Ukraine Electric Power Attack",
+      "true_groups": [
+        "Sandworm Team"
+      ],
+      "n_techniques": 17,
+      "n_software": 2,
+      "in_profile": 13,
+      "software_in_group_list": 2,
+      "rank_e5": 2,
+      "rank_e5+C1": 2,
+      "rank_e5+C2": 2,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 8,
+      "rank_new": 1,
+      "rank_jaccard": 21,
+      "rank_largest_profile": 9,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0034",
+      "name": "2022 Ukraine Electric Power Attack",
+      "true_groups": [
+        "Sandworm Team"
+      ],
+      "n_techniques": 10,
+      "n_software": 1,
+      "in_profile": 5,
+      "software_in_group_list": 0,
+      "rank_e5": 5,
+      "rank_e5+C1": 7,
+      "rank_e5+C2": 4,
+      "rank_e5+C3": 5,
+      "rank_e5+C4": 6,
+      "rank_new": 3,
+      "rank_jaccard": 36,
+      "rank_largest_profile": 9,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0035",
+      "name": "KV Botnet Activity",
+      "true_groups": [
+        "Volt Typhoon"
+      ],
+      "n_techniques": 20,
+      "n_software": 0,
+      "in_profile": 7,
+      "software_in_group_list": 0,
+      "rank_e5": 56,
+      "rank_e5+C1": 23,
+      "rank_e5+C2": 41,
+      "rank_e5+C3": 56,
+      "rank_e5+C4": 48,
+      "rank_new": 24,
+      "rank_jaccard": 58,
+      "rank_largest_profile": 7,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0038",
+      "name": "HomeLand Justice",
+      "true_groups": [
+        "VOID MANTICORE"
+      ],
+      "n_techniques": 25,
+      "n_software": 7,
+      "in_profile": 13,
+      "software_in_group_list": 0,
+      "rank_e5": 26,
+      "rank_e5+C1": 32,
+      "rank_e5+C2": 16,
+      "rank_e5+C3": 15,
+      "rank_e5+C4": 14,
+      "rank_new": 7,
+      "rank_jaccard": 21,
+      "rank_largest_profile": 18,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0039",
+      "name": "Versa Director Zero Day Exploitation",
+      "true_groups": [
+        "Volt Typhoon"
+      ],
+      "n_techniques": 8,
+      "n_software": 1,
+      "in_profile": 3,
+      "software_in_group_list": 1,
+      "rank_e5": 21,
+      "rank_e5+C1": 24,
+      "rank_e5+C2": 12,
+      "rank_e5+C3": 2,
+      "rank_e5+C4": 8,
+      "rank_new": 1,
+      "rank_jaccard": 64,
+      "rank_largest_profile": 7,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0040",
+      "name": "APT41 DUST",
+      "true_groups": [
+        "APT41"
+      ],
+      "n_techniques": 23,
+      "n_software": 4,
+      "in_profile": 10,
+      "software_in_group_list": 4,
+      "rank_e5": 34,
+      "rank_e5+C1": 39,
+      "rank_e5+C2": 14,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 44,
+      "rank_new": 1,
+      "rank_jaccard": 33,
+      "rank_largest_profile": 4,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0042",
+      "name": "Outer Space",
+      "true_groups": [
+        "OilRig"
+      ],
+      "n_techniques": 8,
+      "n_software": 2,
+      "in_profile": 5,
+      "software_in_group_list": 2,
+      "rank_e5": 34,
+      "rank_e5+C1": 36,
+      "rank_e5+C2": 15,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 48,
+      "rank_new": 1,
+      "rank_jaccard": 60,
+      "rank_largest_profile": 9,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0044",
+      "name": "Juicy Mix",
+      "true_groups": [
+        "OilRig"
+      ],
+      "n_techniques": 14,
+      "n_software": 1,
+      "in_profile": 9,
+      "software_in_group_list": 1,
+      "rank_e5": 13,
+      "rank_e5+C1": 12,
+      "rank_e5+C2": 9,
+      "rank_e5+C3": 2,
+      "rank_e5+C4": 23,
+      "rank_new": 1,
+      "rank_jaccard": 30,
+      "rank_largest_profile": 9,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0047",
+      "name": "RedDelta Modified PlugX Infection Chain Operations",
+      "true_groups": [
+        "Mustang Panda"
+      ],
+      "n_techniques": 22,
+      "n_software": 2,
+      "in_profile": 16,
+      "software_in_group_list": 2,
+      "rank_e5": 18,
+      "rank_e5+C1": 31,
+      "rank_e5+C2": 10,
+      "rank_e5+C3": 4,
+      "rank_e5+C4": 21,
+      "rank_new": 1,
+      "rank_jaccard": 26,
+      "rank_largest_profile": 5,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0049",
+      "name": "Leviathan Australian Intrusions",
+      "true_groups": [
+        "Leviathan"
+      ],
+      "n_techniques": 26,
+      "n_software": 0,
+      "in_profile": 6,
+      "software_in_group_list": 0,
+      "rank_e5": 51,
+      "rank_e5+C1": 65,
+      "rank_e5+C2": 46,
+      "rank_e5+C3": 51,
+      "rank_e5+C4": 24,
+      "rank_new": 21,
+      "rank_jaccard": 30,
+      "rank_largest_profile": 28,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0051",
+      "name": "APT28 Nearest Neighbor Campaign",
+      "true_groups": [
+        "APT28"
+      ],
+      "n_techniques": 18,
+      "n_software": 2,
+      "in_profile": 10,
+      "software_in_group_list": 1,
+      "rank_e5": 1,
+      "rank_e5+C1": 2,
+      "rank_e5+C2": 1,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 10,
+      "rank_new": 1,
+      "rank_jaccard": 25,
+      "rank_largest_profile": 3,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0052",
+      "name": "SPACEHOP Activity",
+      "true_groups": [
+        "Ke3chang",
+        "APT5"
+      ],
+      "n_techniques": 4,
+      "n_software": 0,
+      "in_profile": 2,
+      "software_in_group_list": 0,
+      "rank_e5": 12,
+      "rank_e5+C1": 12,
+      "rank_e5+C2": 19,
+      "rank_e5+C3": 12,
+      "rank_e5+C4": 10,
+      "rank_new": 25,
+      "rank_jaccard": 53,
+      "rank_largest_profile": 33,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0056",
+      "name": "RedPenguin",
+      "true_groups": [
+        "UNC3886"
+      ],
+      "n_techniques": 26,
+      "n_software": 2,
+      "in_profile": 13,
+      "software_in_group_list": 2,
+      "rank_e5": 1,
+      "rank_e5+C1": 1,
+      "rank_e5+C2": 1,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 1,
+      "rank_new": 1,
+      "rank_jaccard": 1,
+      "rank_largest_profile": 29,
+      "hypotheses": 151
+    },
+    {
+      "campaign": "C0060",
+      "name": "Operation AkaiRy\u016b",
+      "true_groups": [
+        "MirrorFace"
+      ],
+      "n_techniques": 26,
+      "n_software": 8,
+      "in_profile": 15,
+      "software_in_group_list": 3,
+      "rank_e5": 1,
+      "rank_e5+C1": 1,
+      "rank_e5+C2": 1,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 1,
+      "rank_new": 1,
+      "rank_jaccard": 1,
+      "rank_largest_profile": 39,
+      "hypotheses": 151
+    }
+  ],
+  "models": {
+    "e5": {
+      "top1": 0.14285714285714285,
+      "top5": 0.23809523809523808,
+      "top10": 0.3333333333333333,
+      "mrr": 0.2141532316112148,
+      "median_rank": 21.0,
+      "top5_hits": 5
+    },
+    "e5+C1": {
+      "top1": 0.09523809523809523,
+      "top5": 0.23809523809523808,
+      "top10": 0.38095238095238093,
+      "mrr": 0.20109537578106,
+      "median_rank": 23.0,
+      "top5_hits": 5
+    },
+    "e5+C2": {
+      "top1": 0.14285714285714285,
+      "top5": 0.23809523809523808,
+      "top10": 0.38095238095238093,
+      "mrr": 0.22704695711825815,
+      "median_rank": 14.0,
+      "top5_hits": 5
+    },
+    "e5+C3": {
+      "top1": 0.42857142857142855,
+      "top5": 0.6666666666666666,
+      "top10": 0.7142857142857143,
+      "mrr": 0.5270816659997333,
+      "median_rank": 2.0,
+      "top5_hits": 14
+    },
+    "e5+C4": {
+      "top1": 0.09523809523809523,
+      "top5": 0.14285714285714285,
+      "top10": 0.47619047619047616,
+      "mrr": 0.1742396262582598,
+      "median_rank": 14.0,
+      "top5_hits": 3
+    },
+    "new": {
+      "top1": 0.6666666666666666,
+      "top5": 0.7619047619047619,
+      "top10": 0.8571428571428571,
+      "mrr": 0.7109750566893424,
+      "median_rank": 1.0,
+      "top5_hits": 16
+    },
+    "jaccard": {
+      "top1": 0.09523809523809523,
+      "top5": 0.19047619047619047,
+      "top10": 0.23809523809523808,
+      "mrr": 0.1737116890782397,
+      "median_rank": 26.0,
+      "top5_hits": 4
+    },
+    "largest_profile": {
+      "top1": 0.0,
+      "top5": 0.23809523809523808,
+      "top10": 0.5714285714285714,
+      "mrr": 0.12340025767293225,
+      "median_rank": 9.0,
+      "top5_hits": 5
+    }
+  },
+  "E6b_vs_largest_profile": {
+    "a_only": 11,
+    "b_only": 0,
+    "p": 0.00048828125
+  },
+  "E6c_vs_e5": {
+    "a_only": 11,
+    "b_only": 0,
+    "p": 0.00048828125
+  },
+  "p_raw": {
+    "E6a": 3.628250137026756e-20,
+    "E6b": 0.00048828125,
+    "E6c": 0.00048828125
+  },
+  "p_holm": {
+    "E6a": 1.0884750411080268e-19,
+    "E6b": 0.0009765625,
+    "E6c": 0.0009765625
+  },
+  "off_profile_rate": 0.5182012847965739,
+  "note": "ALREADY SEEN (E5 test set): reported for completeness, not evidence for the new model"
+}

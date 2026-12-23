@@ -1,0 +1,272 @@
+{
+  "preregistration": "PREREGISTRATION.md step D, development seeds 6*10**12 + i",
+  "setting": "scarce",
+  "env_config": {
+    "subnet_sizes": [
+      8,
+      5,
+      2
+    ],
+    "subnet_names": [
+      "user",
+      "server",
+      "critical"
+    ],
+    "subnet_criticality": [
+      1.0,
+      2.0,
+      4.0
+    ],
+    "subnet_platform_probs": [
+      [
+        0.7,
+        0.05,
+        0.25
+      ],
+      [
+        0.45,
+        0.55,
+        0.0
+      ],
+      [
+        0.5,
+        0.5,
+        0.0
+      ]
+    ],
+    "links_per_lower_host": [
+      1,
+      2
+    ],
+    "horizon": 60,
+    "p_success": 0.75,
+    "mitigation_efficacy": 0.85,
+    "p_off_profile": 0.1,
+    "p_random_host": 0.2,
+    "attacker_actions_per_step": 2,
+    "p_detect": 0.3,
+    "p_detect_monitored": 0.9,
+    "p_false_alert": 0.15,
+    "mitigation_budget": 3,
+    "monitor_budget": 5,
+    "max_isolated_fraction": 0.3,
+    "allow_isolate_critical": false,
+    "restore_steps": 6,
+    "restore_budget": 3,
+    "attacker_evade": 0.0,
+    "disruption_by_criticality": true,
+    "w_compromise": 0.7,
+    "w_disruption": 0.2,
+    "w_action_cost": 0.1,
+    "cost_mitigation": 1.0,
+    "cost_isolate": 0.3,
+    "cost_restore": 0.5,
+    "cost_monitor": 0.2,
+    "stage_compromise": [
+      0.0,
+      0.5,
+      0.5,
+      0.5,
+      1.0,
+      1.0
+    ],
+    "belief_epsilon": 0.25,
+    "belief_prior_unknown": 0.2,
+    "features": "full"
+  },
+  "episodes": 300,
+  "attacker_pool": [
+    "APT38",
+    "Indrik Spider",
+    "Kimsuky",
+    "Patchwork",
+    "APT41",
+    "HAFNIUM",
+    "MuddyWater",
+    "Gamaredon Group",
+    "TeamTNT",
+    "FIN7",
+    "Sandworm Team",
+    "Mustang Panda",
+    "ZIRCONIUM",
+    "OilRig",
+    "Aquatic Panda",
+    "Ke3chang",
+    "Leviathan",
+    "Turla",
+    "APT29",
+    "APT28",
+    "APT-C-36",
+    "Lazarus Group",
+    "Earth Lusca",
+    "LAPSUS$",
+    "Wizard Spider",
+    "HEXANE",
+    "Rancor",
+    "WIRTE",
+    "Magic Hound",
+    "Threat Group-3390",
+    "FIN8"
+  ],
+  "hypotheses": 112,
+  "baseline_forecaster": "group_knn_k20",
+  "headroom_oracle_vs_stale": {
+    "mean_diff": 0.11667307692307688,
+    "se": 0.5063415768640235,
+    "p_one_sided": 0.4089600777199713,
+    "n": 300,
+    "oracle_minus_stale_breach": -0.01666666666666672
+  },
+  "headroom_passed": false,
+  "k_chosen": 20,
+  "per_k": {
+    "5": {
+      "summary": {
+        "STALE": {
+          "return": -29.347262820512817,
+          "breach_rate": 0.9433333333333334,
+          "normalized_return": -0.489121047008547
+        },
+        "BASELINE": {
+          "return": -29.68055128205128,
+          "breach_rate": 0.95,
+          "normalized_return": -0.4946758547008546
+        },
+        "FORECAST": {
+          "return": -29.417570512820518,
+          "breach_rate": 0.95,
+          "normalized_return": -0.49029284188034183
+        },
+        "ORACLE": {
+          "return": -29.230589743589746,
+          "breach_rate": 0.9266666666666666,
+          "normalized_return": -0.4871764957264958
+        }
+      },
+      "added_links": {
+        "STALE": {
+          "added": 0,
+          "correct": 0
+        },
+        "BASELINE": {
+          "added": 155,
+          "correct": 21
+        },
+        "FORECAST": {
+          "added": 155,
+          "correct": 26
+        },
+        "ORACLE": {
+          "added": 454,
+          "correct": 454
+        }
+      },
+      "forecast_vs_baseline_exploratory": {
+        "mean_diff": 0.26298076923076924,
+        "se": 0.36462994814850536,
+        "p_one_sided": 0.23566687305386705,
+        "n": 300
+      },
+      "mean_return_baseline_and_forecast": -29.549060897435897
+    },
+    "10": {
+      "summary": {
+        "STALE": {
+          "return": -29.347262820512817,
+          "breach_rate": 0.9433333333333334,
+          "normalized_return": -0.489121047008547
+        },
+        "BASELINE": {
+          "return": -29.478621794871795,
+          "breach_rate": 0.9466666666666667,
+          "normalized_return": -0.4913103632478632
+        },
+        "FORECAST": {
+          "return": -30.233173076923073,
+          "breach_rate": 0.95,
+          "normalized_return": -0.5038862179487179
+        },
+        "ORACLE": {
+          "return": -29.230589743589746,
+          "breach_rate": 0.9266666666666666,
+          "normalized_return": -0.4871764957264958
+        }
+      },
+      "added_links": {
+        "STALE": {
+          "added": 0,
+          "correct": 0
+        },
+        "BASELINE": {
+          "added": 310,
+          "correct": 49
+        },
+        "FORECAST": {
+          "added": 310,
+          "correct": 40
+        },
+        "ORACLE": {
+          "added": 454,
+          "correct": 454
+        }
+      },
+      "forecast_vs_baseline_exploratory": {
+        "mean_diff": -0.7545512820512821,
+        "se": 0.3777922347272608,
+        "p_one_sided": 0.9766488169403572,
+        "n": 300
+      },
+      "mean_return_baseline_and_forecast": -29.855897435897436
+    },
+    "20": {
+      "summary": {
+        "STALE": {
+          "return": -29.347262820512817,
+          "breach_rate": 0.9433333333333334,
+          "normalized_return": -0.489121047008547
+        },
+        "BASELINE": {
+          "return": -28.289102564102564,
+          "breach_rate": 0.9266666666666666,
+          "normalized_return": -0.4714850427350427
+        },
+        "FORECAST": {
+          "return": -29.603647435897436,
+          "breach_rate": 0.9566666666666667,
+          "normalized_return": -0.49339412393162396
+        },
+        "ORACLE": {
+          "return": -29.230589743589746,
+          "breach_rate": 0.9266666666666666,
+          "normalized_return": -0.4871764957264958
+        }
+      },
+      "added_links": {
+        "STALE": {
+          "added": 0,
+          "correct": 0
+        },
+        "BASELINE": {
+          "added": 620,
+          "correct": 84
+        },
+        "FORECAST": {
+          "added": 620,
+          "correct": 70
+        },
+        "ORACLE": {
+          "added": 454,
+          "correct": 454
+        }
+      },
+      "forecast_vs_baseline_exploratory": {
+        "mean_diff": -1.3145448717948711,
+        "se": 0.4670327201206891,
+        "p_one_sided": 0.9973966571985389,
+        "n": 300
+      },
+      "mean_return_baseline_and_forecast": -28.946375
+    }
+  },
+  "minutes": 2.7
+}

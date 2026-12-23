@@ -1,0 +1,242 @@
+{
+  "protocol": "\nresearch/stage4_e2e.py: Stage 4, end to end on the TIRE variant-grouped test split.\n\nPipeline: predicted entities (fine-tuned CySecBERT token classifier, Stage 3, one prediction file\nper seed) -> every ordered pair with the earlier entity as head (TIRE's own construction) ->\nTF-IDF + LR relation classifier (types+text, solver chosen on validation in Stage 2, trained on\nthe grouped train split, same seed) -> triples (head span, head type, relation, tail span,\ntail type) for every pair not predicted noRelation.\nGold: the positive (non-noRelation) relations of the same test sentences. Texts that occur more than\nonce in the split are scored once (first document), as in Stage 3.\nStrict F1: a triple is correct only if both spans, both types and the relation all match.\nReported next to the same metric with GOLD entities (relation errors only) and a relaxed variant\n(spans and relation must match, entity types ignored).\nUsage: python -X utf8 research/stage4_e2e.py     (needs stage3_ner.py and stage2_tfidf.py results)\nWrites research/results/stage4_e2e.json\n",
+  "relation_model": [
+    "tfidf types+text",
+    "liblinear",
+    1000
+  ],
+  "test_sentences": 808,
+  "seeds": [
+    {
+      "seed": 0,
+      "gold_entities_strict": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_strict": {
+        "precision": 0.4187119781833438,
+        "recall": 0.5316995205114544,
+        "f1": 0.4684896138950827,
+        "tp": 1996,
+        "n_gold": 3754,
+        "n_pred": 4767
+      },
+      "gold_entities_untyped": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_untyped": {
+        "precision": 0.4434654919236417,
+        "recall": 0.5631326584976025,
+        "f1": 0.4961858936744514,
+        "tp": 2114,
+        "n_gold": 3754,
+        "n_pred": 4767
+      },
+      "test_texts_without_ner_prediction": 0
+    },
+    {
+      "seed": 1,
+      "gold_entities_strict": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_strict": {
+        "precision": 0.45251141552511415,
+        "recall": 0.5279701651571657,
+        "f1": 0.48733710351610526,
+        "tp": 1982,
+        "n_gold": 3754,
+        "n_pred": 4380
+      },
+      "gold_entities_untyped": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_untyped": {
+        "precision": 0.4757990867579909,
+        "recall": 0.5551411827384124,
+        "f1": 0.5124170149987706,
+        "tp": 2084,
+        "n_gold": 3754,
+        "n_pred": 4380
+      },
+      "test_texts_without_ner_prediction": 0
+    },
+    {
+      "seed": 2,
+      "gold_entities_strict": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_strict": {
+        "precision": 0.42650602409638555,
+        "recall": 0.5186467767714438,
+        "f1": 0.4680851063829787,
+        "tp": 1947,
+        "n_gold": 3754,
+        "n_pred": 4565
+      },
+      "gold_entities_untyped": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_untyped": {
+        "precision": 0.45739320920043813,
+        "recall": 0.5562067128396377,
+        "f1": 0.5019834114677244,
+        "tp": 2088,
+        "n_gold": 3754,
+        "n_pred": 4565
+      },
+      "test_texts_without_ner_prediction": 0
+    },
+    {
+      "seed": 3,
+      "gold_entities_strict": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_strict": {
+        "precision": 0.4451641724368997,
+        "recall": 0.5309003729355354,
+        "f1": 0.48426679625804886,
+        "tp": 1993,
+        "n_gold": 3754,
+        "n_pred": 4477
+      },
+      "gold_entities_untyped": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_untyped": {
+        "precision": 0.47665847665847666,
+        "recall": 0.5684603090037293,
+        "f1": 0.5185275179200584,
+        "tp": 2134,
+        "n_gold": 3754,
+        "n_pred": 4477
+      },
+      "test_texts_without_ner_prediction": 0
+    },
+    {
+      "seed": 4,
+      "gold_entities_strict": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_strict": {
+        "precision": 0.42334047109207706,
+        "recall": 0.526638252530634,
+        "f1": 0.46937321937321935,
+        "tp": 1977,
+        "n_gold": 3754,
+        "n_pred": 4670
+      },
+      "gold_entities_untyped": {
+        "precision": 0.9704111023828227,
+        "recall": 0.9872136387852957,
+        "f1": 0.9787402614551696,
+        "tp": 3706,
+        "n_gold": 3754,
+        "n_pred": 3819
+      },
+      "predicted_entities_untyped": {
+        "precision": 0.44603854389721626,
+        "recall": 0.554874800213106,
+        "f1": 0.49453941120607786,
+        "tp": 2083,
+        "n_gold": 3754,
+        "n_pred": 4670
+      },
+      "test_texts_without_ner_prediction": 0
+    }
+  ],
+  "texts_scored_once_extra_variant_docs": 2272,
+  "aggregate": {
+    "gold_entities_strict_precision": [
+      0.9704111023828228,
+      1.2412670766236366e-16
+    ],
+    "gold_entities_strict_recall": [
+      0.9872136387852957,
+      0.0
+    ],
+    "gold_entities_strict_f1": [
+      0.9787402614551695,
+      1.2412670766236366e-16
+    ],
+    "predicted_entities_strict_precision": [
+      0.4332468122667641,
+      0.014730780992416329
+    ],
+    "predicted_entities_strict_recall": [
+      0.5271710175812466,
+      0.005196166543188898
+    ],
+    "predicted_entities_strict_f1": [
+      0.475510367885087,
+      0.009468854212052017
+    ],
+    "gold_entities_untyped_precision": [
+      0.9704111023828228,
+      1.2412670766236366e-16
+    ],
+    "gold_entities_untyped_recall": [
+      0.9872136387852957,
+      0.0
+    ],
+    "gold_entities_untyped_f1": [
+      0.9787402614551695,
+      1.2412670766236366e-16
+    ],
+    "predicted_entities_untyped_precision": [
+      0.4598709616875527,
+      0.015828299850638834
+    ],
+    "predicted_entities_untyped_recall": [
+      0.5595631326584976,
+      0.006014584728991637
+    ],
+    "predicted_entities_untyped_f1": [
+      0.5047306498534165,
+      0.010414596723695392
+    ]
+  }
+}

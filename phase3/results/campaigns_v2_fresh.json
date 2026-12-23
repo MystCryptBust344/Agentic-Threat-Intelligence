@@ -1,0 +1,574 @@
+{
+  "preregistration": "PREREGISTRATION.md section 10 (E6), fixed 2026-12-22",
+  "attack_version": "19.1",
+  "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "grid": [
+    0.05,
+    0.15,
+    0.25,
+    0.35,
+    0.45,
+    0.55,
+    0.65,
+    0.75,
+    0.85,
+    0.95
+  ],
+  "variants": {
+    "e5": {
+      "C1": false,
+      "C2": false,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C1": {
+      "C1": true,
+      "C2": false,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C2": {
+      "C1": false,
+      "C2": true,
+      "C3": false,
+      "C4": false
+    },
+    "e5+C3": {
+      "C1": false,
+      "C2": false,
+      "C3": true,
+      "C4": false
+    },
+    "e5+C4": {
+      "C1": false,
+      "C2": false,
+      "C3": false,
+      "C4": true
+    },
+    "new": {
+      "C1": true,
+      "C2": true,
+      "C3": true,
+      "C4": true
+    }
+  },
+  "n_half_match_pairs": 475,
+  "fresh_source": {
+    "annoctr": "phase1/research/data/annoctr/AnnoCTR/linking_mitre_only",
+    "documents_with_links": 117,
+    "excluded": {
+      "no_group": 78,
+      "several_groups": 13,
+      "group_not_in_catalog": 0,
+      "too_few_techniques": 4,
+      "no_date": 0,
+      "group_has_no_technique_before_report": 3
+    }
+  },
+  "n": 19,
+  "hypotheses": [
+    50,
+    56,
+    59,
+    64,
+    69,
+    76,
+    79,
+    80,
+    86,
+    92,
+    93,
+    100,
+    103
+  ],
+  "chance_top5": 0.0660413511457981,
+  "rows": [
+    {
+      "campaign": "intel471_2020-12-18_ta505-get2-loader-malware-december",
+      "name": "intel471_2020-12-18_ta505-get2-loader-malware-december",
+      "true_groups": [
+        "TA505"
+      ],
+      "n_techniques": 3,
+      "n_software": 1,
+      "in_profile": 1,
+      "software_in_group_list": 1,
+      "rank_e5": 79,
+      "rank_e5+C1": 79,
+      "rank_e5+C2": 44,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 8,
+      "rank_new": 1,
+      "rank_jaccard": 18,
+      "rank_largest_profile": 31,
+      "hypotheses": 79,
+      "date": "2020-12-18"
+    },
+    {
+      "campaign": "lab52_2019-05-16_winnti-group-geostrategic-analysis-and",
+      "name": "lab52_2019-05-16_winnti-group-geostrategic-analysis-and",
+      "true_groups": [
+        "Winnti Group"
+      ],
+      "n_techniques": 12,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 23,
+      "rank_e5+C1": 30,
+      "rank_e5+C2": 37,
+      "rank_e5+C3": 23,
+      "rank_e5+C4": 42,
+      "rank_new": 54,
+      "rank_jaccard": 56,
+      "rank_largest_profile": 53,
+      "hypotheses": 56,
+      "date": "2019-05-16"
+    },
+    {
+      "campaign": "lab52_2019-05-30_leviathan-geostrategy-and-ttp-technical",
+      "name": "lab52_2019-05-30_leviathan-geostrategy-and-ttp-technical",
+      "true_groups": [
+        "Leviathan"
+      ],
+      "n_techniques": 26,
+      "n_software": 5,
+      "in_profile": 1,
+      "software_in_group_list": 4,
+      "rank_e5": 58,
+      "rank_e5+C1": 58,
+      "rank_e5+C2": 58,
+      "rank_e5+C3": 31,
+      "rank_e5+C4": 55,
+      "rank_new": 1,
+      "rank_jaccard": 45,
+      "rank_largest_profile": 14,
+      "hypotheses": 59,
+      "date": "2019-05-30"
+    },
+    {
+      "campaign": "lab52_2020-02-18_the-role-of-china-in",
+      "name": "lab52_2020-02-18_the-role-of-china-in",
+      "true_groups": [
+        "menuPass"
+      ],
+      "n_techniques": 3,
+      "n_software": 1,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 64,
+      "rank_e5+C1": 64,
+      "rank_e5+C2": 27,
+      "rank_e5+C3": 64,
+      "rank_e5+C4": 30,
+      "rank_new": 22,
+      "rank_jaccard": 64,
+      "rank_largest_profile": 11,
+      "hypotheses": 64,
+      "date": "2020-02-18"
+    },
+    {
+      "campaign": "lab52_2020-05-14_the-energy-reserves-in-the",
+      "name": "lab52_2020-05-14_the-energy-reserves-in-the",
+      "true_groups": [
+        "menuPass"
+      ],
+      "n_techniques": 11,
+      "n_software": 8,
+      "in_profile": 2,
+      "software_in_group_list": 5,
+      "rank_e5": 63,
+      "rank_e5+C1": 61,
+      "rank_e5+C2": 61,
+      "rank_e5+C3": 16,
+      "rank_e5+C4": 44,
+      "rank_new": 2,
+      "rank_jaccard": 35,
+      "rank_largest_profile": 11,
+      "hypotheses": 69,
+      "date": "2020-05-14"
+    },
+    {
+      "campaign": "lab52_2021-04-29_chimera-apt-updates-on-its",
+      "name": "lab52_2021-04-29_chimera-apt-updates-on-its",
+      "true_groups": [
+        "Chimera"
+      ],
+      "n_techniques": 6,
+      "n_software": 0,
+      "in_profile": 1,
+      "software_in_group_list": 0,
+      "rank_e5": 78,
+      "rank_e5+C1": 82,
+      "rank_e5+C2": 47,
+      "rank_e5+C3": 78,
+      "rank_e5+C4": 60,
+      "rank_new": 51,
+      "rank_jaccard": 43,
+      "rank_largest_profile": 5,
+      "hypotheses": 92,
+      "date": "2021-04-29"
+    },
+    {
+      "campaign": "lab52_2021-05-17_literature-lover-targeting-colombia-with",
+      "name": "lab52_2021-05-17_literature-lover-targeting-colombia-with",
+      "true_groups": [
+        "APT-C-36"
+      ],
+      "n_techniques": 6,
+      "n_software": 1,
+      "in_profile": 2,
+      "software_in_group_list": 0,
+      "rank_e5": 6,
+      "rank_e5+C1": 6,
+      "rank_e5+C2": 18,
+      "rank_e5+C3": 8,
+      "rank_e5+C4": 46,
+      "rank_new": 50,
+      "rank_jaccard": 2,
+      "rank_largest_profile": 74,
+      "hypotheses": 93,
+      "date": "2021-05-17"
+    },
+    {
+      "campaign": "lab52_2022-01-24_new-transparentribe-operation-targeting-india",
+      "name": "lab52_2022-01-24_new-transparentribe-operation-targeting-india",
+      "true_groups": [
+        "Transparent Tribe"
+      ],
+      "n_techniques": 12,
+      "n_software": 2,
+      "in_profile": 1,
+      "software_in_group_list": 2,
+      "rank_e5": 31,
+      "rank_e5+C1": 48,
+      "rank_e5+C2": 28,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 39,
+      "rank_new": 1,
+      "rank_jaccard": 62,
+      "rank_largest_profile": 60,
+      "hypotheses": 103,
+      "date": "2022-01-24"
+    },
+    {
+      "campaign": "proofpoint_2021-06-24_jssloader-recoded-and-reloaded",
+      "name": "proofpoint_2021-06-24_jssloader-recoded-and-reloaded",
+      "true_groups": [
+        "FIN7"
+      ],
+      "n_techniques": 6,
+      "n_software": 2,
+      "in_profile": 2,
+      "software_in_group_list": 1,
+      "rank_e5": 20,
+      "rank_e5+C1": 17,
+      "rank_e5+C2": 18,
+      "rank_e5+C3": 2,
+      "rank_e5+C4": 12,
+      "rank_new": 2,
+      "rank_jaccard": 13,
+      "rank_largest_profile": 39,
+      "hypotheses": 93,
+      "date": "2021-06-24"
+    },
+    {
+      "campaign": "proofpoint_2021-07-01_malware-masquerades-privacy-tool",
+      "name": "proofpoint_2021-07-01_malware-masquerades-privacy-tool",
+      "true_groups": [
+        "TA505"
+      ],
+      "n_techniques": 8,
+      "n_software": 1,
+      "in_profile": 1,
+      "software_in_group_list": 0,
+      "rank_e5": 93,
+      "rank_e5+C1": 93,
+      "rank_e5+C2": 87,
+      "rank_e5+C3": 93,
+      "rank_e5+C4": 54,
+      "rank_new": 54,
+      "rank_jaccard": 52,
+      "rank_largest_profile": 36,
+      "hypotheses": 93,
+      "date": "2021-07-01"
+    },
+    {
+      "campaign": "proofpoint_2021-07-28_i-knew-you-were-trouble",
+      "name": "proofpoint_2021-07-28_i-knew-you-were-trouble",
+      "true_groups": [
+        "Cleaver"
+      ],
+      "n_techniques": 16,
+      "n_software": 2,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 11,
+      "rank_e5+C1": 20,
+      "rank_e5+C2": 22,
+      "rank_e5+C3": 14,
+      "rank_e5+C4": 65,
+      "rank_new": 89,
+      "rank_jaccard": 93,
+      "rank_largest_profile": 91,
+      "hypotheses": 93,
+      "date": "2021-07-28"
+    },
+    {
+      "campaign": "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity",
+      "name": "proofpoint_2021-10-19_whatta-ta-ta505-ramps-activity",
+      "true_groups": [
+        "TA505"
+      ],
+      "n_techniques": 10,
+      "n_software": 3,
+      "in_profile": 1,
+      "software_in_group_list": 3,
+      "rank_e5": 100,
+      "rank_e5+C1": 100,
+      "rank_e5+C2": 88,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 57,
+      "rank_new": 1,
+      "rank_jaccard": 63,
+      "rank_largest_profile": 40,
+      "hypotheses": 100,
+      "date": "2021-10-19"
+    },
+    {
+      "campaign": "proofpoint_2021-10-20_ta551-uses-sliver-red-team",
+      "name": "proofpoint_2021-10-20_ta551-uses-sliver-red-team",
+      "true_groups": [
+        "TA551"
+      ],
+      "n_techniques": 6,
+      "n_software": 7,
+      "in_profile": 0,
+      "software_in_group_list": 2,
+      "rank_e5": 40,
+      "rank_e5+C1": 44,
+      "rank_e5+C2": 30,
+      "rank_e5+C3": 1,
+      "rank_e5+C4": 5,
+      "rank_new": 1,
+      "rank_jaccard": 100,
+      "rank_largest_profile": 57,
+      "hypotheses": 100,
+      "date": "2021-10-20"
+    },
+    {
+      "campaign": "quoteintelligence_2018-11-29_golden-chickens-uncovering-a-malware",
+      "name": "quoteintelligence_2018-11-29_golden-chickens-uncovering-a-malware",
+      "true_groups": [
+        "Cobalt Group"
+      ],
+      "n_techniques": 11,
+      "n_software": 3,
+      "in_profile": 2,
+      "software_in_group_list": 0,
+      "rank_e5": 35,
+      "rank_e5+C1": 33,
+      "rank_e5+C2": 33,
+      "rank_e5+C3": 35,
+      "rank_e5+C4": 16,
+      "rank_new": 13,
+      "rank_jaccard": 17,
+      "rank_largest_profile": 10,
+      "hypotheses": 50,
+      "date": "2018-11-29"
+    },
+    {
+      "campaign": "quoteintelligence_2019-01-21_new-evidence-might-link-lazarus",
+      "name": "quoteintelligence_2019-01-21_new-evidence-might-link-lazarus",
+      "true_groups": [
+        "Lazarus Group"
+      ],
+      "n_techniques": 6,
+      "n_software": 0,
+      "in_profile": 1,
+      "software_in_group_list": 0,
+      "rank_e5": 50,
+      "rank_e5+C1": 50,
+      "rank_e5+C2": 32,
+      "rank_e5+C3": 50,
+      "rank_e5+C4": 23,
+      "rank_new": 13,
+      "rank_jaccard": 27,
+      "rank_largest_profile": 2,
+      "hypotheses": 50,
+      "date": "2019-01-21"
+    },
+    {
+      "campaign": "quoteintelligence_2020-08-07_blackwater-malware-leveraging-beirut-tragedy",
+      "name": "quoteintelligence_2020-08-07_blackwater-malware-leveraging-beirut-tragedy",
+      "true_groups": [
+        "Naikon"
+      ],
+      "n_techniques": 8,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 55,
+      "rank_e5+C1": 55,
+      "rank_e5+C2": 69,
+      "rank_e5+C3": 55,
+      "rank_e5+C4": 24,
+      "rank_new": 28,
+      "rank_jaccard": 76,
+      "rank_largest_profile": 68,
+      "hypotheses": 76,
+      "date": "2020-08-07"
+    },
+    {
+      "campaign": "quoteintelligence_2021-01-06_reconhellcat-uses-nist-theme-as",
+      "name": "quoteintelligence_2021-01-06_reconhellcat-uses-nist-theme-as",
+      "true_groups": [
+        "APT28"
+      ],
+      "n_techniques": 13,
+      "n_software": 0,
+      "in_profile": 3,
+      "software_in_group_list": 0,
+      "rank_e5": 67,
+      "rank_e5+C1": 66,
+      "rank_e5+C2": 54,
+      "rank_e5+C3": 67,
+      "rank_e5+C4": 44,
+      "rank_new": 32,
+      "rank_jaccard": 40,
+      "rank_largest_profile": 4,
+      "hypotheses": 80,
+      "date": "2021-01-06"
+    },
+    {
+      "campaign": "quoteintelligence_2021-01-27_supply-chain-attacks-cybersecurity-regulations",
+      "name": "quoteintelligence_2021-01-27_supply-chain-attacks-cybersecurity-regulations",
+      "true_groups": [
+        "Winnti Group"
+      ],
+      "n_techniques": 3,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 14,
+      "rank_e5+C1": 15,
+      "rank_e5+C2": 21,
+      "rank_e5+C3": 14,
+      "rank_e5+C4": 18,
+      "rank_new": 62,
+      "rank_jaccard": 80,
+      "rank_largest_profile": 79,
+      "hypotheses": 80,
+      "date": "2021-01-27"
+    },
+    {
+      "campaign": "quoteintelligence_2021-02-16_dns-over-https-doh",
+      "name": "quoteintelligence_2021-02-16_dns-over-https-doh",
+      "true_groups": [
+        "OilRig"
+      ],
+      "n_techniques": 3,
+      "n_software": 0,
+      "in_profile": 0,
+      "software_in_group_list": 0,
+      "rank_e5": 86,
+      "rank_e5+C1": 86,
+      "rank_e5+C2": 36,
+      "rank_e5+C3": 86,
+      "rank_e5+C4": 86,
+      "rank_new": 19,
+      "rank_jaccard": 86,
+      "rank_largest_profile": 8,
+      "hypotheses": 86,
+      "date": "2021-02-16"
+    }
+  ],
+  "models": {
+    "e5": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.05263157894736842,
+      "mrr": 0.0351588423830716,
+      "median_rank": 55.0,
+      "top5_hits": 0
+    },
+    "e5+C1": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.05263157894736842,
+      "mrr": 0.03206215435035814,
+      "median_rank": 55.0,
+      "top5_hits": 0
+    },
+    "e5+C2": {
+      "top1": 0.0,
+      "top5": 0.0,
+      "top10": 0.0,
+      "mrr": 0.029480791955860577,
+      "median_rank": 36.0,
+      "top5_hits": 0
+    },
+    "e5+C3": {
+      "top1": 0.21052631578947367,
+      "top5": 0.2631578947368421,
+      "top10": 0.3157894736842105,
+      "mrr": 0.2651893787420901,
+      "median_rank": 23.0,
+      "top5_hits": 5
+    },
+    "e5+C4": {
+      "top1": 0.0,
+      "top5": 0.05263157894736842,
+      "top10": 0.10526315789473684,
+      "mrr": 0.04523340844609565,
+      "median_rank": 42.0,
+      "top5_hits": 1
+    },
+    "new": {
+      "top1": 0.2631578947368421,
+      "top5": 0.3684210526315789,
+      "top10": 0.3684210526315789,
+      "mrr": 0.33804770691846786,
+      "median_rank": 19.0,
+      "top5_hits": 7
+    },
+    "jaccard": {
+      "top1": 0.0,
+      "top5": 0.05263157894736842,
+      "top10": 0.05263157894736842,
+      "mrr": 0.05106011125153659,
+      "median_rank": 52.0,
+      "top5_hits": 1
+    },
+    "largest_profile": {
+      "top1": 0.0,
+      "top5": 0.15789473684210525,
+      "top10": 0.2631578947368421,
+      "mrr": 0.0865194056173339,
+      "median_rank": 36.0,
+      "top5_hits": 3
+    }
+  },
+  "E6b_vs_largest_profile": {
+    "a_only": 7,
+    "b_only": 3,
+    "p": 0.171875
+  },
+  "E6c_vs_e5": {
+    "a_only": 7,
+    "b_only": 0,
+    "p": 0.0078125
+  },
+  "p_raw": {
+    "E6a": 0.0001286241713956469,
+    "E6b": 0.171875,
+    "E6c": 0.0078125
+  },
+  "p_holm": {
+    "E6a": 0.0003858725141869407,
+    "E6c": 0.015625,
+    "E6b": 0.171875
+  },
+  "off_profile_rate": 0.893491124260355,
+  "note": "fresh test (AnnoCTR reports, section 8 entry), run once; knowledge = 19.1 links created before each report's date"
+}

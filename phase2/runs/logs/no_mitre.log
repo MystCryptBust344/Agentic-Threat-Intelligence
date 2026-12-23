@@ -1,0 +1,84 @@
+[data] snapshot 8599 nodes, 40357 edges, 18 relations, sha256 0e862f1f9fc4
+[data] threshold_weight {'accepted_full_w1': 38516, 'accepted_partial_wc': 1587, 'flagged_w0_3': 254}
+[no_mitre seed 0] train edges 14133, val 6053 (select 1000, report 5053)
+[no_mitre s0] epoch   1 loss 24.7091 lr 1.61e-04 sel MRR 0.0079 H@1 0.0030 H@10 0.0110 (28.1s) *
+[no_mitre s0] epoch   2 loss 14.9967 lr 3.12e-04 sel MRR 0.0039 H@1 0.0010 H@10 0.0050 (24.7s)
+[no_mitre s0] epoch   3 loss 9.0202 lr 4.62e-04 sel MRR 0.0115 H@1 0.0020 H@10 0.0220 (26.0s) *
+[no_mitre s0] epoch   4 loss 7.8740 lr 6.13e-04 sel MRR 0.0167 H@1 0.0055 H@10 0.0305 (25.3s) *
+[no_mitre s0] epoch   5 loss 7.6117 lr 7.63e-04 sel MRR 0.0211 H@1 0.0090 H@10 0.0365 (28.8s) *
+[no_mitre s0] epoch   6 loss 7.3749 lr 9.14e-04 sel MRR 0.0207 H@1 0.0075 H@10 0.0360 (27.3s)
+[no_mitre s0] epoch   7 loss 7.1613 lr 9.99e-04 sel MRR 0.0223 H@1 0.0095 H@10 0.0400 (29.0s) *
+[no_mitre s0] epoch   8 loss 6.9254 lr 9.89e-04 sel MRR 0.0257 H@1 0.0090 H@10 0.0485 (31.3s) *
+[no_mitre s0] epoch   9 loss 6.7182 lr 9.68e-04 sel MRR 0.0243 H@1 0.0085 H@10 0.0505 (30.6s)
+[no_mitre s0] epoch  10 loss 6.4635 lr 9.36e-04 sel MRR 0.0272 H@1 0.0100 H@10 0.0555 (32.6s) *
+[no_mitre s0] epoch  11 loss 6.2409 lr 8.94e-04 sel MRR 0.0323 H@1 0.0135 H@10 0.0620 (31.1s) *
+[no_mitre s0] epoch  12 loss 6.0064 lr 8.44e-04 sel MRR 0.0346 H@1 0.0145 H@10 0.0680 (32.3s) *
+[no_mitre s0] epoch  13 loss 5.8356 lr 7.85e-04 sel MRR 0.0367 H@1 0.0145 H@10 0.0725 (30.6s) *
+[no_mitre s0] epoch  14 loss 5.6591 lr 7.20e-04 sel MRR 0.0381 H@1 0.0165 H@10 0.0750 (27.6s) *
+[no_mitre s0] epoch  15 loss 5.4929 lr 6.50e-04 sel MRR 0.0376 H@1 0.0160 H@10 0.0770 (31.6s)
+[no_mitre s0] epoch  16 loss 5.3701 lr 5.78e-04 sel MRR 0.0377 H@1 0.0155 H@10 0.0795 (29.5s)
+[no_mitre s0] epoch  17 loss 5.2448 lr 5.04e-04 sel MRR 0.0381 H@1 0.0160 H@10 0.0770 (27.5s) *
+[no_mitre s0] epoch  18 loss 5.1273 lr 4.30e-04 sel MRR 0.0440 H@1 0.0200 H@10 0.0855 (27.5s) *
+[no_mitre s0] epoch  19 loss 5.0283 lr 3.59e-04 sel MRR 0.0443 H@1 0.0190 H@10 0.0895 (26.5s) *
+[no_mitre s0] epoch  20 loss 4.9258 lr 2.92e-04 sel MRR 0.0441 H@1 0.0205 H@10 0.0875 (30.4s)
+[no_mitre s0] epoch  21 loss 4.8449 lr 2.31e-04 sel MRR 0.0452 H@1 0.0200 H@10 0.0895 (29.2s) *
+[no_mitre s0] epoch  22 loss 4.7752 lr 1.76e-04 sel MRR 0.0460 H@1 0.0220 H@10 0.0955 (30.9s) *
+[no_mitre s0] epoch  23 loss 4.7426 lr 1.30e-04 sel MRR 0.0454 H@1 0.0205 H@10 0.0935 (32.9s)
+[no_mitre s0] epoch  24 loss 4.6945 lr 9.41e-05 sel MRR 0.0458 H@1 0.0210 H@10 0.0950 (31.1s)
+[no_mitre s0] epoch  25 loss 4.6722 lr 6.83e-05 sel MRR 0.0457 H@1 0.0215 H@10 0.0925 (27.2s)
+[no_mitre seed 0] report MRR 0.0445 H@1 0.0192 H@5 0.0607 H@10 0.0919 | random H@10 0.0012 | popularity H@10 0.1030
+[no_mitre seed 1] train edges 14133, val 6053 (select 1000, report 5053)
+[no_mitre s1] epoch   1 loss 20.4539 lr 1.61e-04 sel MRR 0.0084 H@1 0.0040 H@10 0.0145 (23.7s) *
+[no_mitre s1] epoch   2 loss 13.0065 lr 3.12e-04 sel MRR 0.0036 H@1 0.0000 H@10 0.0075 (24.7s)
+[no_mitre s1] epoch   3 loss 8.6145 lr 4.62e-04 sel MRR 0.0186 H@1 0.0065 H@10 0.0345 (23.4s) *
+[no_mitre s1] epoch   4 loss 7.8592 lr 6.13e-04 sel MRR 0.0186 H@1 0.0065 H@10 0.0395 (27.0s)
+[no_mitre s1] epoch   5 loss 7.6110 lr 7.63e-04 sel MRR 0.0231 H@1 0.0085 H@10 0.0490 (31.5s) *
+[no_mitre s1] epoch   6 loss 7.3717 lr 9.14e-04 sel MRR 0.0271 H@1 0.0115 H@10 0.0540 (31.7s) *
+[no_mitre s1] epoch   7 loss 7.1317 lr 9.99e-04 sel MRR 0.0233 H@1 0.0085 H@10 0.0475 (30.5s)
+[no_mitre s1] epoch   8 loss 6.8657 lr 9.89e-04 sel MRR 0.0263 H@1 0.0075 H@10 0.0610 (24.5s)
+[no_mitre s1] epoch   9 loss 6.5928 lr 9.68e-04 sel MRR 0.0253 H@1 0.0070 H@10 0.0600 (20.8s)
+[no_mitre s1] epoch  10 loss 6.3115 lr 9.36e-04 sel MRR 0.0291 H@1 0.0090 H@10 0.0705 (23.8s) *
+[no_mitre s1] epoch  11 loss 6.0412 lr 8.94e-04 sel MRR 0.0363 H@1 0.0140 H@10 0.0770 (28.0s) *
+[no_mitre s1] epoch  12 loss 5.8383 lr 8.44e-04 sel MRR 0.0324 H@1 0.0130 H@10 0.0715 (24.4s)
+[no_mitre s1] epoch  13 loss 5.6653 lr 7.85e-04 sel MRR 0.0389 H@1 0.0145 H@10 0.0865 (27.8s) *
+[no_mitre s1] epoch  14 loss 5.5094 lr 7.20e-04 sel MRR 0.0396 H@1 0.0155 H@10 0.0875 (28.6s) *
+[no_mitre s1] epoch  15 loss 5.3413 lr 6.50e-04 sel MRR 0.0438 H@1 0.0175 H@10 0.0895 (29.0s) *
+[no_mitre s1] epoch  16 loss 5.2200 lr 5.78e-04 sel MRR 0.0452 H@1 0.0200 H@10 0.0950 (27.9s) *
+[no_mitre s1] epoch  17 loss 5.1023 lr 5.04e-04 sel MRR 0.0449 H@1 0.0195 H@10 0.0910 (29.1s)
+[no_mitre s1] epoch  18 loss 4.9888 lr 4.30e-04 sel MRR 0.0488 H@1 0.0215 H@10 0.1015 (25.3s) *
+[no_mitre s1] epoch  19 loss 4.8808 lr 3.59e-04 sel MRR 0.0467 H@1 0.0215 H@10 0.0955 (29.3s)
+[no_mitre s1] epoch  20 loss 4.8208 lr 2.92e-04 sel MRR 0.0480 H@1 0.0225 H@10 0.0955 (28.2s)
+[no_mitre s1] epoch  21 loss 4.7431 lr 2.31e-04 sel MRR 0.0524 H@1 0.0265 H@10 0.1035 (31.5s) *
+[no_mitre s1] epoch  22 loss 4.6985 lr 1.76e-04 sel MRR 0.0494 H@1 0.0225 H@10 0.1010 (28.6s)
+[no_mitre s1] epoch  23 loss 4.6447 lr 1.30e-04 sel MRR 0.0513 H@1 0.0235 H@10 0.1020 (26.3s)
+[no_mitre s1] epoch  24 loss 4.6172 lr 9.41e-05 sel MRR 0.0532 H@1 0.0275 H@10 0.1020 (27.1s) *
+[no_mitre s1] epoch  25 loss 4.5460 lr 6.83e-05 sel MRR 0.0511 H@1 0.0240 H@10 0.1035 (24.1s)
+[no_mitre seed 1] report MRR 0.0460 H@1 0.0196 H@5 0.0638 H@10 0.0960 | random H@10 0.0012 | popularity H@10 0.1005
+[no_mitre seed 2] train edges 14133, val 6053 (select 1000, report 5053)
+[no_mitre s2] epoch   1 loss 26.1882 lr 1.61e-04 sel MRR 0.0063 H@1 0.0010 H@10 0.0145 (26.7s) *
+[no_mitre s2] epoch   2 loss 16.3858 lr 3.12e-04 sel MRR 0.0047 H@1 0.0015 H@10 0.0070 (25.8s)
+[no_mitre s2] epoch   3 loss 9.4138 lr 4.62e-04 sel MRR 0.0122 H@1 0.0025 H@10 0.0230 (26.7s) *
+[no_mitre s2] epoch   4 loss 7.9483 lr 6.13e-04 sel MRR 0.0137 H@1 0.0020 H@10 0.0250 (27.0s) *
+[no_mitre s2] epoch   5 loss 7.6836 lr 7.63e-04 sel MRR 0.0175 H@1 0.0035 H@10 0.0400 (31.2s) *
+[no_mitre s2] epoch   6 loss 7.4237 lr 9.14e-04 sel MRR 0.0191 H@1 0.0040 H@10 0.0435 (28.8s) *
+[no_mitre s2] epoch   7 loss 7.1944 lr 9.99e-04 sel MRR 0.0184 H@1 0.0065 H@10 0.0355 (27.6s)
+[no_mitre s2] epoch   8 loss 6.9678 lr 9.89e-04 sel MRR 0.0199 H@1 0.0065 H@10 0.0385 (30.8s) *
+[no_mitre s2] epoch   9 loss 6.7122 lr 9.68e-04 sel MRR 0.0233 H@1 0.0080 H@10 0.0445 (34.6s) *
+[no_mitre s2] epoch  10 loss 6.5067 lr 9.36e-04 sel MRR 0.0233 H@1 0.0055 H@10 0.0540 (23.6s)
+[no_mitre s2] epoch  11 loss 6.2821 lr 8.94e-04 sel MRR 0.0277 H@1 0.0090 H@10 0.0590 (22.5s) *
+[no_mitre s2] epoch  12 loss 6.0393 lr 8.44e-04 sel MRR 0.0296 H@1 0.0100 H@10 0.0720 (24.5s) *
+[no_mitre s2] epoch  13 loss 5.8222 lr 7.85e-04 sel MRR 0.0366 H@1 0.0130 H@10 0.0765 (28.6s) *
+[no_mitre s2] epoch  14 loss 5.6561 lr 7.20e-04 sel MRR 0.0348 H@1 0.0135 H@10 0.0755 (31.6s)
+[no_mitre s2] epoch  15 loss 5.4882 lr 6.50e-04 sel MRR 0.0349 H@1 0.0130 H@10 0.0765 (28.6s)
+[no_mitre s2] epoch  16 loss 5.3740 lr 5.78e-04 sel MRR 0.0394 H@1 0.0150 H@10 0.0875 (29.8s) *
+[no_mitre s2] epoch  17 loss 5.2491 lr 5.04e-04 sel MRR 0.0373 H@1 0.0130 H@10 0.0860 (30.7s)
+[no_mitre s2] epoch  18 loss 5.1355 lr 4.30e-04 sel MRR 0.0398 H@1 0.0150 H@10 0.0885 (33.6s) *
+[no_mitre s2] epoch  19 loss 5.0522 lr 3.59e-04 sel MRR 0.0437 H@1 0.0200 H@10 0.0900 (35.4s) *
+[no_mitre s2] epoch  20 loss 4.9508 lr 2.92e-04 sel MRR 0.0438 H@1 0.0195 H@10 0.0905 (35.8s) *
+[no_mitre s2] epoch  21 loss 4.8827 lr 2.31e-04 sel MRR 0.0440 H@1 0.0190 H@10 0.0890 (26.4s) *
+[no_mitre s2] epoch  22 loss 4.8435 lr 1.76e-04 sel MRR 0.0436 H@1 0.0190 H@10 0.0885 (34.3s)
+[no_mitre s2] epoch  23 loss 4.7619 lr 1.30e-04 sel MRR 0.0440 H@1 0.0180 H@10 0.0880 (35.5s) *
+[no_mitre s2] epoch  24 loss 4.7472 lr 9.41e-05 sel MRR 0.0444 H@1 0.0185 H@10 0.0920 (33.8s) *
+[no_mitre s2] epoch  25 loss 4.7112 lr 6.83e-05 sel MRR 0.0445 H@1 0.0185 H@10 0.0910 (33.7s) *
+[no_mitre seed 2] report MRR 0.0455 H@1 0.0200 H@5 0.0628 H@10 0.0942 | random H@10 0.0012 | popularity H@10 0.1016
+[no_mitre] 3 seeds: report MRR 0.0453±0.0008 H@10 0.0940±0.0020

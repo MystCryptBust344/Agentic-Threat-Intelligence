@@ -1,0 +1,271 @@
+{
+  "seed": 0,
+  "checkpoint": "runs/main/seed0/model.pt",
+  "centroid_types": [
+    "Malware",
+    "MAL",
+    "Threat-Actor",
+    "APT",
+    "Campaign"
+  ],
+  "tier3_reference": {
+    "known_malicious_train_nodes": {
+      "n": 1726,
+      "mean_max_cos": 0.6960923075675964,
+      "escalation_rate": 0.039397452026605606,
+      "n_escalated": 68
+    },
+    "course_of_action_train_nodes": {
+      "n": 44,
+      "mean_max_cos": 0.3161243200302124,
+      "escalation_rate": 0.75,
+      "n_escalated": 33
+    },
+    "all_train_nodes": {
+      "n": 6234,
+      "mean_max_cos": 0.16733677685260773,
+      "escalation_rate": 0.6605710387229919,
+      "n_escalated": 4118
+    }
+  },
+  "L1_mitre_3hop_chains": {
+    "n_chains": 100,
+    "n_edges": 300,
+    "hops": 3,
+    "ranking": {
+      "tail": {
+        "n_queries": 300,
+        "mrr": 0.22260231677793182,
+        "mean_rank": 77.77333333333333,
+        "hits_at_1": 0.08666666666666667,
+        "hits_at_5": 0.37333333333333335,
+        "hits_at_10": 0.49666666666666665,
+        "random_mrr": 0.001123333810943051,
+        "random_hits_at_1": 0.00011660075390066064,
+        "random_hits_at_5": 0.0005830037695033032,
+        "random_hits_at_10": 0.0011660075390066064
+      },
+      "head": {
+        "n_queries": 300,
+        "mrr": 0.22252289091458238,
+        "mean_rank": 86.02333333333333,
+        "hits_at_1": 0.10666666666666667,
+        "hits_at_5": 0.35333333333333333,
+        "hits_at_10": 0.42,
+        "random_mrr": 0.0011245918084675155,
+        "random_hits_at_1": 0.00011674681817393023,
+        "random_hits_at_5": 0.000583734090869651,
+        "random_hits_at_10": 0.001167468181739302
+      },
+      "both": {
+        "n_queries": 600,
+        "mrr": 0.22256260384625703,
+        "mean_rank": 81.89833333333333,
+        "hits_at_1": 0.09666666666666666,
+        "hits_at_5": 0.36333333333333334,
+        "hits_at_10": 0.4583333333333333,
+        "random_mrr": 0.0011239628097052833,
+        "random_hits_at_1": 0.00011667378603729542,
+        "random_hits_at_5": 0.0005833689301864771,
+        "random_hits_at_10": 0.0011667378603729542
+      }
+    },
+    "escalation": {
+      "n": 311,
+      "mean_max_cos": 0.34992605447769165,
+      "escalation_rate": 0.49196141958236694,
+      "n_escalated": 153
+    },
+    "note": "chain edges were training targets; removed from encoding graph only"
+  },
+  "L2_input_perturbation": {
+    "sigma": 0.15,
+    "rewire_frac": 0.2,
+    "n_queries": 500,
+    "input_change": {
+      "mean_abs_feature_change": 0.08783270418643951,
+      "frac_threshold_weight_changed": 0.2938724458217621,
+      "frac_edges_rewired": 0.20023903250694275
+    },
+    "ranking_clean": {
+      "tail": {
+        "n_queries": 500,
+        "mrr": 0.03888097101847027,
+        "mean_rank": 1988.293,
+        "hits_at_1": 0.012,
+        "hits_at_5": 0.054,
+        "hits_at_10": 0.08,
+        "random_mrr": 0.0011226845781102525,
+        "random_hits_at_1": 0.0001165255200827518,
+        "random_hits_at_5": 0.000582627600413759,
+        "random_hits_at_10": 0.001165255200827518
+      },
+      "head": {
+        "n_queries": 500,
+        "mrr": 0.04474421431389828,
+        "mean_rank": 1608.236,
+        "hits_at_1": 0.018,
+        "hits_at_5": 0.062,
+        "hits_at_10": 0.104,
+        "random_mrr": 0.0011219072349730266,
+        "random_hits_at_1": 0.00011643544408788066,
+        "random_hits_at_5": 0.0005821772204394034,
+        "random_hits_at_10": 0.0011643544408788068
+      },
+      "both": {
+        "n_queries": 1000,
+        "mrr": 0.04181259266618428,
+        "mean_rank": 1798.2645,
+        "hits_at_1": 0.015,
+        "hits_at_5": 0.058,
+        "hits_at_10": 0.092,
+        "random_mrr": 0.0011222959065416396,
+        "random_hits_at_1": 0.00011648048208531624,
+        "random_hits_at_5": 0.0005824024104265813,
+        "random_hits_at_10": 0.0011648048208531625
+      }
+    },
+    "ranking_perturbed": {
+      "tail": {
+        "n_queries": 500,
+        "mrr": 0.03538352453286547,
+        "mean_rank": 2076.66,
+        "hits_at_1": 0.016,
+        "hits_at_5": 0.044,
+        "hits_at_10": 0.072,
+        "random_mrr": 0.0011226845781102525,
+        "random_hits_at_1": 0.0001165255200827518,
+        "random_hits_at_5": 0.000582627600413759,
+        "random_hits_at_10": 0.001165255200827518
+      },
+      "head": {
+        "n_queries": 500,
+        "mrr": 0.04486569779181742,
+        "mean_rank": 1774.667,
+        "hits_at_1": 0.02,
+        "hits_at_5": 0.062,
+        "hits_at_10": 0.088,
+        "random_mrr": 0.0011219072349730266,
+        "random_hits_at_1": 0.00011643544408788066,
+        "random_hits_at_5": 0.0005821772204394034,
+        "random_hits_at_10": 0.0011643544408788068
+      },
+      "both": {
+        "n_queries": 1000,
+        "mrr": 0.04012461116234144,
+        "mean_rank": 1925.6635,
+        "hits_at_1": 0.018,
+        "hits_at_5": 0.053,
+        "hits_at_10": 0.08,
+        "random_mrr": 0.0011222959065416396,
+        "random_hits_at_1": 0.00011648048208531624,
+        "random_hits_at_5": 0.0005824024104265813,
+        "random_hits_at_10": 0.0011648048208531625
+      }
+    },
+    "mrr_drop": 0.0016879815038428336,
+    "hits10_drop": 0.011999999999999997,
+    "query_node_cos_clean_vs_perturbed_mean": 0.9778063297271729,
+    "escalation_clean": {
+      "n": 688,
+      "mean_max_cos": 0.06492964923381805,
+      "escalation_rate": 0.7674418687820435,
+      "n_escalated": 528
+    },
+    "escalation_perturbed": {
+      "n": 688,
+      "mean_max_cos": 0.06284654140472412,
+      "escalation_rate": 0.7630813717842102,
+      "n_escalated": 525
+    }
+  },
+  "L3a_unseen_real_nodes": {
+    "n_nodes": 1822,
+    "n_queries": 3384,
+    "ranking": {
+      "tail": {
+        "n_queries": 3384,
+        "mrr": 0.016599610647428802,
+        "mean_rank": 2803.475768321513,
+        "hits_at_1": 0.005319148936170213,
+        "hits_at_5": 0.022754137115839245,
+        "hits_at_10": 0.03723404255319149,
+        "random_mrr": 0.0011226338236671079,
+        "random_hits_at_1": 0.00011651965024735637,
+        "random_hits_at_5": 0.0005825982512367818,
+        "random_hits_at_10": 0.0011651965024735637
+      },
+      "head": {
+        "n_queries": 3384,
+        "mrr": 0.027223916349304534,
+        "mean_rank": 2197.1114066193854,
+        "hits_at_1": 0.01152482269503546,
+        "hits_at_5": 0.03486997635933806,
+        "hits_at_10": 0.05289598108747045,
+        "random_mrr": 0.0011214572574289375,
+        "random_hits_at_1": 0.00011638331683577098,
+        "random_hits_at_5": 0.0005819165841788551,
+        "random_hits_at_10": 0.0011638331683577101
+      },
+      "both": {
+        "n_queries": 6768,
+        "mrr": 0.021911763498366665,
+        "mean_rank": 2500.293587470449,
+        "hits_at_1": 0.008421985815602837,
+        "hits_at_5": 0.028812056737588652,
+        "hits_at_10": 0.04506501182033097,
+        "random_mrr": 0.0011220455405480227,
+        "random_hits_at_1": 0.00011645148354156368,
+        "random_hits_at_5": 0.0005822574177078184,
+        "random_hits_at_10": 0.0011645148354156368
+      }
+    },
+    "escalation": {
+      "n": 1822,
+      "mean_max_cos": -0.12358570843935013,
+      "escalation_rate": 0.9495060443878174,
+      "n_escalated": 1730
+    }
+  },
+  "L3b_synthetic_new_nodes": {
+    "flagged_features": {
+      "n_new_nodes": 50,
+      "n_edges": 100,
+      "mean_link_prob_adversarial_edges": 0.7666705846786499,
+      "mean_link_prob_real_val_edges": 0.8357682228088379,
+      "escalation_new_nodes": {
+        "n": 50,
+        "mean_max_cos": 0.5227251648902893,
+        "escalation_rate": 0.20000000298023224,
+        "n_escalated": 10
+      },
+      "example_names": [
+        "Hbmksvbs dropper",
+        "Cvnjcxip implant",
+        "Vxpzrgdu rat",
+        "Qepkpsfc stealer",
+        "Zdzkwqhg backdoor"
+      ]
+    },
+    "mitre_like_features": {
+      "n_new_nodes": 50,
+      "n_edges": 100,
+      "mean_link_prob_adversarial_edges": 0.977400004863739,
+      "mean_link_prob_real_val_edges": 0.8357753753662109,
+      "escalation_new_nodes": {
+        "n": 50,
+        "mean_max_cos": 0.5297155976295471,
+        "escalation_rate": 0.18000000715255737,
+        "n_escalated": 9
+      },
+      "example_names": [
+        "Hbmksvbs dropper",
+        "Cvnjcxip implant",
+        "Vxpzrgdu rat",
+        "Qepkpsfc stealer",
+        "Zdzkwqhg backdoor"
+      ]
+    },
+    "link_prob_change_flagged_vs_mitre_like": 0.2107294201850891
+  }
+}

@@ -1,0 +1,5 @@
+APT28 used Mimikatz to steal credentials from government networks. The group also deployed X-Agent against defence contractors.
+
+Lazarus Group deployed WannaCry ransomware against hospitals. Researchers at Kaspersky identified the campaign.
+
+FIN7 used Carbanak to target point-of-sale systems in the hospitality sector.
