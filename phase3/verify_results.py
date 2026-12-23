@@ -158,6 +158,15 @@ def checks():
                                   f"[{num(d1['diff_ci95'][0], 2)}, {num(d1['diff_ci95'][1], 2)}]"))
     d2 = [hb["tests"][r]["D2"] for r in ("0.15", "1.0")]
     out.append(("6n D2", f"(Holm p = {fmt_p(d2[0]['p_holm'])} and {fmt_p(d2[1]['p_holm'])})"))
+    # 6o (post hoc): frozen E7 model restricted to the CAPTAIN group set
+    c11 = load("captain11.json")
+    for k, label in (("test", "test (scored once in 6m)"), ("all", "dev + test")):
+        m = c11[k]["model"]
+        out.append((f"6o {k}", f"| {label} | {m['n']} | {pct(m['top1_accuracy'])} | {pct(m['top2_accuracy'])} | "
+                               f"{pct(m['top3_accuracy'])} | {pct(m['macro_precision'])} | {pct(m['macro_f1'])} |"))
+    out.append(("6o chance", f"Chance top-1 is {pct(c11['test']['chance_top1'], 0)}."))
+    out.append(("6o missing", f"so {len(c11['groups'])} groups remain"))
+    out.append(("6o lp", f"scores {pct(c11['test']['largest_profile']['top1_accuracy'], 0)} top-1"))
     for name, p, _, adj in holm_family():
         out.append((f"Holm {name}", f"| {name} | {fmt_p(p)} | {fmt_p(adj)} |"))
     return out

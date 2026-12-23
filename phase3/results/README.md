@@ -47,7 +47,7 @@ for evidence before hardening the deeper subnets.
 ## 2. How these results were produced
 
 1. `pytest`: 28 of 28 tests passed at the time of the main run. With the tests added for later
-   sections, 44 of 44 pass (2026-12-23; the log is in `../runs/logs/pytest.log`).
+   sections, 45 of 45 pass (2026-12-23; the log is in `../runs/logs/pytest.log`).
 2. `kg_adapter.py` built the threat catalog from the Phase 1 graph snapshot (sha256
    `0e862f1f9fc4…`) and the Phase 2 embeddings:
    - 697 techniques, 42 mitigations and 151 threat actors
@@ -97,6 +97,7 @@ for evidence before hardening the deeper subnets.
 | `campaigns_v2_dev.json`, `campaigns_v2_seen.json`, `campaigns_v2_fresh.json` | Section 6l: the improved model (C1–C4) and ablations on 2022 pseudo-campaigns, the 21 seen campaigns and the 19 fresh AnnoCTR reports (E6) |
 | `campaigns_v3_dev.json`, `campaigns_v3_frozen.json`, `campaigns_v3_test.json`, `campaigns_v3_seen.json` | Section 6m: the 18-configuration dev grid, the frozen choice, the one-time test on 249 report cases (E7) and the frozen model on the seen sets |
 | `calibration.json` | Section 6n: attribution and defence with the attacker's off-profile rate set to 0.25 / 0.15 / 1.0 (E8, fresh seeds `8·10**12`) |
+| `captain11.json` | Section 6o: the frozen E7 model restricted to the CAPTAIN (arXiv 2409.16400) group set (post hoc) |
 | `traces_final/*.jsonl` | **Phase 4 input (recommended).** 5 episodes per actor set for `harden_2u1s_killchain`, `harden_ahead_killchain` and the main-environment learned schedule (kg, seed 0): each step's decision with its ATT&CK mitigation name and TKG node ID, the kill-chain attribution (top groups with node IDs, P(unknown)) before the decision, the attacker event and the reward (`../make_traces.py`) |
 | `traces/*.jsonl` | Step-by-step logs of 5 episodes per defender and actor set: belief, chosen action with its ATT&CK mitigation name and graph node ID, attacker event, reward. These are the input for Phase 4 (explanations). |
 
@@ -1099,6 +1100,30 @@ Return per step / breach rate, held-out actors (300 paired episodes):
 with a fully off-profile attacker, the learned defender still keeps breaches at 0.1% on unseen
 groups. Mitigation-based defence works on the techniques that hit the network, whoever uses them.
 
+## 6o. Comparison with a published method on its own groups (post hoc, 2026-12-23)
+
+**Not pre-registered; a reference point for related work.** CAPTAIN (Rani et al., arXiv 2409.16400)
+attributes real vendor reports to 11 APT groups and reports 55.17% accuracy and 61.36% top-1 macro
+precision on 145 held-out samples. `analysis_captain11.py` re-scores the E7 cases (6m) whose true
+group is one of those groups, with only those groups as candidates. The model is the frozen E7 model;
+nothing is tuned. APT17 (G0025) has 2 techniques in ATT&CK 19.1, below the catalog minimum of 5, so
+10 groups remain (APT10 is menuPass and "RocketKitten" is G0130, Ajax Security Team, in ATT&CK).
+Result file `captain11.json`.
+
+| Split | Cases | Top-1 | Top-2 | Top-3 | Macro precision | Macro F1 |
+|---|---|---|---|---|---|---|
+| test (scored once in 6m) | 51 | 56.9% | 64.7% | 76.5% | 46.3% | 48.5% |
+| dev + test | 102 | 60.8% | 70.6% | 79.4% | 55.1% | 56.6% |
+
+Chance top-1 is 10%. The test top-1 Wilson 95% interval is [43.3%, 69.5%]. "Largest profile first"
+scores 0% top-1: APT28 and Lazarus Group tie at 94 techniques, and leaving the report out always puts
+the true group second.
+
+**What this shows.** On CAPTAIN's groups, our top-1 accuracy is on par with theirs (56.9% vs 55.17%;
+the interval includes their value) and macro precision is lower (46.3% vs 61.36%). Our model is not
+trained on the evaluation reports: it matches against ATT&CK knowledge with the report left out.
+Data, labels and splits still differ, so this is not a head-to-head benchmark.
+
 ## 7. Reproduce
 
 From `phase3/`, with `../.venv-win`:
@@ -1123,6 +1148,7 @@ powershell -ExecutionPolicy Bypass -File .\run_schedule_main.ps1     # section 6
 ..\.venv-win\Scripts\python.exe analysis_campaigns_v2.py --phase dev   # section 6l (also --phase seen; --phase fresh ran once and refuses to rerun)
 ..\.venv-win\Scripts\python.exe analysis_campaigns_v3.py --phase seen  # section 6m (--phase dev froze the model; --phase test ran once and refuses to rerun)
 ..\.venv-win\Scripts\python.exe analysis_calibration.py --smoke --episodes 6   # section 6n code check on tuning seeds (the 300-episode run used seeds 8·10**12 once, about 45 min)
+..\.venv-win\Scripts\python.exe analysis_captain11.py           # section 6o, seconds (post hoc)
 ..\.venv-win\Scripts\python.exe make_traces.py --episodes 5          # traces_final/
 ..\.venv-win\Scripts\python.exe verify_results.py --holm             # section 6h + README number check
 ```

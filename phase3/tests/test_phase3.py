@@ -426,6 +426,20 @@ def test_calibration_helpers(cat):
     assert env.attacker.step.__name__ != "rec"                         # wrapper removed after the episode
 
 
+def test_captain11_restricted_rank_and_metrics():
+    """analysis_captain11.py (6o): rank among allowed groups only; macro metrics on a tiny example."""
+    import analysis_captain11 as K
+    scores = np.array([5.0, 9.0, 4.0, 7.0])
+    allowed = np.array([True, False, True, True])              # group 1 (best overall) is not a candidate
+    assert K.restricted_rank(scores, allowed, 0) == (2, 3)
+    assert K.restricted_rank(scores, allowed, 3) == (1, 3)
+    rows = [{"true": 0, "pred": 0, "rank": 1}, {"true": 0, "pred": 3, "rank": 2}, {"true": 3, "pred": 3, "rank": 1}]
+    m = K.metrics(rows, [0, 3])
+    assert m["top1_accuracy"] == pytest.approx(2 / 3) and m["top2_accuracy"] == 1.0
+    assert m["macro_precision"] == pytest.approx((1.0 + 0.5) / 2)
+    assert m["macro_recall"] == pytest.approx((0.5 + 1.0) / 2)
+
+
 # ── DDQN ─────────────────────────────────────────────────────────────────────
 def test_masked_argmax_ignores_invalid_actions():
     q = torch.tensor([[1.0, 100.0, 2.0], [5.0, 4.0, 300.0]])

@@ -1,0 +1,1173 @@
+{
+  "note": "POST HOC, descriptive: frozen E7 model restricted to the CAPTAIN (arXiv 2409.16400) group set",
+  "attack_version": "19.1",
+  "attack_sha256": "bdf1ce86a4e604214c5076d37ae4dcb322678afc528df8492e6fdc1b554f5da3",
+  "frozen": {
+    "beta": 0.0,
+    "w_sw": 1.0,
+    "w_prior": 1.0
+  },
+  "groups": {
+    "G0022": "APT3",
+    "G0096": "APT41",
+    "G0045": "menuPass",
+    "G0046": "FIN7",
+    "G0049": "OilRig",
+    "G0010": "Turla",
+    "G0016": "APT29",
+    "G0007": "APT28",
+    "G0032": "Lazarus Group",
+    "G0130": "Ajax Security Team"
+  },
+  "missing": [
+    "G0025"
+  ],
+  "missing_reason": "fewer than 5 techniques in ATT&CK 19.1 (catalog minimum)",
+  "captain_reported": {
+    "n_eval": 145,
+    "groups": 11,
+    "accuracy": 0.5517,
+    "macro_precision_top1": 0.6136,
+    "macro_recall": 0.6474,
+    "macro_f1": 0.5272,
+    "precision_top2": 0.6998,
+    "precision_top3": 0.7424
+  },
+  "test": {
+    "model": {
+      "n": 51,
+      "top1_accuracy": 0.5686274509803921,
+      "top2_accuracy": 0.6470588235294118,
+      "top3_accuracy": 0.7647058823529411,
+      "mrr": 0.6946623093681917,
+      "macro_precision": 0.46322751322751315,
+      "macro_recall": 0.5536395703062369,
+      "macro_f1": 0.4853801169590643,
+      "groups_with_cases": 9
+    },
+    "largest_profile": {
+      "n": 51,
+      "top1_accuracy": 0.0,
+      "top2_accuracy": 0.35294117647058826,
+      "top3_accuracy": 0.43137254901960786,
+      "mrr": 0.29509025832555247,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0,
+      "groups_with_cases": 9
+    },
+    "chance_top1": 0.09999999999999998,
+    "cases_per_group": {
+      "APT3": 4,
+      "APT41": 3,
+      "menuPass": 5,
+      "FIN7": 6,
+      "OilRig": 7,
+      "Turla": 4,
+      "APT29": 2,
+      "APT28": 11,
+      "Lazarus Group": 9,
+      "Ajax Security Team": 0
+    }
+  },
+  "dev": {
+    "model": {
+      "n": 51,
+      "top1_accuracy": 0.6470588235294118,
+      "top2_accuracy": 0.7647058823529411,
+      "top3_accuracy": 0.8235294117647058,
+      "mrr": 0.7524120759414878,
+      "macro_precision": 0.6598765432098764,
+      "macro_recall": 0.6064814814814815,
+      "macro_f1": 0.613363325128031,
+      "groups_with_cases": 9
+    },
+    "largest_profile": {
+      "n": 51,
+      "top1_accuracy": 0.0,
+      "top2_accuracy": 0.3137254901960784,
+      "top3_accuracy": 0.35294117647058826,
+      "mrr": 0.2792094615624027,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0,
+      "groups_with_cases": 9
+    },
+    "chance_top1": 0.09999999999999998,
+    "cases_per_group": {
+      "APT3": 3,
+      "APT41": 3,
+      "menuPass": 5,
+      "FIN7": 5,
+      "OilRig": 8,
+      "Turla": 5,
+      "APT29": 6,
+      "APT28": 8,
+      "Lazarus Group": 8,
+      "Ajax Security Team": 0
+    }
+  },
+  "all": {
+    "model": {
+      "n": 102,
+      "top1_accuracy": 0.6078431372549019,
+      "top2_accuracy": 0.7058823529411765,
+      "top3_accuracy": 0.7941176470588235,
+      "mrr": 0.7235371926548397,
+      "macro_precision": 0.5514864115741308,
+      "macro_recall": 0.5905422473791927,
+      "macro_f1": 0.5657014038592986,
+      "groups_with_cases": 9
+    },
+    "largest_profile": {
+      "n": 102,
+      "top1_accuracy": 0.0,
+      "top2_accuracy": 0.3333333333333333,
+      "top3_accuracy": 0.39215686274509803,
+      "mrr": 0.28714985994397757,
+      "macro_precision": 0.0,
+      "macro_recall": 0.0,
+      "macro_f1": 0.0,
+      "groups_with_cases": 9
+    },
+    "chance_top1": 0.09999999999999998,
+    "cases_per_group": {
+      "APT3": 7,
+      "APT41": 6,
+      "menuPass": 10,
+      "FIN7": 11,
+      "OilRig": 15,
+      "Turla": 9,
+      "APT29": 8,
+      "APT28": 19,
+      "Lazarus Group": 17,
+      "Ajax Security Team": 0
+    }
+  },
+  "rows": {
+    "dev": [
+      {
+        "case": "Accenture Hogfish April 2018",
+        "true": 19,
+        "pred": 106,
+        "rank": 2,
+        "lp_rank": 8,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Bitdefender APT28 Dec 2015",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "CISA AppleJeus Feb 2021",
+        "true": 118,
+        "pred": 106,
+        "rank": 2,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Check Point APT34 April 2021",
+        "true": 49,
+        "pred": 106,
+        "rank": 5,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Crowdstrike DNC June 2016",
+        "true": 106,
+        "pred": 118,
+        "rank": 2,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Crowdstrike Helix Kitten Nov 2018",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "District Court of NY APT10 Indictment December 2018",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "ESET Crutch December 2020",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 2
+      },
+      {
+        "case": "ESET Sednit Part 2",
+        "true": 106,
+        "pred": 49,
+        "rank": 2,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "ESET Turla Mosquito Jan 2018",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "ESET Zebrocy May 2019",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "F-Secure The Dukes",
+        "true": 83,
+        "pred": 83,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 11
+      },
+      {
+        "case": "FBI Flash FIN7 USB",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "FireEye APT10 April 2017",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 8,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "FireEye APT10 Sept 2018",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 8,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "FireEye APT34 Dec 2017",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 8
+      },
+      {
+        "case": "FireEye APT34 Webinar Dec 2017",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "FireEye Clandestine Wolf",
+        "true": 6,
+        "pred": 83,
+        "rank": 7,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "FireEye FIN7 April 2017",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Flashpoint FIN 7 March 2019",
+        "true": 31,
+        "pred": 49,
+        "rank": 2,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Github AD-Pentest-Script",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 8,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Google TAG Lazarus Jan 2021",
+        "true": 118,
+        "pred": 72,
+        "rank": 3,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Group IB APT 41 June 2021",
+        "true": 14,
+        "pred": 14,
+        "rank": 1,
+        "lp_rank": 3,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "Kaspersky Turla",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 9
+      },
+      {
+        "case": "MSTIC NOBELIUM May 2021",
+        "true": 83,
+        "pred": 83,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "Mandiant APT29 Eye Spy Email Nov 22",
+        "true": 83,
+        "pred": 106,
+        "rank": 3,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "Mandiant APT29 Microsoft 365 2022",
+        "true": 83,
+        "pred": 83,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Mandiant No Easy Breach",
+        "true": 83,
+        "pred": 106,
+        "rank": 6,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "McAfee Bankshot",
+        "true": 118,
+        "pred": 106,
+        "rank": 5,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "McAfee GhostSecret",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "McAfee Lazarus Resurfaces Feb 2018",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Microsoft SIR Vol 19",
+        "true": 106,
+        "pred": 49,
+        "rank": 3,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Morphisec FIN7 June 2017",
+        "true": 31,
+        "pred": 118,
+        "rank": 7,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Novetta Blockbuster Destructive Malware",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Novetta Blockbuster RATs",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Palo Alto OilRig May 2016",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 6
+      },
+      {
+        "case": "Qualys LolZarus",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Recorded Future Turla Infra 2020",
+        "true": 72,
+        "pred": 106,
+        "rank": 6,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Rostovcev APT41 2021",
+        "true": 14,
+        "pred": 143,
+        "rank": 10,
+        "lp_rank": 5,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Securelist Sofacy Feb 2018",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "Secureworks IRON HEMLOCK Profile",
+        "true": 83,
+        "pred": 83,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 11
+      },
+      {
+        "case": "Symantec Waterbug Jun 2019",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "US District Court Indictment GRU Oct 2018",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "Unit 42 OopsIE! Feb 2018",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Unit 42 Sofacy Feb 2018",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Unit42 OilRig Nov 2018",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Unit42 OilRig Playbook 2023",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "apt41_mandiant",
+        "true": 14,
+        "pred": 14,
+        "rank": 1,
+        "lp_rank": 3,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "aptsim",
+        "true": 6,
+        "pred": 14,
+        "rank": 9,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "eSentire FIN7 July 2021",
+        "true": 31,
+        "pred": 118,
+        "rank": 7,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "evolution of pirpi",
+        "true": 6,
+        "pred": 118,
+        "rank": 2,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      }
+    ],
+    "test": [
+      {
+        "case": "APT3 Adversary Emulation Plan",
+        "true": 6,
+        "pred": 72,
+        "rank": 5,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Accenture SNAKEMACKEREL Nov 2018",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "BlackBerry_FIN7_April2024",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Cato LAMEHUG JUL 2025",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "ClearSky OilRig Jan 2017",
+        "true": 49,
+        "pred": 31,
+        "rank": 5,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "CrowdStrike Carbon Spider August 2021",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 10
+      },
+      {
+        "case": "Cybersecurity Advisory GRU Brute Force Campaign July 2021",
+        "true": 106,
+        "pred": 83,
+        "rank": 4,
+        "lp_rank": 3,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "DOJ APT10 Dec 2018",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 8,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "DOJ FIN7 Aug 2018",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "DOJ GRU Indictment Jul 2018",
+        "true": 106,
+        "pred": 19,
+        "rank": 3,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "ESET ComRAT May 2020",
+        "true": 72,
+        "pred": 49,
+        "rank": 4,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "ESET T3 Threat Report 2021",
+        "true": 83,
+        "pred": 31,
+        "rank": 4,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "ESET Turla Lunar toolset May 2024",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "ESET Turla Mosquito May 2018",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 2
+      },
+      {
+        "case": "ESET Turla PowerShell May 2019",
+        "true": 72,
+        "pred": 72,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "ESET Twitter Ida Pro Nov 2021",
+        "true": 118,
+        "pred": 14,
+        "rank": 3,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "FireEye APT28",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "FireEye APT28 Hospitality Aug 2017",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "FireEye APT34 July 2019",
+        "true": 49,
+        "pred": 49,
+        "rank": 1,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "FireEye APT41 Aug 2019",
+        "true": 14,
+        "pred": 14,
+        "rank": 1,
+        "lp_rank": 6,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 16
+      },
+      {
+        "case": "FireEye APT41 March 2020",
+        "true": 14,
+        "pred": 49,
+        "rank": 2,
+        "lp_rank": 3,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 4
+      },
+      {
+        "case": "FireEye Clandestine Fox",
+        "true": 6,
+        "pred": 118,
+        "rank": 4,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "FireEye FIN7 Aug 2018",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 2
+      },
+      {
+        "case": "FireEye Operation Double Tap",
+        "true": 6,
+        "pred": 31,
+        "rank": 9,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Gemini_FIN7_Jan2022",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Kaspersky ThreatNeedle Feb 2021",
+        "true": 118,
+        "pred": 19,
+        "rank": 6,
+        "lp_rank": 3,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 2
+      },
+      {
+        "case": "Lazarus APT January 2022",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Mandiant FIN7 Apr 2022",
+        "true": 31,
+        "pred": 31,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "NCSC et al APT29 2024",
+        "true": 83,
+        "pred": 83,
+        "rank": 1,
+        "lp_rank": 7,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Novetta Blockbuster",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Novetta Blockbuster Loaders",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Novetta Blockbuster Tools",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "OilRig ISMAgent July 2017",
+        "true": 49,
+        "pred": 106,
+        "rank": 2,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "PWC Cloud Hopper April 2017",
+        "true": 19,
+        "pred": 118,
+        "rank": 3,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "PWC Cloud Hopper Technical Annex April 2017",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 13
+      },
+      {
+        "case": "Palo Alto OilRig Oct 2016",
+        "true": 49,
+        "pred": 14,
+        "rank": 3,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "Palo Alto Sofacy 06-2018",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 2
+      },
+      {
+        "case": "Securelist APT10 March 2021",
+        "true": 19,
+        "pred": 14,
+        "rank": 4,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 6
+      },
+      {
+        "case": "Secureworks IRON TWILIGHT Active Measures March 2017",
+        "true": 106,
+        "pred": 106,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 8
+      },
+      {
+        "case": "SentinelOne Lazarus macOS July 2020",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 2
+      },
+      {
+        "case": "Symantec Buckeye",
+        "true": 6,
+        "pred": 14,
+        "rank": 10,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "Symantec Cicada November 2020",
+        "true": 19,
+        "pred": 19,
+        "rank": 1,
+        "lp_rank": 9,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 3
+      },
+      {
+        "case": "Symantec Crambus OCT 2023",
+        "true": 49,
+        "pred": 72,
+        "rank": 2,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 5
+      },
+      {
+        "case": "Talos Seduploader Oct 2017",
+        "true": 106,
+        "pred": 118,
+        "rank": 3,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Trend Micro Earth Simnavaz October 2024",
+        "true": 49,
+        "pred": 14,
+        "rank": 3,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "TrendMicro Pawn Storm 2019",
+        "true": 106,
+        "pred": 83,
+        "rank": 5,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "TrendMicro Pawn Storm Dec 2020",
+        "true": 106,
+        "pred": 72,
+        "rank": 5,
+        "lp_rank": 2,
+        "lp_pred": 118,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "TrendMicro macOS Dacls May 2020",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "US-CERT SHARPKNOT June 2018",
+        "true": 118,
+        "pred": 118,
+        "rank": 1,
+        "lp_rank": 2,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 0
+      },
+      {
+        "case": "Unit 42 QUADAGENT July 2018",
+        "true": 49,
+        "pred": 106,
+        "rank": 2,
+        "lp_rank": 4,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 1
+      },
+      {
+        "case": "apt41_dcsocytec_dec2022",
+        "true": 14,
+        "pred": 14,
+        "rank": 1,
+        "lp_rank": 3,
+        "lp_pred": 106,
+        "candidates": 10,
+        "n_software": 2
+      }
+    ]
+  }
+}
